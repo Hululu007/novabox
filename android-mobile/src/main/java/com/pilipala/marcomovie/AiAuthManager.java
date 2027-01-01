@@ -2207,7 +2207,7 @@ final class AiAuthManager {
             headers.put("ChatGPT-Account-Id", req.chatGptAccountId);
         }
         if (OAUTH_OPENROUTER.equals(req.oauthProviderId) || base.contains("openrouter.ai")) {
-            headers.put("HTTP-Referer", MobileAuthorNotice.OFFICIAL_SITE_URL);
+            headers.put("HTTP-Referer", "https://marcotv.wlj9919.top");
             headers.put("X-Title", "Marco Movie");
         }
         HttpResult res = postJson(endpoint, body.toString(), headers, transport);

@@ -2080,11 +2080,6 @@ public final class MainActivity extends Activity {
                 && OnboardingScreen.shouldShow(MainActivity.this)
                 && (!isTvDevice() || isFreshTvGuideInstall())) {
             showOnboarding(false);
-        } else if (!externalSearchLaunched
-                && !privateMode
-                && isTvDevice()
-                && TvOfficialNotice.shouldShowOnLaunch(MainActivity.this)) {
-            TvOfficialNotice.showFirstLaunchDialog(MainActivity.this);
         }
     }
 

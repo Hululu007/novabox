@@ -468,7 +468,7 @@ final class AiBetaGate {
         }
         if (minVc > 0 && currentAppVersionCode > 0 && currentAppVersionCode < minVc) {
             return VerifyResult.failAfterValidSig(
-                    "当前版本过低（需版本码 ≥ " + minVc + "），请前往官网更新",
+                    "当前版本过低（需版本码 ≥ " + minVc + "），请更新至最新版本",
                     version,
                     tag,
                     iat,
@@ -482,7 +482,7 @@ final class AiBetaGate {
         long nowSec = nowEpochMillis / 1000L;
         if (exp > 0L && nowSec > exp) {
             return VerifyResult.failAfterValidSig(
-                    "该内测口令已过期，请在官方交流频道获取最新口令",
+                    "该内测口令已过期",
                     version,
                     tag,
                     iat,
@@ -528,11 +528,24 @@ final class AiBetaGate {
         store.remove(KEY_ACTIVATED_AT);
     }
 
+    private static int installedVersionCode(Context ctx) {
+        if (ctx == null) return 0;
+        try {
+            android.content.pm.PackageInfo info =
+                    ctx.getApplicationContext()
+                            .getPackageManager()
+                            .getPackageInfo(ctx.getPackageName(), 0);
+            if (info != null && info.versionCode > 0) return info.versionCode;
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
     static VerifyResult currentStatus(Context ctx) {
         if (ctx == null) return VerifyResult.fail("上下文无效");
         return currentStatus(
                 new SharedPrefsStore(ctx),
-                MobileAuthorNotice.installedVersionCode(ctx),
+                installedVersionCode(ctx),
                 System.currentTimeMillis(),
                 hexToBytes(DEFAULT_PUBLIC_KEY_HEX));
     }
@@ -550,7 +563,7 @@ final class AiBetaGate {
         return activate(
                 new SharedPrefsStore(ctx),
                 rawCode,
-                MobileAuthorNotice.installedVersionCode(ctx),
+                installedVersionCode(ctx),
                 System.currentTimeMillis(),
                 hexToBytes(DEFAULT_PUBLIC_KEY_HEX));
     }
@@ -671,24 +684,6 @@ final class AiBetaGate {
         actionRow.addView(pasteBtn, pLp);
         actionRow.addView(unlockBtn, new LinearLayout.LayoutParams(0, a.dp(44), 1.4f));
         body.addView(actionRow, new LinearLayout.LayoutParams(-1, -2));
-
-        a.gap(body, 10);
-        TextView channelBtn = a.text("前往官方交流频道（Marco交流区）获取内测口令", 12.5f, p.accent);
-        channelBtn.setGravity(Gravity.CENTER);
-        channelBtn.setPadding(a.dp(10), a.dp(8), a.dp(10), a.dp(8));
-        MobileMotion.bindPress(channelBtn, 0.96f);
-        channelBtn.setOnClickListener(
-                v -> {
-                    try {
-                        a.startActivity(
-                                new Intent(
-                                        Intent.ACTION_VIEW,
-                                        Uri.parse(MobileAuthorNotice.OFFICIAL_CHANNEL_URL)));
-                    } catch (Exception e) {
-                        a.toast("无法打开链接，请手动访问官网交流频道");
-                    }
-                });
-        body.addView(channelBtn, new LinearLayout.LayoutParams(-1, -2));
 
         hRef[0] =
                 MobileBottomSheet.showHandle(

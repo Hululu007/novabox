@@ -364,30 +364,6 @@ final class MobileSettingsIndex {
 
         // Cluster 4: 关于与版本更新 (subPage = 10)
         add(SUB_ABOUT, "ms-updates", "关于与版本更新", "版本更新与更新摘要", "更新 升级 版本 更新摘要 更新日志 android-mobile");
-        add(
-                SUB_ABOUT,
-                "ms-author-social",
-                "关于与版本更新",
-                "联系作者与社媒",
-                "作者 反馈 联系 社媒 PILIPALA来信 pilipala 小红书 B站 哔哩哔哩 抖音 公众号 视频号");
-        add(
-                SUB_ABOUT,
-                "ms-official-channel",
-                "关于与版本更新",
-                "官网交流频道",
-                "交流频道 腾讯频道 Marco交流区 交流群 社区 反馈 讨论 官网 频道 pd.qq");
-        add(
-                SUB_ABOUT,
-                "ms-official-site",
-                "关于与版本更新",
-                "官方网站与下载",
-                "官网 官方 下载 防伪 唯一 更新 免费 受骗 网址 marcotv.wlj9919.top 安全 病毒");
-        add(
-                SUB_ABOUT,
-                "ms-official-donate",
-                "关于与版本更新",
-                "支持项目捐赠",
-                "捐赠 赞赏 打赏 支持 咖啡 免费 开源 作者 官网 donate sponsor");
         add(SUB_ABOUT, "ms-replay-onboarding", "关于与版本更新", "重新查看新手引导", "新手引导 引导 导览 极光");
         add(SUB_ABOUT, "ms-licenses", "关于与版本更新", "开源许可与版本", "开源 gpl 许可 关于 版本");
     }

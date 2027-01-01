@@ -676,11 +676,6 @@ final class SettingsScreen {
 
     private void tvUpdatesDiagRows() {
         tvUpdateControls();
-        link(
-                "赞助支持",
-                "查看微信及支付宝赞助二维码",
-                TvOfficialNotice.DONATE_ROW_TAG,
-                () -> TvOfficialNotice.openDonatePage(a));
     }
 
     private void tvUpdateControls() {
@@ -738,11 +733,6 @@ final class SettingsScreen {
         link("运行日志", "查看本机最近异常与诊断记录", "settings-logs", this::diagnostics);
         addCrashFeedbackLink();
         link(
-                TvOfficialNotice.SETTINGS_ROW_TITLE,
-                TvOfficialNotice.SETTINGS_ROW_DETAIL,
-                TvOfficialNotice.SETTINGS_ROW_TAG,
-                () -> TvOfficialNotice.showContactAndGroupDialog(a));
-        link(
                 "打开完整软件更新中心",
                 "查看更新通道、版本信息、下载进度与安装包校验",
                 "settings-update-full",
@@ -758,13 +748,7 @@ final class SettingsScreen {
         a.paragraph(
                 "Marco Movie "
                         + installed
-                        + " · 作者 Pilipala · 各社媒同名「"
-                        + TvOfficialNotice.AUTHOR_SOCIAL_NAME
-                        + "」（小红书/B站/抖音/公众号/视频号）· 唯一官网 "
-                        + TvOfficialNotice.OFFICIAL_SITE_DISPLAY
-                        + " · 交流群 "
-                        + TvOfficialNotice.OFFICIAL_GROUP_URL
-                        + " · github.com/Pilipala9919/MarcoMovie。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
+                        + " · 作者 Pilipala。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
     }
 
     private void addCrashFeedbackLink() {
@@ -4409,11 +4393,6 @@ final class SettingsScreen {
         link("运行日志", "查看本机最近异常与诊断记录", "settings-logs", this::diagnostics);
         addCrashFeedbackLink();
         link(
-                TvOfficialNotice.SETTINGS_ROW_TITLE,
-                TvOfficialNotice.SETTINGS_ROW_DETAIL,
-                TvOfficialNotice.SETTINGS_ROW_TAG,
-                () -> TvOfficialNotice.showContactAndGroupDialog(a));
-        link(
                 "重新查看新手引导",
                 "重温功能导览并重新启用首播手势提示",
                 "settings-replay-onboarding",
@@ -4441,13 +4420,7 @@ final class SettingsScreen {
         a.paragraph(
                 "Marco Movie "
                         + UpdateManager.installedVersion(a)
-                        + " · 作者 Pilipala · 各社媒同名「"
-                        + TvOfficialNotice.AUTHOR_SOCIAL_NAME
-                        + "」（小红书/B站/抖音/公众号/视频号）· 官网 "
-                        + TvOfficialNotice.OFFICIAL_SITE_DISPLAY
-                        + " · 交流群 "
-                        + TvOfficialNotice.OFFICIAL_GROUP_URL
-                        + " · github.com/Pilipala9919/MarcoMovie。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
+                        + " · 作者 Pilipala。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
     }
 
     void confirm(String title, Runnable action) {

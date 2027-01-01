@@ -387,8 +387,6 @@ for p in files:
     expected_qr_map = {
         'docs/images/donate-alipay.jpg': '2c231a2f751c9640f9271da3941114967e1a78cc75d02919f6e5c3e4345a12a9',
         'docs/images/donate-wechat.jpg': 'bdd17706be7c0925cec3a93c3a5484a82a4a2cf2c1231ab23204b89254d0c045',
-        'android-mobile/src/main/assets/donate/donate-alipay.jpg': '2c231a2f751c9640f9271da3941114967e1a78cc75d02919f6e5c3e4345a12a9',
-        'android-mobile/src/main/assets/donate/donate-wechat.jpg': 'bdd17706be7c0925cec3a93c3a5484a82a4a2cf2c1231ab23204b89254d0c045',
     }
     if relative.as_posix() in expected_qr_map:
         expected_qr = expected_qr_map[relative.as_posix()]

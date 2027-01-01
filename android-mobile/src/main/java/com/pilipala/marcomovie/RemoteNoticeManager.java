@@ -177,10 +177,6 @@ final class RemoteNoticeManager {
             MobileBottomSheet.dismissAllActive(activity);
         } catch (Throwable ignored) {
         }
-        try {
-            MobileAuthorNotice.dismissActive();
-        } catch (Throwable ignored) {
-        }
         if (activity.sourceDialog != null) {
             try {
                 if (activity.sourceDialog.isShowing()) activity.sourceDialog.dismiss();

@@ -3472,15 +3472,8 @@ final class MobileSettingsScreen {
         // Section ① (VERY TOP): 版本更新与本版更新摘要
         body.addView(buildPrimaryUpdateSummaryHeroCard(shell, sv, updates), sectionLayoutParams(a));
 
-        // Section ②: 品牌头图与官方渠道
+        // Section ②: 品牌头图
         body.addView(buildAuroraBrandCard(a), sectionLayoutParams(a));
-
-        TextView contactHeader = a.text("联系与官方渠道", 12.5f, p.textSecondary);
-        contactHeader.setTypeface(null, Typeface.BOLD);
-        contactHeader.setLetterSpacing(0.03f);
-        contactHeader.setPadding(a.dp(16), 0, a.dp(16), a.dp(9));
-        body.addView(contactHeader, new LinearLayout.LayoutParams(-1, -2));
-        body.addView(buildCompactContactGridCard(a), sectionLayoutParams(a));
 
         // Section ③: 导览与开源许可
         addSection(
@@ -3642,110 +3635,6 @@ final class MobileSettingsScreen {
         btnRow.addView(centerBtn, new LinearLayout.LayoutParams(0, a.dp(40), 1f));
         card.addView(btnRow, new LinearLayout.LayoutParams(-1, -2));
         return card;
-    }
-
-    private static View buildCompactContactGridCard(final MainActivity a) {
-        MobileTheme.Palette p = MobileTheme.of(a);
-        LinearLayout card = a.vertical();
-        card.setBackground(MobileTheme.cardBg(a, 16));
-        card.setPadding(a.dp(12), a.dp(12), a.dp(12), a.dp(12));
-
-        LinearLayout r1 = a.row();
-        r1.addView(
-                makeContactGridPill(
-                        a,
-                        p,
-                        "ms-author-social",
-                        MobileIcons.IC_SPARKLE,
-                        TINT_BLUE,
-                        "联系作者",
-                        MobileAuthorNotice.AUTHOR_SOCIAL_NAME,
-                        () -> MobileAuthorNotice.showContactSheet(a)),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        View g1 = new View(a);
-        r1.addView(g1, new LinearLayout.LayoutParams(a.dp(8), 1));
-        r1.addView(
-                makeContactGridPill(
-                        a,
-                        p,
-                        "ms-official-channel",
-                        MobileIcons.IC_LINK,
-                        TINT_TEAL,
-                        "交流频道",
-                        MobileAuthorNotice.OFFICIAL_CHANNEL_NAME,
-                        () ->
-                                MobileAuthorNotice.openOfficialUrl(
-                                        a, MobileAuthorNotice.OFFICIAL_CHANNEL_URL, "官网交流频道")),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        card.addView(r1, new LinearLayout.LayoutParams(-1, -2));
-
-        a.gap(card, 8);
-        LinearLayout r2 = a.row();
-        r2.addView(
-                makeContactGridPill(
-                        a,
-                        p,
-                        "ms-official-site",
-                        MobileIcons.IC_EXTERNAL,
-                        TINT_GREEN,
-                        "官方网站",
-                        "防伪唯一官网",
-                        () ->
-                                MobileAuthorNotice.openOfficialUrl(
-                                        a, MobileAuthorNotice.OFFICIAL_SITE_URL, "Marco 官网")),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        View g2 = new View(a);
-        r2.addView(g2, new LinearLayout.LayoutParams(a.dp(8), 1));
-        r2.addView(
-                makeContactGridPill(
-                        a,
-                        p,
-                        "ms-official-donate",
-                        MobileIcons.IC_HEART_FILLED,
-                        TINT_ROSE,
-                        "捐赠支持",
-                        "请作者喝咖啡",
-                        () -> MobileAuthorNotice.showDonationSheet(a)),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        card.addView(r2, new LinearLayout.LayoutParams(-1, -2));
-        return card;
-    }
-
-    private static View makeContactGridPill(
-            MainActivity a,
-            MobileTheme.Palette p,
-            String tagKey,
-            int icon,
-            int tint,
-            String title,
-            String subtitle,
-            Runnable onClick) {
-        LinearLayout pill = a.row();
-        pill.setTag(tagKey);
-        pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setBackground(MobileTheme.pillBg(a, false, 999));
-        pill.setPadding(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
-        pill.addView(
-                MobileIcons.badge(a, icon, tint, 28, 15),
-                new LinearLayout.LayoutParams(a.dp(28), a.dp(28)));
-
-        LinearLayout textCol = a.vertical();
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
-        tlp.leftMargin = a.dp(8);
-        TextView tvTitle = a.text(title, 13.5f, p.textPrimary);
-        tvTitle.setTypeface(null, Typeface.BOLD);
-        tvTitle.setSingleLine(true);
-        tvTitle.setEllipsize(TextUtils.TruncateAt.END);
-        textCol.addView(tvTitle, new LinearLayout.LayoutParams(-1, -2));
-
-        TextView tvSub = a.text(subtitle, 11f, p.textTertiary);
-        tvSub.setSingleLine(true);
-        tvSub.setEllipsize(TextUtils.TruncateAt.END);
-        textCol.addView(tvSub, new LinearLayout.LayoutParams(-1, -2));
-        pill.addView(textCol, tlp);
-
-        pill.setOnClickListener(v -> onClick.run());
-        return pill;
     }
 
     private static FrameLayout buildAuroraBrandCard(MainActivity a) {

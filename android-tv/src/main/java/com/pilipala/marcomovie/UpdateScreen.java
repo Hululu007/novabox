@@ -524,15 +524,6 @@ final class UpdateScreen {
         heading.setTypeface(null, Typeface.BOLD);
         titleRow.addView(heading, new LinearLayout.LayoutParams(0, -2, 1f));
 
-        TextView sponsorEntry =
-                TvOfficialNotice.pageAction(
-                        a,
-                        "赞助支持  ›",
-                        "update-donate-link",
-                        () -> TvOfficialNotice.openDonatePage(a));
-        LinearLayout.LayoutParams sponsorSize = new LinearLayout.LayoutParams(-2, -2);
-        sponsorSize.setMarginStart(a.dp(16));
-        titleRow.addView(sponsorEntry, sponsorSize);
         a.body.addView(titleRow, new LinearLayout.LayoutParams(-1, -2));
         a.gap(a.body, 16);
 

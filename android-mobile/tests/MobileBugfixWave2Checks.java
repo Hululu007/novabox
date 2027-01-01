@@ -67,7 +67,6 @@ public final class MobileBugfixWave2Checks {
         checkBug3SeriesAndEpisodeScrape(srcRoot);
         checkBug4InlinePortraitAspect(srcRoot);
         checkBug5SearchSidebar();
-        checkDonationQrInApp(repoRoot, srcRoot);
         checkBug6AutoScrollCatalogPagination(srcRoot);
         checkWave3OpenIssuesAndStability(srcRoot);
 
@@ -82,49 +81,6 @@ public final class MobileBugfixWave2Checks {
             sb.append(String.format(java.util.Locale.ROOT, "%02x", b & 0xFF));
         }
         return sb.toString();
-    }
-
-    private static void checkDonationQrInApp(File repoRoot, File srcRoot) throws Exception {
-        File wechatAsset =
-                new File(
-                        repoRoot,
-                        "android-mobile/src/main/assets/" + MobileAuthorNotice.DONATE_WECHAT_ASSET);
-        File alipayAsset =
-                new File(
-                        repoRoot,
-                        "android-mobile/src/main/assets/" + MobileAuthorNotice.DONATE_ALIPAY_ASSET);
-        check(
-                wechatAsset.isFile()
-                        && "bdd17706be7c0925cec3a93c3a5484a82a4a2cf2c1231ab23204b89254d0c045"
-                                .equals(sha256Hex(wechatAsset))
-                        && alipayAsset.isFile()
-                        && "2c231a2f751c9640f9271da3941114967e1a78cc75d02919f6e5c3e4345a12a9"
-                                .equals(sha256Hex(alipayAsset)),
-                "Donate: bundled WeChat & Alipay QR assets exist and match official SHA-256 digests");
-        check(
-                "xx阳".equals(MobileAuthorNotice.DONATE_PAYEE_MASKED_NAME)
-                        && MobileAuthorNotice.DONATE_PAYEE_VERIFY_TITLE.contains("xx阳")
-                        && MobileAuthorNotice.DONATE_PAYEE_VERIFY_DETAIL.contains("xx阳")
-                        && MobileAuthorNotice.DONATE_MESSAGE.contains("业余时间独立开发")
-                        && MobileAuthorNotice.DONATE_MESSAGE.contains("同样珍贵")
-                        && MobileAuthorNotice.DONATE_NOTICE_COMPACT.contains("永久免费")
-                        && MobileAuthorNotice.DONATE_WECHAT_ASSET.equals(
-                                MobileAuthorNotice.resolveDonateAssetPath(false))
-                        && MobileAuthorNotice.DONATE_ALIPAY_ASSET.equals(
-                                MobileAuthorNotice.resolveDonateAssetPath(true))
-                        && MobileAuthorNotice.resolveDonateSaveFileName(false).endsWith(".jpg")
-                        && MobileAuthorNotice.resolveDonateSaveFileName(true).endsWith(".jpg"),
-                "Donate: preserves original heartfelt copy, payee xx阳 verification, and asset helpers");
-        String noticeSrc = readUtf8(new File(srcRoot, "MobileAuthorNotice.java"));
-        String settingsSrc = readUtf8(new File(srcRoot, "MobileSettingsScreen.java"));
-        check(
-                noticeSrc.contains("static void showDonationSheet(")
-                        && noticeSrc.contains("buildPayeeVerifyBanner(")
-                        && noticeSrc.contains("buildDonationQrShowcaseCard(")
-                        && noticeSrc.contains("showZoomedQrDialog(")
-                        && noticeSrc.contains("saveDonateQrToGallery(")
-                        && settingsSrc.contains("MobileAuthorNotice.showDonationSheet(a)"),
-                "Donate: in-app QR sheet, payee banner, zoom, gallery save and Settings entry wired");
     }
 
     private static void checkBug1MpvAndDiskCache(File srcRoot) throws Exception {
