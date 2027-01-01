@@ -6,7 +6,7 @@
   </picture>
   <h1>NovaBox</h1>
   <p>支持 Android 电视、手机、平板，HarmonyOS NEXT（手机 / 平板 / 智慧屏），Apple TV（tvOS）及 Windows / macOS / iOS 多端自适应的播放器。</p>
-  <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 手机：0.8.8 · Android 电视：0.7.40 · Android Lite：0.5.14 · Windows：0.7.13 · macOS：0.7.6 · iOS：0.9.4 · Apple TV：0.2.2 · HarmonyOS NEXT：0.2.3 · 各端独立更新</p>
+  <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 手机：1.1.01 · Android 电视：1.1.01 · Android Lite：0.5.14 · Windows：0.7.13 · macOS：0.7.6 · iOS：0.9.4 · Apple TV：0.2.2 · HarmonyOS NEXT：0.2.3 · 各端独立更新</p>
   <p><a href="https://github.com/YangG93/novabox/releases"><strong>下载（GitHub Releases）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/YangG93/novabox">源码与版本记录</a></p>
   <p><strong>本软件完全免费，收费的都是二开冒充，请勿付费。</strong>安装包请从本仓库 <a href="https://github.com/YangG93/novabox/releases">Releases</a> 下载，并核对 SHA-256 校验值。</p>
 </div>
