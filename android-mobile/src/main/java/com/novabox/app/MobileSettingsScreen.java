@@ -3255,6 +3255,16 @@ final class MobileSettingsScreen {
                                 "推源 / 同步码",
                                 () -> EditionImpl.showMobileLanTransferSheet(a)),
                         "ms-push-tv"));
+        syncRows.add(
+                tagged(
+                        MobileSectionGroup.navRow(
+                                a,
+                                MobileIcons.IC_DOWNLOAD,
+                                TINT_AMBER,
+                                "推送 APK 到电视",
+                                "安装包直传",
+                                () -> TvApkPushDialog.show(a)),
+                        "ms-push-apk-tv"));
         addSection(a, body, "多端同步与互传", null, syncRows);
 
         // Section ②: 投屏与隐私空间

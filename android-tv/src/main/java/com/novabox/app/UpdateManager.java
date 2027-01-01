@@ -503,6 +503,85 @@ final class UpdateManager {
         if (a.isEmpty() || !a.equals(b)) throw new IOException("signer");
     }
 
+    static final class PushedApk {
+        final String versionName;
+        final int versionCode;
+
+        PushedApk(String versionName, int versionCode) {
+            this.versionName = versionName == null ? "" : versionName;
+            this.versionCode = versionCode;
+        }
+    }
+
+    /** Validates a TV APK uploaded from the mobile app before it can replace the update slot. */
+    static PushedApk verifyPushedApk(Context c, File file) throws Exception {
+        if (file == null || !file.isFile() || file.length() <= 0L)
+            throw new IOException("安装包为空");
+        if (file.length() > 300L * 1024L * 1024L) throw new IOException("安装包超过 300 MB 限制");
+        PackageManager pm = c.getPackageManager();
+        int flags =
+                Build.VERSION.SDK_INT >= 28
+                        ? PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES
+                        : PackageManager.GET_SIGNATURES;
+        PackageInfo next =
+                pm.getPackageArchiveInfo(
+                        file.getAbsolutePath(), flags | PackageManager.GET_META_DATA);
+        if (next == null || next.applicationInfo == null)
+            throw new IOException("安装包损坏或不是有效的 APK");
+        if (!c.getPackageName().equals(next.packageName))
+            throw new IOException("安装包包名不匹配，仅支持 NovaBox");
+        String edition =
+                next.applicationInfo.metaData == null
+                        ? null
+                        : next.applicationInfo.metaData.getString("com.novabox.app.EDITION");
+        if ("mobile".equals(edition))
+            throw new IOException("这是手机端安装包，请选择 TV 版 APK");
+        if (!"tv".equals(edition)) throw new IOException("安装包缺少 TV 版类型标记");
+        PackageInfo current = pm.getPackageInfo(c.getPackageName(), flags);
+        if (next.versionCode < current.versionCode)
+            throw new IOException(
+                    "安装包版本低于电视当前版本（"
+                            + installedVersion(c)
+                            + "），不能降级安装");
+        if (Build.VERSION.SDK_INT >= 24
+                && next.applicationInfo.minSdkVersion > Build.VERSION.SDK_INT)
+            throw new IOException("安装包要求更高的 Android 系统版本");
+        Set<String> a = packageSignatures(current), b = packageSignatures(next);
+        if (a.isEmpty() || !a.equals(b)) throw new IOException("安装包签名与电视端应用不一致");
+        return new PushedApk(next.versionName, next.versionCode);
+    }
+
+    /** Moves a verified mobile-pushed APK into the provider-backed update cache slot. */
+    synchronized void stagePushedApk(File source) throws Exception {
+        if (source == null || !source.isFile()) throw new IOException("安装包已失效");
+        File folder = folder();
+        if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("无法创建更新缓存目录");
+        File tmp = new File(folder, "release.apk.push");
+        try {
+            try (InputStream in = new FileInputStream(source);
+                    OutputStream out = new FileOutputStream(tmp)) {
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                out.flush();
+            }
+            File dest = apk();
+            if (dest.exists() && !dest.delete()) throw new IOException("无法替换旧安装包");
+            if (!tmp.renameTo(dest)) throw new IOException("无法保存安装包");
+        } catch (Exception err) {
+            tmp.delete();
+            throw err;
+        }
+        prefs.edit()
+                .remove("download_sha")
+                .remove("partial_sha")
+                .remove("pending_code")
+                .apply();
+        available = null;
+        message = "已收到手机推送的安装包，请确认安装";
+        changed();
+    }
+
     @SuppressWarnings("deprecation")
     private static Set<String> packageSignatures(PackageInfo info) {
         if (info == null) return Collections.emptySet();

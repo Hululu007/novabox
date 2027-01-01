@@ -2471,6 +2471,35 @@ final class CloudSyncDialog {
             lanBtn.setTag("cloud-sync-lan-connect");
             panel.addView(lanBtn, new LinearLayout.LayoutParams(-1, a.dp(42)));
 
+            a.gap(panel, 16);
+            TextView secTvApk = a.text("三、推送安装包到电视", 14, p.textPrimary);
+            secTvApk.setTypeface(null, Typeface.BOLD);
+            panel.addView(secTvApk);
+            a.gap(panel, 6);
+
+            TextView tvApkHint =
+                    a.text(
+                            "同一 Wi-Fi 下，把 TV 版 APK 直接推送到 NovaBox 电视端；电视校验签名与版本后会弹出安装确认，无需 U 盘。",
+                            12.5f,
+                            p.textSecondary);
+            tvApkHint.setLineSpacing(a.dp(3), 1f);
+            panel.addView(tvApkHint);
+            a.gap(panel, 10);
+
+            TextView pushTvApkBtn =
+                    buildMobileSyncButton(
+                            a,
+                            p,
+                            "推送 APK 到电视（局域网直传）",
+                            false,
+                            () -> {
+                                saveToggleOnly(a, autoEnabled[0], syncSubsEnabled[0]);
+                                dismissActive.run();
+                                TvApkPushDialog.show(a);
+                            });
+            pushTvApkBtn.setTag("cloud-sync-push-apk-tv");
+            panel.addView(pushTvApkBtn, new LinearLayout.LayoutParams(-1, a.dp(44)));
+
             sheetHolder[0] =
                     MobileBottomSheet.showHandle(
                             a, "多端网络同步", "WebDAV 自动云同步 · 局域网点对点互传", null, null, panel, true);

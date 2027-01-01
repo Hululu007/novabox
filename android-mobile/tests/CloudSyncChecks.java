@@ -58,6 +58,7 @@ public final class CloudSyncChecks {
         testWebdavGet409AndChinesePath();
         testJianguoyunRootDiscoveryAndMultiDeviceMerge();
         testConditionalPut409RedirectsAndDiagnostics();
+        testTvApkPushAddressNormalization();
         System.out.println("ALL PASS (" + checks + " checks)");
     }
 
@@ -2501,5 +2502,29 @@ public final class CloudSyncChecks {
             srv.stop(0);
             crossSrv.stop(0);
         }
+    }
+
+    private static void testTvApkPushAddressNormalization() {
+        check(
+                "http://192.168.1.20:45678/admin/abcdef"
+                        .equals(
+                                TvApkPushDialog.normalizeTvAdminBase(
+                                        "  http://192.168.1.20:45678/admin/abcdef/#tab=sync  ")),
+                "TvApkPushDialog strips QR tab fragment and trailing slash from TV admin address");
+        boolean rejectedNoToken = false;
+        try {
+            TvApkPushDialog.normalizeTvAdminBase("http://192.168.1.20:45678/");
+        } catch (Exception expected) {
+            rejectedNoToken = true;
+        }
+        boolean rejectedNonHttp = false;
+        try {
+            TvApkPushDialog.normalizeTvAdminBase("ftp://192.168.1.20/admin/token");
+        } catch (Exception expected) {
+            rejectedNonHttp = true;
+        }
+        check(
+                rejectedNoToken && rejectedNonHttp,
+                "TvApkPushDialog rejects non-admin and non-HTTP TV addresses");
     }
 }

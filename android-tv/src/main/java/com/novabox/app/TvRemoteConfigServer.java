@@ -45,6 +45,7 @@ final class TvRemoteConfigServer implements Closeable {
     private static final int MAX_LIVE_BODY = 12 * 1024 * 1024;
     private static final int MAX_WALLPAPER_BODY = 16 * 1024 * 1024;
     private static final int MAX_BACKUP_BODY = 64 * 1024 * 1024;
+    private static final int MAX_APK_BODY = 300 * 1024 * 1024;
     private static final String CSP =
             "default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; "
                     + "script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'";
@@ -107,6 +108,10 @@ final class TvRemoteConfigServer implements Closeable {
         }
 
         default JSONObject handleBackupImport(String rawJsonBody) throws Exception {
+            return new JSONObject().put("ok", false).put("error", "not_supported");
+        }
+
+        default JSONObject handleApkPushFile(File tempFile) throws Exception {
             return new JSONObject().put("ok", false).put("error", "not_supported");
         }
 
@@ -254,6 +259,7 @@ final class TvRemoteConfigServer implements Closeable {
         if ("live".equals(route)) return MAX_LIVE_BODY;
         if ("wallpaper".equals(route)) return MAX_WALLPAPER_BODY;
         if ("backup/import".equals(route)) return MAX_BACKUP_BODY;
+        if ("apk/push".equals(route)) return MAX_APK_BODY;
         return MAX_BODY;
     }
 
@@ -438,6 +444,35 @@ final class TvRemoteConfigServer implements Closeable {
                     }
                     return;
                 }
+                if ("apk/push".equals(route)) {
+                    File staged = null;
+                    try {
+                        if (len <= 0) {
+                            writeJson(out, 400, "{\"ok\":false,\"error\":\"empty_body\"}");
+                            return;
+                        }
+                        staged = streamExactToTempFile(in, len, "novabox-tv-push-", ".apk");
+                        JSONObject res =
+                                delegate != null
+                                        ? delegate.handleApkPushFile(staged)
+                                        : new JSONObject()
+                                                .put("ok", false)
+                                                .put("error", "no_delegate");
+                        writeJson(out, 200, res.toString());
+                    } catch (EOFException eof) {
+                        writeJson(out, 400, "{\"ok\":false,\"error\":\"incomplete_body\"}");
+                    } catch (Throwable err) {
+                        writeErrJson(out, err);
+                    } finally {
+                        if (staged != null) {
+                            try {
+                                staged.delete();
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    }
+                    return;
+                }
                 if ("backup/import".equals(route)) {
                     File staged = null;
                     try {
@@ -561,7 +596,12 @@ final class TvRemoteConfigServer implements Closeable {
     }
 
     private static File streamExactToTempFile(InputStream in, int length) throws IOException {
-        File tmp = File.createTempFile("tv-remote-backup-", ".json");
+        return streamExactToTempFile(in, length, "tv-remote-backup-", ".json");
+    }
+
+    private static File streamExactToTempFile(
+            InputStream in, int length, String prefix, String suffix) throws IOException {
+        File tmp = File.createTempFile(prefix, suffix);
         try (FileOutputStream fos = new FileOutputStream(tmp)) {
             byte[] buf = new byte[16384];
             int remaining = length;

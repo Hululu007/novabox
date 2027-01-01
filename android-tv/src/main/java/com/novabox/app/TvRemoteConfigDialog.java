@@ -1918,6 +1918,29 @@ final class TvRemoteConfigDialog {
         }
 
         @Override
+        public JSONObject handleApkPushFile(File tempFile) throws Exception {
+            final MainActivity a = requireActivity();
+            if (tempFile == null || !tempFile.isFile() || tempFile.length() <= 0L) {
+                throw new Exception("安装包为空");
+            }
+            final UpdateManager.PushedApk pushed = UpdateManager.verifyPushedApk(a, tempFile);
+            UpdateManager.get(a).stagePushedApk(tempFile);
+            final String versionName = pushed.versionName;
+            final int versionCode = pushed.versionCode;
+            runOnUiSync(
+                    act -> {
+                        if (act.privateMode) throw new Exception("隐私空间已隔离局域网推送");
+                        UpdateScreen.offerPushedApk(act, versionName, versionCode);
+                    });
+            return okMsg(
+                    "已推送到电视：NovaBox "
+                            + versionName
+                            + "（构建 "
+                            + versionCode
+                            + "），请在电视上确认安装");
+        }
+
+        @Override
         public JSONObject handleBackupImportFile(File tempFile) throws Exception {
             final MainActivity a = requireActivity();
             if (tempFile == null || !tempFile.isFile() || tempFile.length() <= 0L) {

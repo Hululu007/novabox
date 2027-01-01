@@ -846,7 +846,7 @@ final class UpdateScreen {
         bottomStrip.addView(sourceVal, new LinearLayout.LayoutParams(-2, -2));
 
         updateColumn.addView(bottomStrip, new LinearLayout.LayoutParams(-1, -2));
-        // Keep the update actions in order; donation opens only after confirmation.
+        // Keep the update actions in a predictable TV D-pad focus order.
         primaryBtn.setNextFocusRightId(secondaryActionBtn.getId());
         primaryBtn.setNextFocusDownId(viewAllNotesBtn.getId());
         secondaryActionBtn.setNextFocusLeftId(primaryBtn.getId());
@@ -856,9 +856,6 @@ final class UpdateScreen {
         modeRow.setNextFocusUpId(viewAllNotesBtn.getId());
         modeRow.setNextFocusDownId(installRow.getId());
         installRow.setNextFocusUpId(modeRow.getId());
-        primaryBtn.setNextFocusUpId(sponsorEntry.getId());
-        secondaryActionBtn.setNextFocusUpId(sponsorEntry.getId());
-        sponsorEntry.setNextFocusDownId(primaryBtn.getId());
 
         a.tvInitialFocus = primaryBtn;
         refresh();
@@ -1907,6 +1904,137 @@ final class UpdateScreen {
             out.write(buf, 0, n);
         }
         out.flush();
+    }
+
+    /** Prompts on TV after a verified APK has been pushed by the mobile app over LAN. */
+    static void offerPushedApk(
+            final MainActivity a, final String versionName, final int versionCode) {
+        if (a == null || a.isFinishing() || a.isDestroyed()) return;
+        final File apk = UpdateManager.get(a).apk();
+        if (!apk.isFile() || apk.length() <= 0L) {
+            a.toast("推送的安装包已失效，请重新推送");
+            return;
+        }
+        String label =
+                (versionName == null || versionName.trim().isEmpty())
+                        ? "构建 " + versionCode
+                        : versionName.trim() + "（构建 " + versionCode + "）";
+        AppDialog dlg =
+                new AppDialog.Builder(a)
+                        .setTitle("收到手机推送的安装包")
+                        .setMessage(
+                                "NovaBox "
+                                        + label
+                                        + " 已通过安装包类型与签名校验。\n\n是否立即安装？覆盖升级会保留本机配置、收藏与观看记录。")
+                        .setPositiveButton("立即安装", (d, n) -> requestPushedApkInstall(a))
+                        .setNegativeButton("稍后", null)
+                        .setDefaultFocusButton(DialogInterface.BUTTON_POSITIVE)
+                        .show();
+        Button pos = dlg.getButton(DialogInterface.BUTTON_POSITIVE);
+        if (pos != null) pos.requestFocus();
+    }
+
+    private static void requestPushedApkInstall(final MainActivity a) {
+        if (!canRequestPackageInstallsCompat(a)) {
+            AppDialog dlg =
+                    new AppDialog.Builder(a)
+                            .setTitle("允许安装推送的安装包")
+                            .setMessage(
+                                    "电视需要允许 NovaBox 安装应用。可先点击「直接尝试安装」；若被系统拦截，请打开授权页面开启「安装未知来源的应用」后重试。")
+                            .setPositiveButton(
+                                    "打开授权页面",
+                                    (d, n) -> {
+                                        if (!openUnknownSourcesSettingsForPushed(a)) {
+                                            a.notice(
+                                                    "请前往电视「设置 → 账号与安全 → 安装未知来源的应用」开启允许。");
+                                        }
+                                    })
+                            .setNegativeButton("直接尝试安装", (d, n) -> launchPushedApkInstaller(a))
+                            .setDefaultFocusButton(DialogInterface.BUTTON_POSITIVE)
+                            .show();
+            Button pos = dlg.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (pos != null) pos.requestFocus();
+            return;
+        }
+        launchPushedApkInstaller(a);
+    }
+
+    private static boolean openUnknownSourcesSettingsForPushed(MainActivity a) {
+        List<Intent> candidates =
+                unknownSourcesSettingsFallbacks(a.getPackageName(), a.isTvDevice());
+        for (Intent intent : candidates) {
+            try {
+                if (a.getPackageManager().resolveActivity(intent, 0) == null) continue;
+                a.startActivityDirect(intent);
+                return true;
+            } catch (RuntimeException ignored) {
+            }
+        }
+        for (Intent intent : candidates) {
+            try {
+                a.startActivityDirect(intent);
+                return true;
+            } catch (RuntimeException ignored) {
+            }
+        }
+        return false;
+    }
+
+    private static void launchPushedApkInstaller(final MainActivity a) {
+        final UpdateManager updates = UpdateManager.get(a);
+        final File apk = updates.apk();
+        if (!apk.isFile() || apk.length() <= 0L) {
+            a.toast("安装包已失效，请重新推送");
+            return;
+        }
+        if (!shouldPreferFileUriForInstall(Build.VERSION.SDK_INT)) {
+            launchPushedApkIntents(a, null, apk);
+            return;
+        }
+        updates.worker.execute(
+                () -> {
+                    final File legacy = stageReadableApkForLegacyInstall(a, apk);
+                    a.ui.post(
+                            () -> {
+                                if (!a.isFinishing() && !a.isDestroyed()) {
+                                    launchPushedApkIntents(a, legacy, apk);
+                                }
+                            });
+                });
+    }
+
+    private static void launchPushedApkIntents(
+            final MainActivity a, File legacyStagedApk, File verifiedApk) {
+        List<Intent> candidates =
+                buildInstallCandidateIntents(Build.VERSION.SDK_INT, legacyStagedApk);
+        PackageManager pm = a.getPackageManager();
+        for (int i = 0; i < candidates.size(); i++) {
+            Intent intent = candidates.get(i);
+            int reqCode = Math.min(INSTALL + i, INSTALL_MAX);
+            try {
+                if (pm != null && pm.resolveActivity(intent, 0) == null) continue;
+                a.startActivityForResult(intent, reqCode);
+                if (a.updateScreen != null) {
+                    a.updateScreen.activeInstallRequestCode = reqCode;
+                    if (legacyStagedApk != null) {
+                        a.updateScreen.stagedLegacyInstallApk = legacyStagedApk;
+                    }
+                }
+                return;
+            } catch (RuntimeException e) {
+                AppLog.w("UpdateScreen", "Resolved pushed installer launch failed: " + intent, e);
+            }
+        }
+        for (Intent candidate : candidates) {
+            try {
+                Intent detached = new Intent(candidate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                a.startActivityDirect(detached);
+                return;
+            } catch (RuntimeException e) {
+                AppLog.w("UpdateScreen", "Detached pushed installer launch failed: " + candidate, e);
+            }
+        }
+        a.notice("当前电视未提供可用的安装器，请开启未知来源安装后重试。");
     }
 
     void prepareInstall() {

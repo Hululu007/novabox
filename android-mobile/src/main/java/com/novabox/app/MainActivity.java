@@ -369,10 +369,12 @@ public final class MainActivity extends Activity {
     static final int REQ_CAMERA_PERMISSION = 1410;
     static final int REQ_PICK_QR_IMAGE = 1411;
     static final int REQ_PICK_BADGE_PACK = 1412;
+    static final int REQ_PICK_APK = 1413;
     private Runnable pendingStorageAction;
     private Runnable pendingCameraAction;
     private MobileQrScannerDialog.UriCallback pendingQrImageCallback;
     private MobileQrScannerDialog.UriCallback pendingBadgePackCallback;
+    private MobileQrScannerDialog.UriCallback pendingApkPushCallback;
 
     static boolean isManageAllFilesAction(String action) {
         return "android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION".equals(action)
@@ -3931,6 +3933,26 @@ public final class MainActivity extends Activity {
         }
     }
 
+    void pickApkForTvPush(MobileQrScannerDialog.UriCallback callback) {
+        if (callback == null) return;
+        pendingApkPushCallback = callback;
+        try {
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setType("*/*");
+            intent.putExtra(
+                    Intent.EXTRA_MIME_TYPES,
+                    new String[] {
+                        "application/vnd.android.package-archive", "application/octet-stream"
+                    });
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(
+                    Intent.createChooser(intent, "选择 TV 版安装包 (.apk)"), REQ_PICK_APK);
+        } catch (Throwable err) {
+            pendingApkPushCallback = null;
+            toast("无法打开系统文件选择器，请先安装文件管理器");
+        }
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
@@ -3954,6 +3976,14 @@ public final class MainActivity extends Activity {
         if (request == REQ_PICK_BADGE_PACK) {
             MobileQrScannerDialog.UriCallback cb = pendingBadgePackCallback;
             pendingBadgePackCallback = null;
+            if (cb != null) {
+                cb.onUriPicked(result == RESULT_OK && data != null ? data.getData() : null);
+            }
+            return;
+        }
+        if (request == REQ_PICK_APK) {
+            MobileQrScannerDialog.UriCallback cb = pendingApkPushCallback;
+            pendingApkPushCallback = null;
             if (cb != null) {
                 cb.onUriPicked(result == RESULT_OK && data != null ? data.getData() : null);
             }

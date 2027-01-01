@@ -127,6 +127,7 @@ public final class TvRemoteConfigChecks {
         final AtomicInteger cleanCalls = new AtomicInteger(0);
         final AtomicInteger subsCalls = new AtomicInteger(0);
         final AtomicInteger sitesCalls = new AtomicInteger(0);
+        final AtomicReference<byte[]> pushedApkBytes = new AtomicReference<byte[]>();
 
         TvRemoteConfigServer.AdminDelegate delegate =
                 new TvRemoteConfigServer.AdminDelegate() {
@@ -263,6 +264,15 @@ public final class TvRemoteConfigChecks {
                                 "NovaBox-backup-test.json",
                                 "{\"version\":1}".getBytes(StandardCharsets.UTF_8),
                                 null);
+                    }
+
+                    @Override
+                    public JSONObject handleApkPushFile(java.io.File tempFile) throws Exception {
+                        byte[] data = java.nio.file.Files.readAllBytes(tempFile.toPath());
+                        pushedApkBytes.set(data);
+                        return new JSONObject()
+                                .put("ok", true)
+                                .put("message", "apk_received:" + data.length);
                     }
 
                     @Override
@@ -478,6 +488,37 @@ public final class TvRemoteConfigChecks {
                             && dupHostResp.startsWith("HTTP/1.1 400")
                             && truncResp.startsWith("HTTP/1.1 400"),
                     "TvRemoteConfigServer rejects missing Host (403), duplicate headers (400), and truncated bodies (400)");
+            // 7b2. POST /api/apk/push streams raw APK bytes to the delegate and enforces size cap
+            String apkPayload = "PK\u0003\u0004novabox-tv-apk-test";
+            String apkPushResp =
+                    rawHttp(
+                            port,
+                            "POST "
+                                    + base
+                                    + "/api/apk/push HTTP/1.1\r\nHost: 127.0.0.1:"
+                                    + port
+                                    + "\r\nContent-Type: application/vnd.android.package-archive\r\nContent-Length: "
+                                    + apkPayload.length()
+                                    + "\r\nConnection: close\r\n\r\n"
+                                    + apkPayload);
+            String apkTooLargeResp =
+                    rawHttp(
+                            port,
+                            "POST "
+                                    + base
+                                    + "/api/apk/push HTTP/1.1\r\nHost: 127.0.0.1:"
+                                    + port
+                                    + "\r\nContent-Type: application/vnd.android.package-archive\r\nContent-Length: "
+                                    + (300L * 1024L * 1024L + 1L)
+                                    + "\r\nConnection: close\r\n\r\n");
+            byte[] received = pushedApkBytes.get();
+            check(
+                    apkPushResp.startsWith("HTTP/1.1 200")
+                            && new JSONObject(bodyOf(apkPushResp)).optBoolean("ok")
+                            && received != null
+                            && new String(received, StandardCharsets.UTF_8).equals(apkPayload)
+                            && apkTooLargeResp.startsWith("HTTP/1.1 413"),
+                    "POST /api/apk/push forwards exact APK bytes and rejects payloads over 300MB (413)");
 
             // 7c. Route-scoped payload caps: 600KB live playlist succeeds, 600KB settings -> 413
             StringBuilder bigPad = new StringBuilder(600 * 1024);
