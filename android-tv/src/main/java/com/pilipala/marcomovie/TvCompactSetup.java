@@ -157,7 +157,7 @@ final class TvCompactSetup extends FrameLayout {
         ImageView brand = new ImageView(context);
         brand.setImageResource(R.drawable.tv_setup_brand_lockup);
         brand.setScaleType(ImageView.ScaleType.FIT_START);
-        brand.setContentDescription("MarcoMovie");
+        brand.setContentDescription("NovaBox");
         brand.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         LinearLayout.LayoutParams brandSize =
                 new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(47));
@@ -450,7 +450,7 @@ final class TvCompactSetup extends FrameLayout {
             lockup = new ImageView(getContext());
             lockup.setImageResource(R.drawable.tv_setup_brand_lockup);
             lockup.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            lockup.setContentDescription("MarcoMovie");
+            lockup.setContentDescription("NovaBox");
             lockup.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
             addView(lockup, new LayoutParams(0, 0, Gravity.CENTER));
             prompt = label(16f, 0xffaeaca8, false);

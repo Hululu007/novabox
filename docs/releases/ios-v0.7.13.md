@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.13 (build 106)
+# NovaBox iOS / iPadOS 0.7.13 (build 106)
 
 > 仅包含 `iOS / iPadOS` 独立版本变更；其他各端保持各自独立版本号与发布包。
 

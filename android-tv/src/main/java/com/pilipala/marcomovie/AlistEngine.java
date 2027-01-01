@@ -24,7 +24,7 @@ import org.json.JSONObject;
  * Native AList v3 media library {@link SourceEngine}.
  *
  * <p>Supports public/guest mounts, username+password JWT auth (with automatic 401 refresh), static
- * token auth, folder passwords, recursive folder browsing via Marco Movie's {@code folder} route,
+ * token auth, folder passwords, recursive folder browsing via NovaBox's {@code folder} route,
  * natural-sorted multi-episode folder grouping, automatic sibling subtitle discovery, direct stream
  * resolution, and AList search.
  */

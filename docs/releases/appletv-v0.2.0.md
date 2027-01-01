@@ -1,4 +1,4 @@
-# Marco Movie Apple TV 0.2.0
+# NovaBox Apple TV 0.2.0
 
 2026 年 12 月 3 日，构建号 6。支持 tvOS 16.0 及以上版本。
 
@@ -11,6 +11,6 @@
 
 ## 安装与验证
 
-从本版附件下载 `MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa` 和对应的 `.sha256` 核对下载内容。`MarcoMovie-0.2.0-appletv-unsigned.ipa` 是内容相同的兼容文件名。此包使用临时签名，支持自签后安装；覆盖安装时沿用现有应用的 Bundle ID 和签名身份。
+从本版附件下载 `NovaBox-0.2.0-tvos-appletv-unsigned.ipa` 和对应的 `.sha256` 核对下载内容。`NovaBox-0.2.0-appletv-unsigned.ipa` 是内容相同的兼容文件名。此包使用临时签名，支持自签后安装；覆盖安装时沿用现有应用的 Bundle ID 和签名身份。
 
 冷启动、遥控器换片、选集、换线、播放定位和续播的验证范围为 Apple TV 模拟器。Android 原生样本在 x86_64 Android 模拟器执行 JNI，再由 tvOS 模拟器回放网关记录并解码第 5 集。实体 Siri Remote 拖动，以及同一局域网内由 ARM Android 宿主向实体 Apple TV 播放，仍待真机复验。

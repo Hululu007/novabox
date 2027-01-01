@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.14
+# NovaBox Windows 0.5.14
 
 发布日期：2026-11-11。应用版本：`0.5.14`（构建号 `64`）。本次更新专门修复 Windows 端播放夸克、UC、百度等网盘 4K / 原画大体积剧集时卡在 `00:00`“正在缓冲…”无限加载的问题，并包含桌面端此前已合入的百度分享重定向签名、详情页分享提示、并发搜索优化与设置页滚动视口修复。
 
@@ -11,10 +11,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐）**：`MarcoMovie-0.5.14-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.14-windows-setup.exe`），SHA-256：`35cc235ccacdac3f3521b7c2dffb919a67a4fd9239c931ea39de3986526ff025`。
-- **绿色便携版**：`MarcoMovie-0.5.14-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.14-windows-x64.zip`），SHA-256：`978c503cadbbfe0c4c1537a6628996fc098e6fac86d834381d6ec0c438b6bff7`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.14-source.zip`，SHA-256：`cf8b6754e6321aeea302ab030005be856e9143a649d0205803450cddaedafe42`。
-- **构建提交**：`deb0a69a55401e6ae1ecaac74f03bb80ec7971d9`。[Windows x64 构建与原生解码检查记录（42966475277）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42966475277) · [公共内容与宿主守卫检查（42965287044）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42965287044)。
+- **安装版（推荐）**：`NovaBox-0.5.14-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.14-windows-setup.exe`），SHA-256：`35cc235ccacdac3f3521b7c2dffb919a67a4fd9239c931ea39de3986526ff025`。
+- **绿色便携版**：`NovaBox-0.5.14-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.14-windows-x64.zip`），SHA-256：`978c503cadbbfe0c4c1537a6628996fc098e6fac86d834381d6ec0c438b6bff7`。
+- **对应源码包**：`NovaBox-windows-v0.5.14-source.zip`，SHA-256：`cf8b6754e6321aeea302ab030005be856e9143a649d0205803450cddaedafe42`。
+- **构建提交**：`deb0a69a55401e6ae1ecaac74f03bb80ec7971d9`。[Windows x64 构建与原生解码检查记录（42966475277）](https://github.com/Pilipala9919/NovaBox/actions/runs/42966475277) · [公共内容与宿主守卫检查（42965287044）](https://github.com/Pilipala9919/NovaBox/actions/runs/42965287044)。
 
 ## 验证范围与已知限制
 

@@ -122,7 +122,7 @@ public final class TvNetdiskMkvPlaybackChecks {
 
         Uri proxyUri = Uri.parse("http://127.0.0.1:9978/proxy?do=quark&id=42");
         MpvPlayer.PreparedHttpHeaders prep =
-                MpvPlayer.prepareHttpHeaders(proxyUri, proxyUri.toString(), raw, "MarcoMovie/0.7");
+                MpvPlayer.prepareHttpHeaders(proxyUri, proxyUri.toString(), raw, "NovaBox/0.7");
 
         boolean hasRawOrigin = false;
         boolean hasRawHost = false;
@@ -151,7 +151,7 @@ public final class TvNetdiskMkvPlaybackChecks {
                         && hasIdentity
                         && hasCookie
                         && "https://pan.quark.cn/".equals(prep.referer)
-                        && "MarcoMovie/0.7".equals(prep.userAgent),
+                        && "NovaBox/0.7".equals(prep.userAgent),
                 "MpvPlayer.prepareHttpHeaders rewrites loopback Origin/Host, strips Range/hop-by-hop"
                         + " headers, and sets Accept-Encoding: identity");
 
@@ -160,7 +160,7 @@ public final class TvNetdiskMkvPlaybackChecks {
         Uri baiduUri = Uri.parse("https://yqall02.baidupcs.com/file/demo.mkv");
         MpvPlayer.PreparedHttpHeaders baiduPrep =
                 MpvPlayer.prepareHttpHeaders(
-                        baiduUri, baiduUri.toString(), Collections.emptyMap(), "MarcoMovie/0.7");
+                        baiduUri, baiduUri.toString(), Collections.emptyMap(), "NovaBox/0.7");
         check(
                 TvCloudShareResolver.BAIDU_UA.equals(baiduPrep.userAgent)
                         && baiduPrep.referer.isEmpty(),
@@ -212,7 +212,7 @@ public final class TvNetdiskMkvPlaybackChecks {
             // 2. Sanitized headers from MpvPlayer.prepareHttpHeaders -> 206 + restored origin
             MpvPlayer.PreparedHttpHeaders livePrep =
                     MpvPlayer.prepareHttpHeaders(
-                            liveUri, liveUri.toString(), raw, "MarcoMovie/0.7");
+                            liveUri, liveUri.toString(), raw, "NovaBox/0.7");
             try (Socket okSock = new Socket("127.0.0.1", port)) {
                 okSock.setSoTimeout(5000);
                 OutputStream out = okSock.getOutputStream();

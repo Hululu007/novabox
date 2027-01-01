@@ -1,4 +1,4 @@
-# Marco Movie 体验评估与优化记录
+# NovaBox 体验评估与优化记录
 
 记录覆盖 0.4.5–0.4.9 Preview；末尾包含 0.4.10 验证结果。作者与维护者：Pilipala。
 

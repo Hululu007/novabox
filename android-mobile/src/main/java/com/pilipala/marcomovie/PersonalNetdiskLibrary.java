@@ -1553,7 +1553,7 @@ final class PersonalNetdiskLibrary {
                         || !current.isCurrent()) return null;
                 folder =
                         createQuarkFolder(
-                                "MarcoMovie-"
+                                "NovaBox-"
                                         + java.util.UUID.randomUUID().toString().substring(0, 12),
                                 cookies,
                                 current);
@@ -2571,7 +2571,7 @@ final class PersonalNetdiskLibrary {
                 JSONObject file = refreshUcFile(item, guard);
                 if (!matchesUcTransfer(file, name, size) || !guard.isCurrent()) return null;
                 String folderName =
-                        "MarcoMovie-" + java.util.UUID.randomUUID().toString().substring(0, 12);
+                        "NovaBox-" + java.util.UUID.randomUUID().toString().substring(0, 12);
                 JSONObject mkdir =
                         new JSONObject()
                                 .put("pdir_fid", "0")
@@ -3640,7 +3640,7 @@ final class PersonalNetdiskLibrary {
             Map<String, String> cookies = NetdiskStore.parseCookieMap(grant);
             String token = "";
             if (baidu) {
-                if (!r.folder.matches("/MarcoMovie-[0-9a-f]{8}-[0-9a-f]{3}")
+                if (!r.folder.matches("/NovaBox-[0-9a-f]{8}-[0-9a-f]{3}")
                         || r.name.contains("/")
                         || r.name.contains("\\")
                         || !verifyBaiduGrant(grant)) return false;
@@ -3755,7 +3755,7 @@ final class PersonalNetdiskLibrary {
                     return null;
                 }
                 query += "&bdstoken=" + urlEncode(value);
-                folder = "/MarcoMovie-" + java.util.UUID.randomUUID().toString().substring(0, 12);
+                folder = "/NovaBox-" + java.util.UUID.randomUUID().toString().substring(0, 12);
                 Map<String, String> personal = baiduHeaders(refreshed, BAIDU_WEB_UA);
                 personal.put("Referer", base + "/disk/main");
                 personal.put("Content-Type", "application/x-www-form-urlencoded");
@@ -4258,7 +4258,7 @@ final class PersonalNetdiskLibrary {
                 MobileShareReader.Entry row = reader.verify(choice);
                 if (row == null || !aliCurrent(session, guard)) return null;
                 String unique =
-                        "MarcoMovie-" + java.util.UUID.randomUUID().toString().substring(0, 12);
+                        "NovaBox-" + java.util.UUID.randomUUID().toString().substring(0, 12);
                 JSONObject body =
                         new JSONObject()
                                 .put("drive_id", session.driveId)
@@ -4984,7 +4984,7 @@ final class PersonalNetdiskLibrary {
 
     // ---- Config Backup Upload / List / Download across Logged-In Personal Netdisks ----
 
-    static final String BACKUP_FOLDER_NAME = "MarcoMovieBackups";
+    static final String BACKUP_FOLDER_NAME = "NovaBoxBackups";
 
     static final class BackupFileEntry {
         final String driveKey;
@@ -5017,7 +5017,7 @@ final class PersonalNetdiskLibrary {
         }
         String safeName =
                 (fileName == null || fileName.trim().isEmpty())
-                        ? "MarcoMovie-mobile-backup.json"
+                        ? "NovaBox-mobile-backup.json"
                         : fileName.trim().replace('/', '_').replace('\\', '_');
         if (!safeName.toLowerCase(Locale.ROOT).endsWith(".json")) safeName += ".json";
         switch (dk) {

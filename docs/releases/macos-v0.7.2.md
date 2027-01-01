@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.7.2
+# NovaBox macOS 0.7.2
 
 发布日期：2026-12-02。应用版本 `0.7.2`（构建号 `78`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。
 
@@ -17,7 +17,7 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包**：`MarcoMovie-0.7.2-macos-desktop.zip`（`146693241` B，兼容别名 `MarcoMovie-0.7.2-macos.zip`），SHA-256：`a9d0ff245c286e3a102a948d445da425fee5a8c195721723c2107722e4617fb9`。
-- **对应源码包**：`MarcoMovie-macos-v0.7.2-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
-- **构建提交与 CI 记录**：精确构建 `macos/` 提交 `a292d5db`。[Build macOS Desktop (Job 143471808586 · Run 46883626275)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46883626275/job/143471808586) / [Public Guardrails (Job 143469117077)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46883626275/job/143469117077)（`2980` 追踪文件公开合规守卫通过、`10/10` macOS Runner 回归检查通过、全量 `1599` 项 Flutter 测试通过 / `15` 项非桌面跳过、`82/82` 项未修改 `.app` `Mpv.framework` 实测通过、`codesign --verify --deep --strict` 无 `get-task-allow`、Universal `arm64 + x86_64` 覆盖主程序 / `Mpv.framework` / `mdk.framework`（`0.40.1`） / `fvp.framework` 与 `Avcodec` `pgssub` 校验通过、`INTEL_LAUNCH_SMOKE=ALIVE_3S`、`CFBundleShortVersionString = 0.7.2` / `CFBundleVersion = 78`）。
+- **macOS 桌面应用包**：`NovaBox-0.7.2-macos-desktop.zip`（`146693241` B，兼容别名 `NovaBox-0.7.2-macos.zip`），SHA-256：`a9d0ff245c286e3a102a948d445da425fee5a8c195721723c2107722e4617fb9`。
+- **对应源码包**：`NovaBox-macos-v0.7.2-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
+- **构建提交与 CI 记录**：精确构建 `macos/` 提交 `a292d5db`。[Build macOS Desktop (Job 143471808586 · Run 46883626275)](https://github.com/Pilipala9919/NovaBox/actions/runs/46883626275/job/143471808586) / [Public Guardrails (Job 143469117077)](https://github.com/Pilipala9919/NovaBox/actions/runs/46883626275/job/143469117077)（`2980` 追踪文件公开合规守卫通过、`10/10` macOS Runner 回归检查通过、全量 `1599` 项 Flutter 测试通过 / `15` 项非桌面跳过、`82/82` 项未修改 `.app` `Mpv.framework` 实测通过、`codesign --verify --deep --strict` 无 `get-task-allow`、Universal `arm64 + x86_64` 覆盖主程序 / `Mpv.framework` / `mdk.framework`（`0.40.1`） / `fvp.framework` 与 `Avcodec` `pgssub` 校验通过、`INTEL_LAUNCH_SMOKE=ALIVE_3S`、`CFBundleShortVersionString = 0.7.2` / `CFBundleVersion = 78`）。
 - **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。

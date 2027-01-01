@@ -58,7 +58,7 @@ final class EmbyEngine implements SourceEngine {
         }
 
         String effectiveUserAgent() {
-            return userAgent.isEmpty() ? "MarcoMovie/1.0" : userAgent;
+            return userAgent.isEmpty() ? "NovaBox/1.0" : userAgent;
         }
 
         String authHeader() {
@@ -87,7 +87,7 @@ final class EmbyEngine implements SourceEngine {
 
     static String deriveEmbyClientName(String userAgent) {
         String ua = sanitizeEmbyUserAgent(userAgent);
-        if (ua.isEmpty()) return "Marco Movie";
+        if (ua.isEmpty()) return "NovaBox";
         String lower = ua.toLowerCase(Locale.ROOT);
         if (lower.contains("senplayer")) return "SenPlayer";
         if (lower.contains("infuse")) return "Infuse-Direct";
@@ -104,12 +104,12 @@ final class EmbyEngine implements SourceEngine {
                 && !head.toLowerCase(Locale.ROOT).startsWith("mozilla")) {
             return head;
         }
-        return "Marco Movie";
+        return "NovaBox";
     }
 
     static String buildEmbyAuthHeader(String userAgent, String device, String token) {
         String client = sanitizeEmbyHeaderAttr(deriveEmbyClientName(userAgent));
-        if (client.isEmpty()) client = "Marco Movie";
+        if (client.isEmpty()) client = "NovaBox";
         String dev = sanitizeEmbyHeaderAttr(device);
         if (dev.isEmpty()) dev = "marco-tv";
         String tok = sanitizeEmbyHeaderAttr(token);
@@ -471,7 +471,7 @@ final class EmbyEngine implements SourceEngine {
         String authHeader = buildEmbyAuthHeader(customUserAgent, device, token);
         String uaHeader =
                 sanitizeEmbyUserAgent(customUserAgent).isEmpty()
-                        ? "MarcoMovie/1.0"
+                        ? "NovaBox/1.0"
                         : sanitizeEmbyUserAgent(customUserAgent);
         for (int hop = 0; hop < 6; hop++) {
             HttpURLConnection conn = (HttpURLConnection) new URL(currentUrl).openConnection();
@@ -923,7 +923,7 @@ final class EmbyEngine implements SourceEngine {
 
         JSONObject profile =
                 new JSONObject()
-                        .put("Name", "Marco Movie TV SDR")
+                        .put("Name", "NovaBox TV SDR")
                         .put("MaxStreamingBitrate", 40000000)
                         .put("DirectPlayProfiles", new JSONArray())
                         .put(

@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.6.2
+# NovaBox macOS 0.6.2
 
 发布日期：2026-11-28。应用版本 `0.6.2`（构建号 `74`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用桌面应用。
 
@@ -10,7 +10,7 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包**：`MarcoMovie-0.6.2-macos-desktop.zip`（`137098074` B，兼容别名 `MarcoMovie-0.6.2-macos.zip`），SHA-256：`bee810d5b7a02fdca92c84a75022e0a2235fcc11e30974c6ec99fe74f28c19ff`。
-- **对应源码包**：`MarcoMovie-macos-v0.6.2-source.zip`（`23463045` B），SHA-256：`fe035c386a0618c30026239fd9ee5f8c41842c043a46ee739cb3313071b51c5a`。
-- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build macOS Desktop (Job 140838786693 · Run 46098959246)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46098959246/job/140838786693) / [Public Guardrails (Job 140836821198)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46098959246/job/140836821198)。
+- **macOS 桌面应用包**：`NovaBox-0.6.2-macos-desktop.zip`（`137098074` B，兼容别名 `NovaBox-0.6.2-macos.zip`），SHA-256：`bee810d5b7a02fdca92c84a75022e0a2235fcc11e30974c6ec99fe74f28c19ff`。
+- **对应源码包**：`NovaBox-macos-v0.6.2-source.zip`（`23463045` B），SHA-256：`fe035c386a0618c30026239fd9ee5f8c41842c043a46ee739cb3313071b51c5a`。
+- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build macOS Desktop (Job 140838786693 · Run 46098959246)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140838786693) / [Public Guardrails (Job 140836821198)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140836821198)。
 - **已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇拦截需右键选择“打开”；物理 Apple Silicon / Intel Mac 手工 GUI 实测仍待补充。

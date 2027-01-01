@@ -23,10 +23,10 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 /**
- * Pure-JVM verification suite for MarcoMovie Android TV Protocol v1.0 implementation.
+ * Pure-JVM verification suite for NovaBox Android TV Protocol v1.0 implementation.
  *
  * <p>Covers frozen framing & strict JSON rules (14 cases), pairing URI validation (16 cases),
- * deterministic MarcoMovie session golden fixtures (10 steps + privacy/blocked guards), real
+ * deterministic NovaBox session golden fixtures (10 steps + privacy/blocked guards), real
  * TLS 1.2/1.3 loopback server security invariants (pin mismatch 0 frames, 5x failure circuit
  * breaker, single lease busy, dedup/conflict/replay, 12 cmd/s rate limit, single-device revocation
  * isolation, idle timeout), and TvSettingsRegistry / storage isolation wiring.
@@ -48,7 +48,7 @@ public final class MarcoRemoteProtocolV1Checks {
     public static void main(String[] args) throws Exception {
         testFramingAndStrictJson();
         testPairingUriVectors();
-        testMarcoMovieSessionFixtures();
+        testNovaBoxSessionFixtures();
         testCertAndFileFallback();
         testRealTlsServerLoopback();
         testSettingsAndIsolationWiring();
@@ -208,7 +208,7 @@ public final class MarcoRemoteProtocolV1Checks {
     }
 
     @SuppressWarnings("unchecked")
-    private static void testMarcoMovieSessionFixtures() {
+    private static void testNovaBoxSessionFixtures() {
         Map<String, Object> initPrompt = new LinkedHashMap<String, Object>();
         initPrompt.put("kind", "search");
         initPrompt.put("title", "全局搜索");
@@ -394,9 +394,9 @@ public final class MarcoRemoteProtocolV1Checks {
             File ks = new File(tmpDir, "identity.p12");
             char[] pw = "test-passphrase-1234".toCharArray();
             MarcoRemoteCert.Identity id1 =
-                    MarcoRemoteCert.loadOrCreateFileIdentity(ks, pw, "MarcoMovie-Test");
+                    MarcoRemoteCert.loadOrCreateFileIdentity(ks, pw, "NovaBox-Test");
             MarcoRemoteCert.Identity id2 =
-                    MarcoRemoteCert.loadOrCreateFileIdentity(ks, pw, "MarcoMovie-Test");
+                    MarcoRemoteCert.loadOrCreateFileIdentity(ks, pw, "NovaBox-Test");
             check(
                     id1.fingerprintSha256.equals(id2.fingerprintSha256),
                     "cert: PKCS12 reload keeps identical SHA-256 fingerprint");
@@ -409,7 +409,7 @@ public final class MarcoRemoteProtocolV1Checks {
 
     @SuppressWarnings("unchecked")
     private static void testRealTlsServerLoopback() throws Exception {
-        MarcoRemoteCert.Identity id = MarcoRemoteCert.createEphemeral("MarcoMovie-Loopback");
+        MarcoRemoteCert.Identity id = MarcoRemoteCert.createEphemeral("NovaBox-Loopback");
         MarcoRemoteMovieModel model = new MarcoRemoteMovieModel();
         MarcoRemoteServer.InMemoryCredentialStore store =
                 new MarcoRemoteServer.InMemoryCredentialStore();

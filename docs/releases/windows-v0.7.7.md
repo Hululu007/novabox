@@ -1,4 +1,4 @@
-# Marco Movie Windows x64 0.7.7
+# NovaBox Windows x64 0.7.7
 
 发布日期：2026-12-15。应用版本 `0.7.7`（构建号 `84`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。
 
@@ -18,8 +18,8 @@
 
 ## 包信息与构建记录
 
-- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.7-windows-x64-setup.exe`（`73242479` B，兼容别名 `MarcoMovie-0.7.7-windows-setup.exe`），SHA-256：`28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4`。
-- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.7-windows-x64-portable.zip`（`102215754` B，兼容别名 `MarcoMovie-0.7.7-windows-x64.zip`），SHA-256：`334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f`。
-- **对应源码包**：`MarcoMovie-windows-v0.7.7-source.zip`（`61048844` B），SHA-256：`4be217511c04ca5eaf9172d1b6c87745019a3b84a29e9940796a91eb5d479cc7`。
+- **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.7-windows-x64-setup.exe`（`73242479` B，兼容别名 `NovaBox-0.7.7-windows-setup.exe`），SHA-256：`28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4`。
+- **Windows 64 位绿色便携版**：`NovaBox-0.7.7-windows-x64-portable.zip`（`102215754` B，兼容别名 `NovaBox-0.7.7-windows-x64.zip`），SHA-256：`334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f`。
+- **对应源码包**：`NovaBox-windows-v0.7.7-source.zip`（`61048844` B），SHA-256：`4be217511c04ca5eaf9172d1b6c87745019a3b84a29e9940796a91eb5d479cc7`。
 - **精确构建提交与验证**：`0b2953a5ce79948d3e6bf110625aece182bded68`。公开内容合规守卫（`3516` 文件）、`README.md` 版本同步守卫、Inno Setup 6.7.3 脚本预检、Windows 与三端一致性 Flutter 测试（`153/153`）、打包 `libmpv-2.dll` 专项回放验证（`13/13`）、内嵌 Python `3.11.9` / Node `22.22.3` 校验及跨平台脚本回归（`58/58`）全部通过。
 - **已知边界**：安装包与便携程序未购买商业代码签名；商业显卡与各类第三方站源实播仍待用户反馈持续验证。

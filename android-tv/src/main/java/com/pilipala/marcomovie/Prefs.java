@@ -383,7 +383,7 @@ final class Prefs {
     }
 
     static boolean isBackupObject(String format, String schema, int version) {
-        return "MarcoMovie-1".equals(format)
+        return "NovaBox-1".equals(format)
                 || ("marco-movie-backup".equals(schema) && (version == 0 || version == 1));
     }
 

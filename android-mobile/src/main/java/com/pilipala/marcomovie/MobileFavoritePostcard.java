@@ -31,18 +31,18 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Native Android 120fps port of the iOS Marco Movie Favorite signature animation ({@code
+ * Native Android 120fps port of the iOS NovaBox Favorite signature animation ({@code
  * FavoritePostcardFlightOverlay}):
  *
  * <ol>
  *   <li>Vintage camera shutter flash + viewfinder brackets + tactile impact ({@code t ∈ [0.00,
  *       0.12]}).
- *   <li>Collectible Marco Movie designer postcard (4 randomly cycled non-repeating variants:
+ *   <li>Collectible NovaBox designer postcard (4 randomly cycled non-repeating variants:
  *       <b>Wavy Postage Stamp</b>, <b>Cinema Ticket Stub</b>, <b>Vintage Air Mail</b>, and <b>35mm
  *       Film Frame</b>) developing out of warm exposure wash ({@code t ∈ [0.04, 0.30]}).
  *   <li>3D perspective quadratic-Bézier parabolic flight straight into the top punch-hole / Dynamic
  *       Island cutout with arrival haptic ({@code t ∈ [0.30, 0.48]}).
- *   <li>Top elastic capsule expansion ({@code Marco Movie · 已收藏 <剧名>}) with mini framed poster
+ *   <li>Top elastic capsule expansion ({@code NovaBox · 已收藏 <剧名>}) with mini framed poster
  *       thumbnail & crimson heart badge ({@code t ∈ [0.44, 0.98]}).
  * </ol>
  *
@@ -689,7 +689,7 @@ final class MobileFavoritePostcard {
     }
 
     /**
-     * Custom-drawn collectible Marco Movie postcard supporting all 4 iOS designer styles with
+     * Custom-drawn collectible NovaBox postcard supporting all 4 iOS designer styles with
      * smooth 8-bit anti-aliased silhouette masking ({@code PorterDuff.Mode.DST_IN}) and
      * {@link BitmapShader} rounded-rect photography — completely eliminating {@code clipPath}
      * jagged edges and aliasing burrs across every corner, stamp scallop, and ticket notch.
@@ -1282,7 +1282,7 @@ final class MobileFavoritePostcard {
         }
     }
 
-    /** Top elastic Dynamic-Island / Punch-Hole confirmation capsule ({@code Marco Movie · 已收藏}). */
+    /** Top elastic Dynamic-Island / Punch-Hole confirmation capsule ({@code NovaBox · 已收藏}). */
     private static final class IslandPillView extends View {
         private final MainActivity a;
         private final String feedbackLine;
@@ -1442,7 +1442,7 @@ final class MobileFavoritePostcard {
             paint.setColor(MobileTheme.withAlpha(0xFFFF2D55, a255));
             canvas.drawPath(hp, paint);
 
-            // Center text: Marco Movie + 已收藏 <title>
+            // Center text: NovaBox + 已收藏 <title>
             float textL = thumbL + thumbW + a.dp(10);
             float textMaxW = Math.max(20f, badgeCx - badgeR - a.dp(10) - textL);
 
@@ -1451,7 +1451,7 @@ final class MobileFavoritePostcard {
             textPaint.setTypeface(Typeface.DEFAULT_BOLD);
             textPaint.setTextSize(a.dp(10f));
             textPaint.setColor(MobileTheme.withAlpha(Color.WHITE, Math.round(140 * contentAlpha)));
-            canvas.drawText("Marco Movie", textL, contentCenterY - a.dp(3), textPaint);
+            canvas.drawText("NovaBox", textL, contentCenterY - a.dp(3), textPaint);
 
             textPaint.setTextSize(a.dp(13f));
             textPaint.setColor(MobileTheme.withAlpha(Color.WHITE, a255));

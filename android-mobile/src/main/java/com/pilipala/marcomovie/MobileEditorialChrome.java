@@ -213,7 +213,7 @@ final class MobileEditorialChrome {
     /**
      * Borderless hidden-trigger Brand Wordmark ({@code brand_horizontal_for_dark} / {@code
      * brand_horizontal_for_light}) aligned on the top-right — visually identical to the original
-     * floating Marco Movie editorial logo (zero pill box, zero border, zero arrow), opening the
+     * floating NovaBox editorial logo (zero pill box, zero border, zero arrow), opening the
      * consolidated Source / Multi-Depot / Netdisk &amp; Config sheet on tap.
      */
     static final class BrandHubPill {
@@ -239,7 +239,7 @@ final class MobileEditorialChrome {
             MainActivity a, boolean overDarkHero, Runnable onTap, Runnable onLongPress) {
         FrameLayout trigger = new FrameLayout(a);
         trigger.setTag("home-brand-hub-pill");
-        trigger.setContentDescription("Marco Movie 源站与配置");
+        trigger.setContentDescription("NovaBox 源站与配置");
         trigger.setBackground(null);
         UiCompat.setElevation(trigger, 0f);
         trigger.setPadding(a.dp(8), a.dp(4), 0, a.dp(4));

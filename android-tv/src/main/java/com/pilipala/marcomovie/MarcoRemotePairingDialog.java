@@ -424,7 +424,7 @@ final class MarcoRemotePairingDialog {
                                         .setMessage(
                                                 "手机「"
                                                         + clientName
-                                                        + "」请求通过加密通道控制 Marco Movie（浏览、搜索、输入与播控）。\n\n确认是您本人的手机后请点击「允许」。")
+                                                        + "」请求通过加密通道控制 NovaBox（浏览、搜索、输入与播控）。\n\n确认是您本人的手机后请点击「允许」。")
                                         .setPositiveButton(
                                                 "允许",
                                                 new DialogInterface.OnClickListener() {

@@ -36,13 +36,13 @@ plugin or third-party service is supported. No installer release is implied.
 
 ## System results at `936e925`
 
-- [Windows/macOS HTTP run 42445466014](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42445466014):
+- [Windows/macOS HTTP run 42445466014](https://github.com/Pilipala9919/NovaBox/actions/runs/42445466014):
   18 tests passed on each OS, including the eight T4 tests. Retained JSON events
   were independently checked for skips, failures and test counts.
-- [Android 6 TV run 42445465886](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42445465886):
+- [Android 6 TV run 42445465886](https://github.com/Pilipala9919/NovaBox/actions/runs/42445465886):
   all 122 source assertions passed, including 22 T4 assertions, plus 25 subtitle
   and 96 home/history assertions. This uses the x86 Android TV system image.
-- [Android 16 phone run 42445465902](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42445465902):
+- [Android 16 phone run 42445465902](https://github.com/Pilipala9919/NovaBox/actions/runs/42445465902):
   both attempts failed at the same Python initialization timeout after the first
   30 existing assertions, before reaching T4. Neither is a passing phone result.
   Original errors and logs are retained; the execution limit was not relaxed.
@@ -54,11 +54,11 @@ installer release.
 ## Phone initialization follow-up at `dd8484f`
 
 After the [Python startup changes](python-host-startup.md), the
-[Android 16 phone run 42448199091](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199091)
+[Android 16 phone run 42448199091](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199091)
 passed all 122 source assertions, including the 22 T4 cases previously not reached.
-The [TV run 42448199093](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199093)
+The [TV run 42448199093](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199093)
 passed the same source cases plus 25 subtitle and 96 home/history assertions.
-[Windows/macOS run 42448199050](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199050)
+[Windows/macOS run 42448199050](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199050)
 each passed 36 HTTP/Python tests, retaining all eight T4 tests without skips.
 Recorded result counts and fixture editions were independently checked. Physical
 device playback and the remaining plugin acceptance requirements are still open.

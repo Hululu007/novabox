@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.6
+# NovaBox iOS / iPadOS 0.7.6
 
 发布日期：2026-11-24。应用版本 `0.7.6`（构建号 `99`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点修复 iOS / iPadOS 14–18 底部 Dock 空白毛玻璃条、图标不可见、播放页悬浮条不自动隐藏以及首次安装冷启动白屏问题。
 
@@ -18,10 +18,10 @@
 
 ## 包信息与构建记录
 
-- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa`（`63909247` B，兼容别名 `MarcoMovie-0.7.6-ios-unsigned.ipa`），SHA-256：`e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a`。
-- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.6-ios14-unsigned.ipa`（`63904663` B），SHA-256：`2e73155cb32176a632afeb715a6c483b526ccda7c4dce5def0791c468e357e4a`。
-- **对应源码包**：`MarcoMovie-ios-v0.7.6-source.zip`（`11564624` B），SHA-256：`949264755a4188e82826d7210c388e5b60b2e4c8b3b278974971b880e046caca`。
-- **构建提交与 CI 记录**：`98b61b6845b324161d404725161431a4e1dce2af`。[iOS 15.0+ 主包构建（Job 138154755838 · Run 45306989710）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45306989710/job/138154755838) / [iOS 14.0+ 兼容包构建（Job 138154755770 · Run 45306989710）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45306989710/job/138154755770) / [公开守卫与离线校验（Job 138153130151）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45306989710/job/138153130151) / [Public content checks（45306945458）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45306945458)。
+- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.6-ios-iphone-ipad-unsigned.ipa`（`63909247` B，兼容别名 `NovaBox-0.7.6-ios-unsigned.ipa`），SHA-256：`e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a`。
+- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.6-ios14-unsigned.ipa`（`63904663` B），SHA-256：`2e73155cb32176a632afeb715a6c483b526ccda7c4dce5def0791c468e357e4a`。
+- **对应源码包**：`NovaBox-ios-v0.7.6-source.zip`（`11564624` B），SHA-256：`949264755a4188e82826d7210c388e5b60b2e4c8b3b278974971b880e046caca`。
+- **构建提交与 CI 记录**：`98b61b6845b324161d404725161431a4e1dce2af`。[iOS 15.0+ 主包构建（Job 138154755838 · Run 45306989710）](https://github.com/Pilipala9919/NovaBox/actions/runs/45306989710/job/138154755838) / [iOS 14.0+ 兼容包构建（Job 138154755770 · Run 45306989710）](https://github.com/Pilipala9919/NovaBox/actions/runs/45306989710/job/138154755770) / [公开守卫与离线校验（Job 138153130151）](https://github.com/Pilipala9919/NovaBox/actions/runs/45306989710/job/138153130151) / [Public content checks（45306945458）](https://github.com/Pilipala9919/NovaBox/actions/runs/45306945458)。
 
 ## 验证范围与已知限制
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 <#
 .SYNOPSIS
-  One-click local official-signing release helper for MarcoMovie Android Mobile,
+  One-click local official-signing release helper for NovaBox Android Mobile,
   Android TV, and Android Lite on Windows.
 .DESCRIPTION
   Pulls main, builds officially signed APKs with MARCOMOVIE_RELEASE=1 (verifying
@@ -160,9 +160,9 @@ $Configs = @{
     ManifestKey  = "android-mobile"
     BuildScript  = "scripts/build_android_mobile.py"
     TagPrefix    = "android-mobile-v"
-    TitlePrefix  = "Marco Movie Android 手机 / 平板"
-    PrimaryFmt   = "MarcoMovie-{0}-android-mobile.apk"
-    AliasFmt     = "MarcoMovie-{0}-mobile.apk"
+    TitlePrefix  = "NovaBox Android 手机 / 平板"
+    PrimaryFmt   = "NovaBox-{0}-android-mobile.apk"
+    AliasFmt     = "NovaBox-{0}-mobile.apk"
     RequireIdsig = $true
     IncludeIdsig = $true
   }
@@ -171,9 +171,9 @@ $Configs = @{
     ManifestKey  = "android-tv"
     BuildScript  = "scripts/build_android_tv.py"
     TagPrefix    = "android-tv-v"
-    TitlePrefix  = "Marco Movie Android TV"
-    PrimaryFmt   = "MarcoMovie-{0}-android-tv.apk"
-    AliasFmt     = "MarcoMovie-{0}-preview.apk"
+    TitlePrefix  = "NovaBox Android TV"
+    PrimaryFmt   = "NovaBox-{0}-android-tv.apk"
+    AliasFmt     = "NovaBox-{0}-preview.apk"
     RequireIdsig = $false
     IncludeIdsig = $true
   }
@@ -182,9 +182,9 @@ $Configs = @{
     ManifestKey  = "android-lite"
     BuildScript  = "scripts/build_lite.py"
     TagPrefix    = "android-lite-v"
-    TitlePrefix  = "Marco Movie Android Lite"
-    PrimaryFmt   = "MarcoMovie-{0}-android-lite.apk"
-    AliasFmt     = "MarcoMovie-{0}-lite.apk"
+    TitlePrefix  = "NovaBox Android Lite"
+    PrimaryFmt   = "NovaBox-{0}-android-lite.apk"
+    AliasFmt     = "NovaBox-{0}-lite.apk"
     RequireIdsig = $false
     IncludeIdsig = $false
   }
@@ -206,7 +206,7 @@ foreach ($p in $Selected) {
   }
 
   # Refuse to overwrite an existing release
-  if (Test-GhReleaseExists -Tag $tag -Repo "Pilipala9919/MarcoMovie") {
+  if (Test-GhReleaseExists -Tag $tag -Repo "Pilipala9919/NovaBox") {
     throw "Release $tag already exists on GitHub; refusing to overwrite. To build only remaining editions, pass e.g. -Platforms tv,lite."
   }
 
@@ -235,11 +235,11 @@ foreach ($p in $Selected) {
     }
   }
 
-  $srcZip = Join-Path $DistDir "MarcoMovie-$tag-source.zip"
+  $srcZip = Join-Path $DistDir "NovaBox-$tag-source.zip"
   if (Test-Path -LiteralPath $srcZip) {
     Remove-Item -LiteralPath $srcZip -Force
   }
-  Invoke-Checked -Exe "git" -CmdArgs @("archive", "--format=zip", "--prefix=MarcoMovie-$tag/", $Sha, "-o", $srcZip)
+  Invoke-Checked -Exe "git" -CmdArgs @("archive", "--format=zip", "--prefix=NovaBox-$tag/", $Sha, "-o", $srcZip)
   $assets += $srcZip
   $assets += (Write-Sha256File -TargetPath $srcZip)
 
@@ -252,7 +252,7 @@ foreach ($p in $Selected) {
   Write-Host "=== Uploading 72h Draft Release $tag ===" -ForegroundColor Green
   $createArgs = @(
     "release", "create", $tag,
-    "-R", "Pilipala9919/MarcoMovie",
+    "-R", "Pilipala9919/NovaBox",
     "--draft", "--latest=false",
     "--target", $Sha,
     "--title", $title,
@@ -265,12 +265,12 @@ foreach ($p in $Selected) {
   if ($p -eq "tv" -and $tag -ne "android-tv-v0.7.25") {
     $oldRes = Invoke-NativeCapture -Exe "gh" -CmdArgs @(
       "release", "view", "android-tv-v0.7.25",
-      "-R", "Pilipala9919/MarcoMovie",
+      "-R", "Pilipala9919/NovaBox",
       "--json", "isDraft", "--jq", ".isDraft"
     )
     if ($oldRes.ExitCode -eq 0 -and $oldRes.Output -eq "true") {
       Write-Host "Removing superseded unpublished draft android-tv-v0.7.25..." -ForegroundColor Yellow
-      Invoke-Checked -Exe "gh" -CmdArgs @("release", "delete", "android-tv-v0.7.25", "-R", "Pilipala9919/MarcoMovie", "-y")
+      Invoke-Checked -Exe "gh" -CmdArgs @("release", "delete", "android-tv-v0.7.25", "-R", "Pilipala9919/NovaBox", "-y")
     }
   }
 }

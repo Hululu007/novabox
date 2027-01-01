@@ -88,7 +88,7 @@ PURE_DEPS = [
 def _fetch_verified(dest: Path, url: str, expected_sha256: str) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
-        req = urllib.request.Request(url, headers={'User-Agent': 'MarcoMovie-Build/1.0'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'NovaBox-Build/1.0'})
         dest.write_bytes(urllib.request.urlopen(req, timeout=60).read())
     actual = hashlib.sha256(dest.read_bytes()).hexdigest()
     if actual != expected_sha256:

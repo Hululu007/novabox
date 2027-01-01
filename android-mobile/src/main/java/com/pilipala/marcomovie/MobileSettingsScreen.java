@@ -3659,7 +3659,7 @@ final class MobileSettingsScreen {
 
         LinearLayout titleRow = a.row();
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = a.text("Marco Movie", 19f, Color.WHITE);
+        TextView name = a.text("NovaBox", 19f, Color.WHITE);
         name.setTypeface(null, Typeface.BOLD);
         titleRow.addView(name, new LinearLayout.LayoutParams(-2, -2));
 
@@ -3890,7 +3890,7 @@ final class MobileSettingsScreen {
                                                 android.content.Context.CLIPBOARD_SERVICE);
                         if (cm != null) {
                             cm.setPrimaryClip(
-                                    android.content.ClipData.newPlainText("MarcoMovie Logs", dump));
+                                    android.content.ClipData.newPlainText("NovaBox Logs", dump));
                             a.toast("已复制运行诊断日志");
                         }
                     });
@@ -3934,7 +3934,7 @@ final class MobileSettingsScreen {
 
         TextView ver =
                 a.text(
-                        "Marco Movie Mobile v" + UpdateManager.installedVersion(a),
+                        "NovaBox Mobile v" + UpdateManager.installedVersion(a),
                         15f,
                         p.textPrimary);
         ver.setTypeface(null, Typeface.BOLD);

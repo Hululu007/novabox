@@ -10,7 +10,7 @@
 | 来源分支 | `fix/android-mobile-0.7.0-20261123` |
 | 通过审阅的提交 | `d4b06a0954e24760377d444a83ca51db2dab7a2f` |
 | 主分支合并提交 | `01a92517b9f290552db312ba6831303faff8b2db`（基于 `44298086a44e20e15b8b53d0b98f555f55f5e5da` 以 `--no-ff` 合入，零改动其他平台文件） |
-| 最终签名 APK | `MarcoMovie-0.7.0-android-mobile.apk`（`100,544,980 B`） |
+| 最终签名 APK | `NovaBox-0.7.0-android-mobile.apk`（`100,544,980 B`） |
 | 最终签名 APK SHA-256 | `fb816102d5a15a1ea8d000827a0ddd1efc4b7212565c5413ccec3302e366a2db` |
 | 签名与对齐校验 | `apksigner verify` v1 / v2 / v3 通过（Signer SHA-256 `2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`）；`zipalign -c -v 4` 通过 |
 | `classes.jar` SHA-256 | `9bd38db13e6d21b9c6835952141be05939f61100f5dd43758f1ee7f94fe1d5b8` |

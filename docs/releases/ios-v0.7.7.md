@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.7
+# NovaBox iOS / iPadOS 0.7.7
 
 发布日期：2026-11-26。应用版本 `0.7.7`（构建号 `100`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点新增首次启动官方渠道与安全防伪声明及设置页联系反馈入口、个人媒体库与 SMB2 / 个人网盘直连浏览，并针对 iPad 冷启动、全屏系统栏、播放器控件排版、多窗口方向监听迁移、画中画及片尾回看续播完成全面加固。
 
@@ -13,10 +13,10 @@
 
 ## 包信息与构建记录
 
-- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa`（`69083281` B，兼容别名 `MarcoMovie-0.7.7-ios-unsigned.ipa`），SHA-256：`948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005`。
-- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.7-ios14-unsigned.ipa`（`69082785` B），SHA-256：`3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76`。
-- **对应源码包**：`MarcoMovie-ios-v0.7.7-source.zip`（`21690001` B），SHA-256：`ded924efe9f527ef754b7e1e614e777a2d6cdc604ad7824cdcf2fd6902c24081`。
-- **构建提交与 CI 记录**：`e628c3ab0e66535646ac33c85782661e6908a15d`（已合入 `main`，同步完成 `macos/` 桌面工程独立拆分）。[iOS 15.0+ 主包构建（Job 139759731848 · Run 45775524017）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45775524017/job/139759731848) / [iOS 14.0+ 兼容包构建（Job 139759731919 · Run 45775524017）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45775524017/job/139759731919) / [公开守卫与离线校验（Job 139758147005）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45775524017/job/139758147005) / [独立 macOS 校验构建（Run 45771010988）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45771010988)。
+- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.7-ios-iphone-ipad-unsigned.ipa`（`69083281` B，兼容别名 `NovaBox-0.7.7-ios-unsigned.ipa`），SHA-256：`948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005`。
+- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.7-ios14-unsigned.ipa`（`69082785` B），SHA-256：`3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76`。
+- **对应源码包**：`NovaBox-ios-v0.7.7-source.zip`（`21690001` B），SHA-256：`ded924efe9f527ef754b7e1e614e777a2d6cdc604ad7824cdcf2fd6902c24081`。
+- **构建提交与 CI 记录**：`e628c3ab0e66535646ac33c85782661e6908a15d`（已合入 `main`，同步完成 `macos/` 桌面工程独立拆分）。[iOS 15.0+ 主包构建（Job 139759731848 · Run 45775524017）](https://github.com/Pilipala9919/NovaBox/actions/runs/45775524017/job/139759731848) / [iOS 14.0+ 兼容包构建（Job 139759731919 · Run 45775524017）](https://github.com/Pilipala9919/NovaBox/actions/runs/45775524017/job/139759731919) / [公开守卫与离线校验（Job 139758147005）](https://github.com/Pilipala9919/NovaBox/actions/runs/45775524017/job/139758147005) / [独立 macOS 校验构建（Run 45771010988）](https://github.com/Pilipala9919/NovaBox/actions/runs/45771010988)。
 
 ## 验证范围与已知限制
 

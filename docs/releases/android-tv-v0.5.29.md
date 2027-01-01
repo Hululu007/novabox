@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.29
+# NovaBox Android 电视 / 盒子 0.5.29
 
 版本代码：93；最低 Android 6 / API23。
 
@@ -19,7 +19,7 @@
 
 ## 安装与校验
 
-- 正式包名：`com.pilipala.marcomovie`（TV edition，保留旧版同字节兼容别名 `MarcoMovie-0.5.29-preview.apk`）。
+- 正式包名：`com.pilipala.marcomovie`（TV edition，保留旧版同字节兼容别名 `NovaBox-0.5.29-preview.apk`）。
 - 精确构建提交：`940ed5027405e0d673329132128797b876977f56`（工作区干净）。
 - TV APK SHA-256：`3e6cda9fd9ce342bfb625717f13528262b4d1d6725ab780ca86b4855634de78f`。
 - 官方签名证书 SHA-256：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，覆盖安装保留配置、收藏与观看记录）。

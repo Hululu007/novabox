@@ -20,4 +20,4 @@
 
 ## 发布记录
 
-Windows 0.5.11 / macOS 0.5.10，构建提交 `3c2ad0dbf3e9d4074aa35ac022169d702e4de379`；[构建和打包解码测试](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42851117410)通过。两端各 578 项检查通过，版本、架构、SHA-256、源码及兼容包名已核对。
+Windows 0.5.11 / macOS 0.5.10，构建提交 `3c2ad0dbf3e9d4074aa35ac022169d702e4de379`；[构建和打包解码测试](https://github.com/Pilipala9919/NovaBox/actions/runs/42851117410)通过。两端各 578 项检查通过，版本、架构、SHA-256、源码及兼容包名已核对。

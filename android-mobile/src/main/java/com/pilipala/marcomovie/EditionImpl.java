@@ -159,7 +159,7 @@ final class EditionImpl {
     }
 
     /**
-     * Mobile-as-controller/sender LAN utility: push current subscription URL to a Marco Movie TV on
+     * Mobile-as-controller/sender LAN utility: push current subscription URL to a NovaBox TV on
      * the same LAN or open a temporary QR receiver for peer-to-peer LAN sync.
      */
     static void showMobileLanTransferSheet(MainActivity a) {
@@ -167,7 +167,7 @@ final class EditionImpl {
         LinearLayout panel = a.vertical();
         panel.setPadding(a.dp(2), a.dp(4), a.dp(2), a.dp(4));
         TextView tip =
-                a.text("输入同一局域网内 Marco Movie 电视端显示的配对地址，即可将手机当前片源地址一键推送至电视：", 13f, p.textSecondary);
+                a.text("输入同一局域网内 NovaBox 电视端显示的配对地址，即可将手机当前片源地址一键推送至电视：", 13f, p.textSecondary);
         tip.setLineSpacing(a.dp(3), 1f);
         panel.addView(tip);
         a.gap(panel, 10);

@@ -1,4 +1,4 @@
-# Marco Movie HarmonyOS NEXT 0.1.4
+# NovaBox HarmonyOS NEXT 0.1.4
 
 发布日期：2026-11-28。应用版本 `0.1.4`（构建号 `1000005`）；最低 HarmonyOS NEXT API 12（通用未签名 `.hap`）。
 

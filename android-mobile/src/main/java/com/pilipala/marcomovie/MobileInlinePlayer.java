@@ -1950,7 +1950,7 @@ final class MobileInlinePlayer {
         String displayTitle =
                 video != null && video.title != null && !video.title.trim().isEmpty()
                         ? video.title.trim()
-                        : "Marco Movie";
+                        : "NovaBox";
         if (rawEpisode != null && rawEpisode.name != null && !rawEpisode.name.trim().isEmpty()) {
             EpisodeNameCleaner.CleanedEpisode cleaned =
                     EpisodeNameCleaner.clean(rawEpisode.name, displayTitle, epNum);

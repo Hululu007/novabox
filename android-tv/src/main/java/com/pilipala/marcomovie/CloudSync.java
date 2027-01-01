@@ -844,7 +844,7 @@ final class CloudSync {
                 if (!schema.isEmpty()
                         && !SCHEMA.equals(schema)
                         && !"marco-movie-backup".equals(schema)
-                        && !"MarcoMovie-1".equals(schema)) {
+                        && !"NovaBox-1".equals(schema)) {
                     throw new IllegalArgumentException("不支持的同步文件格式: " + schema);
                 }
                 if (SCHEMA.equals(schema) && root.optInt("version", 1) > VERSION) {
@@ -911,7 +911,7 @@ final class CloudSync {
                                 SubscriptionItem.fromRemoteJson(savedSubs.optJSONObject(i));
                         if (sub != null) remoteSubs.add(sub);
                     }
-                } else if ("MarcoMovie-1".equals(schema) || "marco-movie-backup".equals(schema)) {
+                } else if ("NovaBox-1".equals(schema) || "marco-movie-backup".equals(schema)) {
                     String origin = root.optString("origin", "").trim();
                     String cfgRaw = root.optString("rawConfig", root.optString("config", ""));
                     SubscriptionItem legacy =
@@ -1275,9 +1275,9 @@ final class CloudSync {
         String folderPrefix = "";
         if (isJianguoyun) {
             if (path.isEmpty() || "/".equals(path)) {
-                folderPrefix = "dav/MarcoMovie/";
+                folderPrefix = "dav/NovaBox/";
             } else if ("/dav".equals(path) || "/dav/".equals(path)) {
-                folderPrefix = "MarcoMovie/";
+                folderPrefix = "NovaBox/";
             }
         }
         if (trimmed.endsWith("/")) {
@@ -1559,7 +1559,7 @@ final class CloudSync {
         if (code == 404 || code == 409) {
             return "WebDAV 写入失败 (HTTP "
                     + code
-                    + ")：目标文件夹不存在或不可写。坚果云请在地址后加一个文件夹名，例如 https://dav.jianguoyun.com/dav/MarcoMovie/";
+                    + ")：目标文件夹不存在或不可写。坚果云请在地址后加一个文件夹名，例如 https://dav.jianguoyun.com/dav/NovaBox/";
         }
         if (code == 405) {
             return "WebDAV 写入失败 (HTTP 405)：服务器不允许写入";
@@ -1574,7 +1574,7 @@ final class CloudSync {
     }
 
     /**
-     * Executes a bidirectional sync against another Marco Movie device's LAN receiver ({@code POST
+     * Executes a bidirectional sync against another NovaBox device's LAN receiver ({@code POST
      * /configure/<token>/sync}).
      */
     static MergeResult syncLanPeer(String peerUrlOrHost, LanPeerCallback callback)
@@ -1774,7 +1774,7 @@ final class CloudSync {
                         new Request.Builder()
                                 .url(collUrl)
                                 .method("MKCOL", null)
-                                .header("User-Agent", "MarcoMovie-Sync/2.0");
+                                .header("User-Agent", "NovaBox-Sync/2.0");
                 if (auth != null && !auth.isEmpty()) {
                     reqBuilder.header("Authorization", auth);
                 }
@@ -1853,7 +1853,7 @@ final class CloudSync {
         conn.setReadTimeout(timeoutMs);
         conn.setUseCaches(false);
         conn.setRequestMethod(method);
-        conn.setRequestProperty("User-Agent", "MarcoMovie-Sync/2.0");
+        conn.setRequestProperty("User-Agent", "NovaBox-Sync/2.0");
         conn.setRequestProperty("Accept", "application/json");
         if (auth != null && !auth.isEmpty()) {
             conn.setRequestProperty("Authorization", auth);

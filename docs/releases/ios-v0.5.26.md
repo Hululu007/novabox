@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.26
+# NovaBox iOS / iPadOS 0.5.26
 
 发布日期：2026-11-14。应用版本：`0.5.26`（构建号 `76`），最低系统要求：iOS / iPadOS 14.0。本次更新新增订阅源各线路手动分组、手动编辑与单条/批量删除能力，并同步补齐更多无 JIT `Wex` / `FTY` / `WoGG` 订阅兼容、镜像防拦截回退、独立原子存储与钥匙串安全加固。
 
@@ -14,9 +14,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.26-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.26-ios-unsigned.ipa`），SHA-256：`ce272a2d92d940483c052de9d9a0ce49b33966a498e6e7eba7ba298ba0624d42`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.26-source.zip`，SHA-256：`90255894dc49d9416af602a4075147e8706fdb0052a642adc19507ad34b26c85`。
-- **构建提交**：`9a7cba393e69825031ac29230cb5afa1e0961d41`。[多端原生构建与校验记录（43575866858）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43575866858)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.26-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.26-ios-unsigned.ipa`），SHA-256：`ce272a2d92d940483c052de9d9a0ce49b33966a498e6e7eba7ba298ba0624d42`。
+- **对应源码包**：`NovaBox-ios-v0.5.26-source.zip`，SHA-256：`90255894dc49d9416af602a4075147e8706fdb0052a642adc19507ad34b26c85`。
+- **构建提交**：`9a7cba393e69825031ac29230cb5afa1e0961d41`。[多端原生构建与校验记录（43575866858）](https://github.com/Pilipala9919/NovaBox/actions/runs/43575866858)。
 
 ## 验证范围与已知限制
 

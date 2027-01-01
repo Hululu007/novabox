@@ -13,23 +13,23 @@ class PackageTests(unittest.TestCase):
     def test_clear_names_retain_exact_installers_and_matching_checksums(self):
         for platform, suffixes in PLATFORMS.items():
             for suffix in suffixes:
-                source = self.out/('MarcoMovie-0.5.1-'+suffix)
+                source = self.out/('NovaBox-0.5.1-'+suffix)
                 source.write_bytes(b'package fixture '+suffix.encode())
                 source.with_name(source.name+'.sha256').write_text(hashlib.sha256(source.read_bytes()).hexdigest()+'  '+source.name+'\n')
             for target in clear_names(self.out, '0.5.1', platform):
                 old = next(old for old, new in ALIASES.items() if target.name.endswith('-'+new))
-                self.assertEqual(target.read_bytes(), (self.out/('MarcoMovie-0.5.1-'+old)).read_bytes())
+                self.assertEqual(target.read_bytes(), (self.out/('NovaBox-0.5.1-'+old)).read_bytes())
                 self.assertEqual(target.with_name(target.name+'.sha256').read_text().split(),
                                  [hashlib.sha256(target.read_bytes()).hexdigest(), target.name])
             clear_names(self.out, '0.5.1', platform)
 
     def test_named_package_validation_happens_before_any_copy(self):
         suffix = 'windows-setup.exe'
-        source = self.out/('MarcoMovie-0.5.1-'+suffix)
+        source = self.out/('NovaBox-0.5.1-'+suffix)
         source.write_bytes(b'first package')
         source.with_name(source.name+'.sha256').write_text(hashlib.sha256(source.read_bytes()).hexdigest()+'  '+source.name+'\n')
         with self.assertRaises(FileNotFoundError): clear_names(self.out, '0.5.1', 'windows')
-        self.assertFalse((self.out/'MarcoMovie-0.5.1-windows-x64-setup.exe').exists())
+        self.assertFalse((self.out/'NovaBox-0.5.1-windows-x64-setup.exe').exists())
         source.with_name(source.name+'.sha256').write_text('a'*64+'  '+source.name+'\n')
         with self.assertRaises(ValueError): clear_names(self.out, '0.5.1', 'windows')
         with self.assertRaises(ValueError): clear_names(self.out, '../escape', 'ios')
@@ -40,7 +40,7 @@ class PackageTests(unittest.TestCase):
         self.out = Path(self.temp.name)
         cards = []
         for suffix in sum(m.SUFFIXES.values(), ()):
-            name = 'MarcoMovie-0.5.0-' + suffix
+            name = 'NovaBox-0.5.0-' + suffix
             cards.append(f'<div class="dl"><h3>{suffix}</h3><p>Existing copy · 12.0 MB</p>'
                          f'<a href="{name}">下载</a><a href="{name}.sha256">校验文件</a>'
                          f'<code>SHA-256：{"a" * 64}</code></div>')
@@ -53,13 +53,13 @@ class PackageTests(unittest.TestCase):
         self.release = dict(tag_name='ios-v0.5.1', published_at='date', draft=False, prerelease=False, body='iOS fixes')
 
     def sync(self, releases=None):
-        with patch.object(m, 'platform_asset', return_value=('https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.1/MarcoMovie-0.5.1-ios-unsigned.ipa', 123456, 'b' * 64, None)):
+        with patch.object(m, 'platform_asset', return_value=('https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', 123456, 'b' * 64, None)):
             return m.sync(self.out, [self.release] if releases is None else releases)
 
     def test_independent_package_preserves_style_other_cards_and_legacy_channel(self):
         self.assertEqual(self.sync(), {'ios': '0.5.1'})
         result = (self.out / 'index.html').read_text(encoding='utf-8')
-        package = dict(url='https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.1/MarcoMovie-0.5.1-ios-unsigned.ipa', size=123456, sha256='b' * 64)
+        package = dict(url='https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', size=123456, sha256='b' * 64)
         expected = m.patch_notes(m.patch_card(self.page, 'ios-unsigned.ipa', package), [m.note_record(self.release)])
         self.assertEqual(result, expected)
         self.assertEqual((self.out / 'updates/stable.json').read_text(), '{"versionName":"0.5.0"}')
@@ -68,8 +68,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result, (self.out / 'index.html').read_text(encoding='utf-8'))
 
     def test_clear_iphone_name_is_preferred_without_changing_card_layout(self):
-        name = 'MarcoMovie-0.5.1-ios-iphone-ipad-unsigned.ipa'
-        release = dict(self.release, assets=[{'name': name}, {'name': 'MarcoMovie-0.5.1-ios-unsigned.ipa'}])
+        name = 'NovaBox-0.5.1-ios-iphone-ipad-unsigned.ipa'
+        release = dict(self.release, assets=[{'name': name}, {'name': 'NovaBox-0.5.1-ios-unsigned.ipa'}])
         with patch.object(m, 'platform_asset', return_value=('https://fixture.invalid/' + name, 123456, 'b'*64, None)) as download:
             m.sync(self.out, [release])
             self.assertEqual(download.call_args.args[1], name)
@@ -84,14 +84,14 @@ class PackageTests(unittest.TestCase):
                       dict(url='https://fixture.invalid/legacy.ipa', size=123, sha256='c'*64)))
 
     def test_appletv_and_harmonyos_independent_releases_sync_and_archive(self):
-        tvos_name = 'MarcoMovie-0.1.0-tvos-appletv-unsigned.ipa'
-        ohos_name = 'MarcoMovie-0.1.0-harmonyos-universal.hap'
+        tvos_name = 'NovaBox-0.1.0-tvos-appletv-unsigned.ipa'
+        ohos_name = 'NovaBox-0.1.0-harmonyos-universal.hap'
         tvos_rel = dict(tag_name='appletv-v0.1.0', published_at='2026-11-17T15:00:00Z',
                         draft=False, prerelease=False, body='Apple TV 首发支持',
-                        assets=[{'name': tvos_name}, {'name': 'MarcoMovie-0.1.0-appletv-unsigned.ipa'}])
+                        assets=[{'name': tvos_name}, {'name': 'NovaBox-0.1.0-appletv-unsigned.ipa'}])
         ohos_rel = dict(tag_name='harmonyos-v0.1.0', published_at='2026-11-17T15:05:00Z',
                         draft=False, prerelease=False, body='HarmonyOS NEXT 首发支持',
-                        assets=[{'name': ohos_name}, {'name': 'MarcoMovie-0.1.0-harmonyos.hap'}])
+                        assets=[{'name': ohos_name}, {'name': 'NovaBox-0.1.0-harmonyos.hap'}])
         def download(rel, name, output):
             return ('https://fixture.invalid/' + name, 2097152, 'd' * 64, None)
         with patch.object(m, 'platform_asset', side_effect=download):
@@ -108,8 +108,8 @@ class PackageTests(unittest.TestCase):
         self.assertIn('HarmonyOS NEXT · 0.1.0', page)
 
     def test_named_windows_card_preserves_the_installed_client_updater(self):
-        names = ['MarcoMovie-0.5.1-windows-x64-setup.exe', 'MarcoMovie-0.5.1-windows-x64-portable.zip',
-                 'MarcoMovie-0.5.1-windows-setup.exe']
+        names = ['NovaBox-0.5.1-windows-x64-setup.exe', 'NovaBox-0.5.1-windows-x64-portable.zip',
+                 'NovaBox-0.5.1-windows-setup.exe']
         release = dict(self.release, tag_name='windows-v0.5.1', assets=[{'name': name} for name in names])
         body = b'installer fixture'
         digest = hashlib.sha256(body).hexdigest()
@@ -126,8 +126,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual((self.out/(names[2]+'.sha256')).read_text().split(), [digest, names[2]])
 
     def test_missing_or_different_windows_updater_alias_prevents_all_writes(self):
-        names = ['MarcoMovie-0.5.1-windows-x64-setup.exe', 'MarcoMovie-0.5.1-windows-x64-portable.zip']
-        legacy = 'MarcoMovie-0.5.1-windows-setup.exe'
+        names = ['NovaBox-0.5.1-windows-x64-setup.exe', 'NovaBox-0.5.1-windows-x64-portable.zip']
+        legacy = 'NovaBox-0.5.1-windows-setup.exe'
         for mismatch in ('missing', 'size', 'digest'):
             listed = names if mismatch == 'missing' else names + [legacy]
             release = dict(self.release, tag_name='windows-v0.5.1', assets=[{'name': name} for name in listed])
@@ -152,7 +152,7 @@ class PackageTests(unittest.TestCase):
         page = (self.out / 'index.html').read_text(encoding='utf-8')
         self.assertIn('0.5.1 · 预览版', page)
         self.assertNotIn(' open>', page)
-        self.assertIn('MarcoMovie-0.5.0-ios-unsigned.ipa', page)
+        self.assertIn('NovaBox-0.5.0-ios-unsigned.ipa', page)
 
     def test_missing_card_fails_without_writes(self):
         (self.out / 'index.html').write_text('<style>unchanged</style>')
@@ -167,7 +167,7 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.sync([dict(self.release, tag_name='ios-v0.4.99')])
         self.assertEqual(path.read_bytes(), original)
         feed = json.loads(original)
-        feed['packages']['MarcoMovie-0.5.1-ios-unsigned.ipa']['sha256'] = 'c' * 64
+        feed['packages']['NovaBox-0.5.1-ios-unsigned.ipa']['sha256'] = 'c' * 64
         path.write_text(json.dumps(feed))
         with self.assertRaises(ValueError): self.sync()
 
@@ -175,7 +175,7 @@ class PackageTests(unittest.TestCase):
         with patch.object(m, 'platform_asset', side_effect=[('first', 10, 'b' * 64, b'installer'), ValueError('missing ZIP')]):
             with self.assertRaises(ValueError): m.sync(self.out, [dict(self.release, tag_name='windows-v0.5.1')])
         self.assertFalse((self.out / 'updates/windows.json').exists())
-        self.assertFalse((self.out / 'MarcoMovie-0.5.1-windows-setup.exe').exists())
+        self.assertFalse((self.out / 'NovaBox-0.5.1-windows-setup.exe').exists())
         self.assertEqual((self.out / 'index.html').read_text(encoding='utf-8'), self.page)
 
     def test_notes_are_complete_escaped_and_archived_for_each_version(self):
@@ -206,8 +206,8 @@ class PackageTests(unittest.TestCase):
 
     def test_shared_release_notes_use_actual_package_platforms(self):
         shared = dict(self.release, tag_name='v0.5.0-preview', body='共用版本的变更', assets=[
-            {'name': 'MarcoMovie-0.5.0-preview.apk'}, {'name': 'MarcoMovie-0.5.0-mobile.apk'},
-            {'name': 'MarcoMovie-0.5.0-ios-unsigned.ipa'}, {'name': 'MarcoMovie-0.5.0-source.zip'}])
+            {'name': 'NovaBox-0.5.0-preview.apk'}, {'name': 'NovaBox-0.5.0-mobile.apk'},
+            {'name': 'NovaBox-0.5.0-ios-unsigned.ipa'}, {'name': 'NovaBox-0.5.0-source.zip'}])
         self.sync([self.release, shared])
         record = m.note_record(shared)
         self.assertEqual(record['platforms'], ['android-tv', 'android-mobile', 'ios'])
@@ -231,7 +231,7 @@ class PackageTests(unittest.TestCase):
 
     def test_visible_package_version_changes_with_download(self):
         page = self.page.replace('<h3>ios-unsigned.ipa</h3>', '<h3>iPhone</h3><span class="package-version">0.5.0</span>')
-        package = dict(url='https://example.invalid/MarcoMovie-0.5.2-ios-unsigned.ipa', size=123, sha256='b'*64)
+        package = dict(url='https://example.invalid/NovaBox-0.5.2-ios-unsigned.ipa', size=123, sha256='b'*64)
         result = m.patch_card(page, 'ios-unsigned.ipa', package)
         self.assertIn('<span class="package-version">0.5.2</span>', result)
 
@@ -247,7 +247,7 @@ class PackageTests(unittest.TestCase):
 
     def test_verbose_release_notes_are_automatically_summarized_and_categorized_on_page(self):
         self.release['body'] = (
-            '# Marco Movie iOS / iPadOS 0.5.25\n\n'
+            '# NovaBox iOS / iPadOS 0.5.25\n\n'
             '发布日期：2026-11-12。应用版本：`0.5.25`（构建号 `75`）。本次更新带来片头片尾独立记忆与网盘解析增强。\n\n'
             '## 核心修复与优化\n\n'
             '- **片头片尾独立记忆**：每部剧集单独保存跳过时长（`StorageService`），不再全局覆盖。\n'
@@ -255,7 +255,7 @@ class PackageTests(unittest.TestCase):
             '- **修复返回首页历史未即时刷新**：退出播放页后立即同步最新观看记录。\n'
             '- **片头片尾独立记忆**：每部剧集单独保存跳过时长，不再全局覆盖。\n\n'
             '## 包信息与构建记录\n\n'
-            '- **未签名 IPA**：`MarcoMovie-0.5.25-ios-unsigned.ipa`，SHA-256：`' + 'a' * 64 + '`。\n'
+            '- **未签名 IPA**：`NovaBox-0.5.25-ios-unsigned.ipa`，SHA-256：`' + 'a' * 64 + '`。\n'
             '- **构建提交**：`0123456789abcdef`。\n\n'
             '## 验证范围与已知限制\n\n'
             '- 通过公共内容守卫检查与全部自动化测试。\n'
@@ -289,7 +289,7 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn('ObsoleteRemovedKey', filtered)
         self.assertNotIn('BadPlaceholder', filtered)
 
-        iss = ppn.windows_installer_script('0.5.18', 'MarcoMovie-0.5.18-windows-setup')
+        iss = ppn.windows_installer_script('0.5.18', 'NovaBox-0.5.18-windows-setup')
         self.assertIn('AppId={{8E9A5D2B-4F31-4C19-9A62-7B8D1E3F4A50}', iss)
         self.assertIn('UsePreviousAppDir=yes', iss)
         self.assertIn('UsePreviousTasks=yes', iss)
@@ -297,20 +297,20 @@ class PackageTests(unittest.TestCase):
         self.assertIn('ShowLanguageDialog=no', iss)
         self.assertIn('创建桌面快捷方式(&D)', iss)
         self.assertIn('Check: RefreshExistingDesktopShortcut', iss)
-        self.assertIn('IconFilename: "{app}\\MarcoMovie-0.5.18.ico"', iss)
+        self.assertIn('IconFilename: "{app}\\NovaBox-0.5.18.ico"', iss)
         self.assertIn("not WizardIsTaskSelected('desktopicon')", iss)
         self.assertNotIn('DeleteFile(', iss)
         self.assertNotIn('{#', iss)
         self.assertIn('CurStepChanged(CurStep: TSetupStep)', iss)
 
     def test_dual_ios_packages_sync_main_and_ios14_into_feed_and_cards(self):
-        main_name = 'MarcoMovie-0.7.5-ios-iphone-ipad-unsigned.ipa'
-        ios14_name = 'MarcoMovie-0.7.5-ios14-unsigned.ipa'
+        main_name = 'NovaBox-0.7.5-ios-iphone-ipad-unsigned.ipa'
+        ios14_name = 'NovaBox-0.7.5-ios14-unsigned.ipa'
         ios14_card = (
             '<div class="dl" data-platform="ios14"><h3>iOS 14</h3>'
             '<p><span class="package-version">0.7.4</span> · 60.0 MB</p>'
-            '<a href="MarcoMovie-0.7.4-ios14-unsigned.ipa">下载</a>'
-            '<a href="MarcoMovie-0.7.4-ios14-unsigned.ipa.sha256">校验文件</a>'
+            '<a href="NovaBox-0.7.4-ios14-unsigned.ipa">下载</a>'
+            '<a href="NovaBox-0.7.4-ios14-unsigned.ipa.sha256">校验文件</a>'
             '<code>SHA-256：' + 'a' * 64 + '</code></div>'
         )
         (self.out / 'index.html').write_text(
@@ -326,8 +326,8 @@ class PackageTests(unittest.TestCase):
                 for n in (
                     main_name,
                     main_name + '.sha256',
-                    'MarcoMovie-0.7.5-ios-unsigned.ipa',
-                    'MarcoMovie-0.7.5-ios-unsigned.ipa.sha256',
+                    'NovaBox-0.7.5-ios-unsigned.ipa',
+                    'NovaBox-0.7.5-ios-unsigned.ipa.sha256',
                     ios14_name,
                     ios14_name + '.sha256',
                 )
@@ -337,7 +337,7 @@ class PackageTests(unittest.TestCase):
             m,
             'platform_asset',
             side_effect=lambda rel, name, out: (
-                'https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.5/' + name,
+                'https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.7.5/' + name,
                 63911322 if 'ios14' in name else 63909667,
                 'c' * 64 if 'ios14' in name else 'b' * 64,
                 None,
@@ -348,8 +348,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(set(feed['packages']), {main_name, ios14_name})
         self.assertEqual(feed['ios14']['sha256'], 'c' * 64)
         page = (self.out / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('MarcoMovie-0.7.5-ios-iphone-ipad-unsigned.ipa.sha256', page)
-        self.assertIn('MarcoMovie-0.7.5-ios14-unsigned.ipa.sha256', page)
+        self.assertIn('NovaBox-0.7.5-ios-iphone-ipad-unsigned.ipa.sha256', page)
+        self.assertIn('NovaBox-0.7.5-ios14-unsigned.ipa.sha256', page)
         self.assertIn('SHA-256：' + 'c' * 64, page)
 
 

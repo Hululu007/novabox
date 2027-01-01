@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Pilipala. SPDX-License-Identifier: GPL-3.0-only
-"""Deterministic procedural demo poster generator for Marco Movie onboarding.
+"""Deterministic procedural demo poster generator for NovaBox onboarding.
 
 Generates 14 abstract film-geometry 2:3 portrait posters (360x540) as 8-bit
 indexed-palette PNGs (IHDR color type 3) with a baked-in top-right "示例 / DEMO"

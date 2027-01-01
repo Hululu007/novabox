@@ -96,7 +96,7 @@ def main():
         if not target.exists() and published.exists() and sha(published.read_bytes()) == expected:
             shutil.copy2(published,target)
         if not target.exists():
-            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=':/'), headers={'User-Agent': 'MarcoMovie-build'}), timeout=30) as response:
+            with urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=':/'), headers={'User-Agent': 'NovaBox-build'}), timeout=30) as response:
                 target.write_bytes(response.read())
         data = target.read_bytes()
         if sha(data) != expected:

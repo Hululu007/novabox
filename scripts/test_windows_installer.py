@@ -16,7 +16,7 @@ from platform_package_names import (
 
 
 def validate_installer_script() -> None:
-    rendered = windows_installer_script('0.0.0', 'MarcoMovie-0.0.0-windows-setup')
+    rendered = windows_installer_script('0.0.0', 'NovaBox-0.0.0-windows-setup')
     assert '{#' not in rendered, 'Unresolved Inno Setup macro placeholder remains'
     assert 'AppId={{8E9A5D2B-4F31-4C19-9A62-7B8D1E3F4A50}' in rendered
     assert 'UsePreviousAppDir=yes' in rendered
@@ -63,10 +63,10 @@ def main():
             directory += struct.pack('<BBBBHHII', size % 256, size % 256, 0, 0,
                                      1, 32, len(data), offset)
             offset += len(data)
-        icon = source / 'MarcoMovie-0.0.0.ico'
+        icon = source / 'NovaBox-0.0.0.ico'
         icon.write_bytes(directory + b''.join(data for _, data in frames))
         shutil.copy2(icon, resources / 'app_icon.ico')
-        portable = output / 'MarcoMovie-0.0.0-windows-x64.zip'
+        portable = output / 'NovaBox-0.0.0-windows-x64.zip'
         with zipfile.ZipFile(portable, 'w') as package:
             package.write(source / 'marco_movie.exe', 'marco_movie.exe')
             package.write(icon, icon.name)
@@ -80,7 +80,7 @@ def main():
         assert rebuild_windows_setup_if_runner_present(output, '0.0.0', str(compiler_path))
         aliases = clear_names(output, '0.0.0', 'windows')
         assert len(aliases) == 2 and all(path.is_file() for path in aliases)
-        assert aliases[0].read_bytes() == (output / 'MarcoMovie-0.0.0-windows-setup.exe').read_bytes()
+        assert aliases[0].read_bytes() == (output / 'NovaBox-0.0.0-windows-setup.exe').read_bytes()
     print('Windows installer script compiled successfully; fixture removed.')
 
 

@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.7.13
+# NovaBox Android 电视 / 盒子 0.7.13
 
 版本代码 125，Android 6.0 及以上，32 位 ARM，支持覆盖升级。
 

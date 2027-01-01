@@ -1249,7 +1249,7 @@ def verify_legacy_runner_upgrade_swiftc(app_path: Path, flutter_dir: Path, work:
               if call.method == "setEnabled", let enabled = call.arguments as? Bool {
                 if enabled {
                   if self?.playbackActivity == nil {
-                    self?.playbackActivity = ProcessInfo.processInfo.beginActivity(options: .idleDisplaySleepDisabled, reason: "Marco Movie Video Playback")
+                    self?.playbackActivity = ProcessInfo.processInfo.beginActivity(options: .idleDisplaySleepDisabled, reason: "NovaBox Video Playback")
                   }
                 } else if let token = self?.playbackActivity {
                   ProcessInfo.processInfo.endActivity(token)

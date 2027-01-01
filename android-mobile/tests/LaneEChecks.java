@@ -977,7 +977,7 @@ public final class LaneEChecks {
 
                     authStripped.set(auth == null);
                     cookieStripped.set(cookie == null);
-                    customHeaderKept.set("MarcoMovie-Test".equals(client));
+                    customHeaderKept.set("NovaBox-Test".equals(client));
 
                     byte[] bytes = xmlBody.getBytes(StandardCharsets.UTF_8);
                     exchange.sendResponseHeaders(200, bytes.length);
@@ -994,7 +994,7 @@ public final class LaneEChecks {
             requestHeaders.put("Authorization", "Bearer sensitive-token-12345");
             requestHeaders.put("Cookie", "session=private_session_id");
             requestHeaders.put("Proxy-Authorization", "Basic secret");
-            requestHeaders.put("X-Custom-Client", "MarcoMovie-Test");
+            requestHeaders.put("X-Custom-Client", "NovaBox-Test");
 
             String body = DanmakuView.fetchDanmaku(originBase + "/danmaku", requestHeaders);
             check(
@@ -1123,11 +1123,11 @@ public final class LaneEChecks {
                 content.contains("defaultUserAgent(Context context)"),
                 "E5: MoviePlayer defines static defaultUserAgent(Context context)");
         check(
-                content.contains("MarcoMovie/\" + version") && content.contains("\"0.5.22\""),
-                "E5: defaultUserAgent falls back to MarcoMovie/0.5.22 dynamically when context is null/missing");
+                content.contains("NovaBox/\" + version") && content.contains("\"0.5.22\""),
+                "E5: defaultUserAgent falls back to NovaBox/0.5.22 dynamically when context is null/missing");
         check(
-                !content.contains("\"MarcoMovie/0.2.0\""),
-                "E5: Outdated hardcoded MarcoMovie/0.2.0 completely eliminated from MoviePlayer");
+                !content.contains("\"NovaBox/0.2.0\""),
+                "E5: Outdated hardcoded NovaBox/0.2.0 completely eliminated from MoviePlayer");
         check(
                 content.contains("sDefaultUserAgent"),
                 "E5: MoviePlayer caches defaultUserAgent in volatile field to prevent repeated IPC binder calls");

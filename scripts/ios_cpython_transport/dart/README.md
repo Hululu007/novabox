@@ -1,7 +1,7 @@
 # Owned-fixture Dart HTTP transport
 
 This pure Dart component is for the isolated iOS CPython/Flutter experiment. It
-does not load user scripts or become a Marco Movie production network backend.
+does not load user scripts or become a NovaBox production network backend.
 Its only allowed targets are one to four host-owned
 `http://127.0.0.1:port/<32-lowercase-hex-token>` bases. Paths must stay within that
 token namespace. Other hosts, HTTPS, credentials, fragments, encoded separators

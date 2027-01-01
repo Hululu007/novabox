@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.17
+# NovaBox Android 电视 / 盒子 0.5.17
 
 发布日期：2026-11-11。版本代码：71。
 
@@ -25,8 +25,8 @@
 ## 验证范围
 
 - 构建提交：`fede0b4e832fdc426a4097bc1a785047f4f59a9a`。
-- [Android 构建与离线检查](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42849589975)的公共检查和 Android 构建任务通过；本版本仅发布 Android TV 安装包。
-- [Android 6 / API 23 电视模拟器回归](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42849589988)共 337 项通过：首页与遥控器 147 项、加载与多源 32 项、字幕 36 项、来源宿主 122 项。
+- [Android 构建与离线检查](https://github.com/Pilipala9919/NovaBox/actions/runs/42849589975)的公共检查和 Android 构建任务通过；本版本仅发布 Android TV 安装包。
+- [Android 6 / API 23 电视模拟器回归](https://github.com/Pilipala9919/NovaBox/actions/runs/42849589988)共 337 项通过：首页与遥控器 147 项、加载与多源 32 项、字幕 36 项、来源宿主 122 项。
 - 检查三行筛选、右侧 Dock、顶部 Dock、放大导航及长更新说明截图。取消请求的确定性回归可在旧实现上复现失败，修复后的调度测试共 28 项通过。
 - 发布包来自上述干净提交的 CI 产物，使用既有正式签名，核对包名、版本代码、SHA-256、ZIP 完整性及重新签名后的有效载荷一致性；旧版本资源保留。
 

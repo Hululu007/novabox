@@ -81,9 +81,9 @@ public final class MobileMediaBadgePackChecks {
                                         "builtin:cinema_obsidian"))
                         && MobileMediaBadgePacks.builtinCatalog().size() == 46
                         && MobileMediaBadgePacks.builtinGroupCount() == 8,
-                "5 built-in badge styles with MarcoMovie Mono-160 default, 4 vector styles, legacy alias migration, and 46 badges across 8 groups");
+                "5 built-in badge styles with NovaBox Mono-160 default, 4 vector styles, legacy alias migration, and 46 badges across 8 groups");
 
-        // 1b. Bundled MarcoMovie-Mono-160 PNG assets & manifest integrity
+        // 1b. Bundled NovaBox-Mono-160 PNG assets & manifest integrity
         Path assetsRoot = root.resolve("android-mobile/src/main/assets");
         Path monoManifestFile =
                 assetsRoot.resolve(
@@ -115,7 +115,7 @@ public final class MobileMediaBadgePackChecks {
         }
         check(
                 all46PngsValid && bundledManifest.groupCount() == 8,
-                "All 46 bundled MarcoMovie-Mono-160 PNG assets exist, carry valid PNG headers, and map 1-to-1 to builtinCatalog");
+                "All 46 bundled NovaBox-Mono-160 PNG assets exist, carry valid PNG headers, and map 1-to-1 to builtinCatalog");
 
         Set<String> mobileKeys = new HashSet<>(Arrays.asList(Prefs.MOBILE_KEYS));
         check(

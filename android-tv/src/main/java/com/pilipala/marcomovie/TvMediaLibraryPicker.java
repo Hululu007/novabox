@@ -133,7 +133,7 @@ final class TvMediaLibraryPicker {
                                 }));
         labels.add("连接 Emby（扫码 / 手动配置）");
         actions.add(() -> EmbyEngine.connect(a));
-        labels.add("资源库切换（NAS / Marco · 首页双击菜单键）");
+        labels.add("资源库切换（NAS / NovaBox · 首页双击菜单键）");
         actions.add(() -> TvNasWorkspace.showLibraryModeChooser(a));
         if (!connectedEmbySites.isEmpty()) {
             labels.add("重新连接已有 Emby");

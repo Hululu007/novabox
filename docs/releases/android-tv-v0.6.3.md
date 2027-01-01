@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.6.3
+# NovaBox Android 电视 / 盒子 0.6.3
 
 发布日期：2026-11-27。应用版本 `0.6.3`（版本代码 `100`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为 Android 电视 / 盒子端深度稳定性、搜索体验与遥控流畅度专项升级：重构 Apple TV 风格全局搜索与分页保焦预算引擎，优化历史页与 200 源切换弹窗帧率，修复受保护音轨解码回退、网盘过期链接续播与长压线程稳定性，并新增首次启动官方渠道提示与联系/反馈二维码入口。
 
@@ -30,9 +30,9 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `MarcoMovie-0.6.3-preview.apk`）。
-- **TV APK SHA-256**：`MarcoMovie-0.6.3-android-tv.apk`（`56883398` B）— `68a08fcc4efd5d92a0c9115a07f2a22c57a71672b9ed215e11d030e4765d0faa`。
-- **对应源码包 SHA-256**：`MarcoMovie-android-tv-v0.6.3-source.zip`（`22504379` B）— `6efcf93864e9e90c68040b80331123da61ee8ad950733c19e15721baafc0382a`。
+- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `NovaBox-0.6.3-preview.apk`）。
+- **TV APK SHA-256**：`NovaBox-0.6.3-android-tv.apk`（`56883398` B）— `68a08fcc4efd5d92a0c9115a07f2a22c57a71672b9ed215e11d030e4765d0faa`。
+- **对应源码包 SHA-256**：`NovaBox-android-tv-v0.6.3-source.zip`（`22504379` B）— `6efcf93864e9e90c68040b80331123da61ee8ad950733c19e15721baafc0382a`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，覆盖安装保留本地配置、收藏与观看记录）。
 - **精确构建提交**：`9dda1053ce395082046baa78243aaf88ffce7bef`。
 - **跨端隔离**：本次仅独立发布 Android 电视 / 盒子（`android-tv-v0.6.3`），Android 手机 / 平板（`0.7.2`）、Android Lite（`0.5.10`）、Windows（`0.7.4`）、macOS（`0.6.1`）、iOS / iPadOS（`0.7.10`）、Apple TV（`0.1.1`）与 HarmonyOS NEXT（`0.1.2`）保持各自独立版本不变。

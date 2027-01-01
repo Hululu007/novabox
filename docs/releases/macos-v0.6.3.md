@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.6.3
+# NovaBox macOS 0.6.3
 
 发布日期：2026-11-28。应用版本 `0.6.3`（构建号 `75`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用桌面应用。
 

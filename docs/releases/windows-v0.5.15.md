@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.15
+# NovaBox Windows 0.5.15
 
 发布日期：2026-11-11。应用版本：`0.5.15`（构建号 `65`）。本次更新专门针对用户反馈的防盗链 `403` 拒绝访问、跨域重定向丢失动态 `Set-Cookie`、无后缀或图片伪装 HLS 分片解码失败，以及 `parse=1` / `jx=1` 二次解析与网页播放页无法起播等问题，新增内置本机 `127.0.0.1` 通用媒体流代理网关与多阶段播放直链解析器，同时补齐 UC / 百度网盘 HLS 播放列表重写与离线下载解析器配置持久化。
 
@@ -11,10 +11,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐）**：`MarcoMovie-0.5.15-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.15-windows-setup.exe`），SHA-256：`3714fadaf6113f6c4966af972eae6e10f89addfde1e73b52e06d32001ad48575`。
-- **绿色便携版**：`MarcoMovie-0.5.15-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.15-windows-x64.zip`），SHA-256：`6de8c3dcf6b5a9c69b9ccfd2ebcf75079424f7433965e6ddd14448ffefb009aa`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.15-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663275)。
+- **安装版（推荐）**：`NovaBox-0.5.15-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.15-windows-setup.exe`），SHA-256：`3714fadaf6113f6c4966af972eae6e10f89addfde1e73b52e06d32001ad48575`。
+- **绿色便携版**：`NovaBox-0.5.15-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.15-windows-x64.zip`），SHA-256：`6de8c3dcf6b5a9c69b9ccfd2ebcf75079424f7433965e6ddd14448ffefb009aa`。
+- **对应源码包**：`NovaBox-windows-v0.5.15-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 

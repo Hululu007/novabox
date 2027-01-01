@@ -120,7 +120,7 @@ final class TvNasHomeScreen {
         View spacer = new View(a);
         topBar.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
 
-        TextView hintPill = a.text("双击菜单键切换 NAS / Marco", 11.5f, TEXT_MUTED);
+        TextView hintPill = a.text("双击菜单键切换 NAS / NovaBox", 11.5f, TEXT_MUTED);
         hintPill.setPadding(a.dp(10), a.dp(5), a.dp(10), a.dp(5));
         GradientDrawable hintBg = new GradientDrawable();
         hintBg.setCornerRadius(a.dp(14));
@@ -132,7 +132,7 @@ final class TvNasHomeScreen {
 
         Button toMarcoBtn =
                 makeTopPill(
-                        "切回 Marco", "nas-home-to-marco", () -> TvNasWorkspace.enterMarcoMode(a));
+                        "切回 NovaBox", "nas-home-to-marco", () -> TvNasWorkspace.enterMarcoMode(a));
         topBar.addView(toMarcoBtn, new LinearLayout.LayoutParams(-2, a.dp(36)));
 
         root.addView(topBar, new LinearLayout.LayoutParams(-1, -2));
@@ -221,7 +221,7 @@ final class TvNasHomeScreen {
                                         TvNasWorkspace.enterNasMode(a, saved);
                                     }
                                 }));
-        labels.add("⇄ 切换资源库（NAS / Marco）");
+        labels.add("⇄ 切换资源库（NAS / NovaBox）");
         actions.add(() -> TvNasWorkspace.showLibraryModeChooser(a));
 
         new AppDialog.Builder(a)
@@ -311,7 +311,7 @@ final class TvNasHomeScreen {
 
         Button backMarco =
                 makeTopPill(
-                        "返回 Marco 资源库",
+                        "返回 NovaBox 资源库",
                         "nas-empty-back-marco",
                         () -> TvNasWorkspace.enterMarcoMode(a));
         row.addView(backMarco, new LinearLayout.LayoutParams(-2, a.dp(42)));

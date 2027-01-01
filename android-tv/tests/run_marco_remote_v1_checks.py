@@ -1,4 +1,4 @@
-"""Compile and run pure-JVM MarcoRemote Protocol v1.0 checks for MarcoMovie Android TV."""
+"""Compile and run pure-JVM MarcoRemote Protocol v1.0 checks for NovaBox Android TV."""
 from pathlib import Path
 import os
 import subprocess

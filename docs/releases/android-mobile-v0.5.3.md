@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.3
+# NovaBox Android 手机 / 平板 0.5.3
 
 发布日期：2026-11-08。适用于 Android 6.0 及以上的 ARM 手机和平板。
 

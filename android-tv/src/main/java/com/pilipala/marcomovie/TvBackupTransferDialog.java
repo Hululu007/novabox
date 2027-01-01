@@ -33,7 +33,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /**
- * TV-native LAN QR transfer dialog for exporting or restoring full Marco Movie backup JSON files
+ * TV-native LAN QR transfer dialog for exporting or restoring full NovaBox backup JSON files
  * without requiring system DocumentsUI or a third-party file manager on the television.
  */
 final class TvBackupTransferDialog {
@@ -353,11 +353,11 @@ final class TvBackupTransferDialog {
                         String html =
                                 "<!doctype html><html><head><meta charset='utf-8'>"
                                         + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-                                        + "<title>Marco Movie 备份下载</title>"
+                                        + "<title>NovaBox 备份下载</title>"
                                         + "<style>body{background:#111318;color:#f5f5f7;font-family:-apple-system,sans-serif;padding:28px;text-align:center}"
                                         + ".card{max-width:420px;margin:24px auto;background:#1c1f26;border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,.12)}"
                                         + "a.btn{display:block;background:#f5f5f7;color:#111318;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:12px;margin-top:18px}</style></head>"
-                                        + "<body><div class='card'><h2>Marco Movie 电视备份</h2>"
+                                        + "<body><div class='card'><h2>NovaBox 电视备份</h2>"
                                         + "<p style='color:#9ca3af;font-size:14px'>点击下方按钮将电视配置与偏好备份保存到手机或电脑</p>"
                                         + "<a class='btn' href='"
                                         + basePath
@@ -372,7 +372,7 @@ final class TvBackupTransferDialog {
                         String html =
                                 "<!doctype html><html><head><meta charset='utf-8'>"
                                         + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-                                        + "<title>Marco Movie 还原备份</title>"
+                                        + "<title>NovaBox 还原备份</title>"
                                         + "<style>body{background:#111318;color:#f5f5f7;font-family:-apple-system,sans-serif;padding:28px;text-align:center}"
                                         + ".card{max-width:420px;margin:24px auto;background:#1c1f26;border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,.12)}"
                                         + "button{width:100%;background:#f5f5f7;color:#111318;border:none;font-weight:700;padding:14px 20px;border-radius:12px;margin-top:16px;font-size:15px}"

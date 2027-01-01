@@ -264,7 +264,7 @@ public final class EmbyLibrary {
         String currentUrl = url;
         URI originUri = new URI(url);
         String authHeader =
-                "MediaBrowser Client=\"Marco Movie\", Device=\"Android\", DeviceId=\""
+                "MediaBrowser Client=\"NovaBox\", Device=\"Android\", DeviceId=\""
                         + device
                         + "\", Version=\"1.0.0\""
                         + (token.length() > 0 ? ", Token=\"" + token + "\"" : "");
@@ -276,7 +276,7 @@ public final class EmbyLibrary {
                 c.setReadTimeout(15000);
                 c.setRequestProperty("Authorization", authHeader);
                 c.setRequestProperty("X-Emby-Authorization", authHeader);
-                c.setRequestProperty("User-Agent", "MarcoMovie/1.0");
+                c.setRequestProperty("User-Agent", "NovaBox/1.0");
                 if (token.length() > 0) c.setRequestProperty("X-Emby-Token", token);
                 c.setRequestProperty("Accept", "application/json");
                 if (body != null) {
@@ -434,7 +434,7 @@ public final class EmbyLibrary {
         String wanted = q.containsKey("MediaSourceId") ? q.get("MediaSourceId") : id;
         JSONObject profile =
                 new JSONObject()
-                        .put("Name", "Marco Movie")
+                        .put("Name", "NovaBox")
                         .put("MaxStreamingBitrate", 80000000)
                         .put(
                                 "DirectPlayProfiles",
@@ -665,7 +665,7 @@ public final class EmbyLibrary {
         id = segment(id);
         JSONObject profile =
                 new JSONObject()
-                        .put("Name", "Marco Movie Live")
+                        .put("Name", "NovaBox Live")
                         .put("MaxStreamingBitrate", 80000000)
                         .put(
                                 "DirectPlayProfiles",

@@ -9,7 +9,7 @@
 // resume / seek (BT.1886 transfer: linearize(vec4(1.0)).r == 1.0 -> instant frame-0 IPT-PQ-C2 ->
 // BT.2390 SDR conversion with zero Java round-trip and zero 1-frame flash).
 
-//!DESC MarcoMovie-DolbyVision-P5-IPT-PQ-C2-BT2390
+//!DESC NovaBox-DolbyVision-P5-IPT-PQ-C2-BT2390
 //!HOOK MAIN
 //!BIND HOOKED
 

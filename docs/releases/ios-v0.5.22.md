@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.22
+# NovaBox iOS / iPadOS 0.5.22
 
 发布日期：2026-11-11。应用版本：`0.5.22`（构建号 `72`），最低系统要求：iOS / iPadOS 14.0。本次更新集中解决点播与直播防盗链 `403` 拒绝访问、跨域 CDN 跳转丢失动态 `Set-Cookie`、无后缀或图片伪装 HLS 分片无法起播，以及 `parse=1` / `jx=1` 二次解析与动态网页播放页无法提取真实视频流的问题，新增内置本机 `127.0.0.1` 通用媒体流代理网关、三级播放解析器与 iOS 原生无界面 `WKWebView` 媒体嗅探兜底，并补齐 UC / 百度网盘 HLS 改写。
 
@@ -20,9 +20,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.22-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.22-ios-unsigned.ipa`），SHA-256：`cd2549c69f3e0dc090c65675d4fd380ad7545cd7d68d4ea6a9d6634b143e600b`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.22-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663275)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.22-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.22-ios-unsigned.ipa`），SHA-256：`cd2549c69f3e0dc090c65675d4fd380ad7545cd7d68d4ea6a9d6634b143e600b`。
+- **对应源码包**：`NovaBox-ios-v0.5.22-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 

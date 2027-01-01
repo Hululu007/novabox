@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.17
+# NovaBox Windows 0.5.17
 
 发布日期：2026-11-12。应用版本：`0.5.17`（构建号 `67`）。本次更新正式上线全平台互通的 **`marco-movie-sync` v2 多端网络同步**（支持用户自配 WebDAV 自动云同步与局域网点对点双向直连同步），打通 Windows 电脑与电视、手机、平板及 macOS 之间的观看进度、收藏列表与可选公开订阅源配置同步。
 
@@ -10,10 +10,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐）**：`MarcoMovie-0.5.17-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.17-windows-setup.exe`），SHA-256：`de219828f826ed27feb66424c7d81c2e5f5d8d4ae8497620d37772fc3225bd25`。
-- **绿色便携版**：`MarcoMovie-0.5.17-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.17-windows-x64.zip`），SHA-256：`f82d1896cffda46be4327cb3c83106a0b140712e0a89875d90a4d66a20279230`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.17-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43147174023)。
+- **安装版（推荐）**：`NovaBox-0.5.17-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.17-windows-setup.exe`），SHA-256：`de219828f826ed27feb66424c7d81c2e5f5d8d4ae8497620d37772fc3225bd25`。
+- **绿色便携版**：`NovaBox-0.5.17-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.17-windows-x64.zip`），SHA-256：`f82d1896cffda46be4327cb3c83106a0b140712e0a89875d90a4d66a20279230`。
+- **对应源码包**：`NovaBox-windows-v0.5.17-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
 
 ## 验证范围与已知限制
 

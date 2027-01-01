@@ -1,6 +1,6 @@
 """Run the production embedded Node engine/scripts inside an iOS simulator.
 
-This app is a CI-only runtime fixture, not a published Marco Movie package.
+This app is a CI-only runtime fixture, not a published NovaBox package.
 It does not establish physical-device playback or Flutter UI compatibility.
 """
 from pathlib import Path

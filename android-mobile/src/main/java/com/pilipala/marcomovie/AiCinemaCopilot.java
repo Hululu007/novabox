@@ -27,7 +27,7 @@ import org.json.JSONObject;
  *       external subtitle lines at the current playback position.
  *   <li><b>Tonight's Watch AI Discovery</b>: takes natural-language mood/taste prompts plus local
  *       watch-history &amp; favorites titles (on-device titles only) and outputs clickable title
- *       cards that immediately trigger Marco Movie's native multi-source search.
+ *       cards that immediately trigger NovaBox's native multi-source search.
  * </ol>
  */
 final class AiCinemaCopilot {

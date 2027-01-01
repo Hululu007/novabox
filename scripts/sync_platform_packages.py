@@ -53,7 +53,7 @@ def note_record(release):
     names = {asset.get('name') for asset in release.get('assets', [])}
     platforms = [platform] if platform else list(dict.fromkeys(
         p for suffix, p in NOTE_SUFFIXES.items()
-        if f'MarcoMovie-{version}-{suffix}' in names))
+        if f'NovaBox-{version}-{suffix}' in names))
     if not platforms:
         return None
     notes = release.get('body') or ''
@@ -360,7 +360,7 @@ def patch_card(page, suffix, package):
     aliases.update(CLEAR_NAMES)
     aliases.update({new: old for old, new in CLEAR_NAMES.items()})
     endings = [suffix] + ([aliases[suffix]] if suffix in aliases else [])
-    name_pattern = r'MarcoMovie-\d+\.\d+\.\d+-(?:' + '|'.join(map(re.escape, endings)) + ')'
+    name_pattern = r'NovaBox-\d+\.\d+\.\d+-(?:' + '|'.join(map(re.escape, endings)) + ')'
     cards = list(re.finditer(r'<div class="dl"(?:\s+[^>]*)?>.*?</div>', page, re.S))
     matches = [card for card in cards if re.search(name_pattern, card[0])]
     if len(matches) != 1:
@@ -378,7 +378,7 @@ def patch_card(page, suffix, package):
     if hashes != 1 or sizes != 1:
         raise ValueError('Missing existing checksum or size: ' + suffix)
     # New layout exposes the package version; older templates remain supported.
-    version = re.search(r'MarcoMovie-(\d+\.\d+\.\d+)-', package['url'])
+    version = re.search(r'NovaBox-(\d+\.\d+\.\d+)-', package['url'])
     if version:
         replacement = re.sub(r'(<span class="package-version">)[^<]*(</span>)',
                              lambda m: m[1] + version[1] + m[2], replacement)
@@ -406,9 +406,9 @@ def sync(output, releases=None):
         names = {asset.get('name') for asset in release.get('assets', [])}
         for suffix in suffixes:
             preferred = CLEAR_NAMES.get(suffix, suffix)
-            name = f'MarcoMovie-{version}-{preferred}'
+            name = f'NovaBox-{version}-{preferred}'
             if name not in names:
-                name = f'MarcoMovie-{version}-{suffix}'
+                name = f'NovaBox-{version}-{suffix}'
             href, size, digest, body = platform_asset(release, name, output)
             package = dict(size=size, sha256=digest, url=href if href.startswith('https://') else BASE + name)
             packages[name] = package
@@ -418,7 +418,7 @@ def sync(output, releases=None):
             page = patch_card(page, suffix, package)
         optional_fields = {}
         for opt_suffix in OPTIONAL_SUFFIXES.get(platform, ()):
-            opt_name = f'MarcoMovie-{version}-{opt_suffix}'
+            opt_name = f'NovaBox-{version}-{opt_suffix}'
             if opt_name in names and (opt_name + '.sha256') in names:
                 href, size, digest, body = platform_asset(release, opt_name, output)
                 opt_package = dict(size=size, sha256=digest, url=href if href.startswith('https://') else BASE + opt_name)
@@ -428,7 +428,7 @@ def sync(output, releases=None):
                     files[opt_name + '.sha256'] = (digest + '  ' + opt_name + '\n').encode('ascii')
                 if opt_suffix == 'ios14-unsigned.ipa':
                     optional_fields['ios14'] = opt_package
-                if re.search(r'MarcoMovie-\d+\.\d+\.\d+-' + re.escape(opt_suffix), page):
+                if re.search(r'NovaBox-\d+\.\d+\.\d+-' + re.escape(opt_suffix), page):
                     page = patch_card(page, opt_suffix, opt_package)
         feed = dict(schema=1, platform=platform, versionName=version, prerelease=False,
                     notes=release.get('body') or '', packages=packages,
@@ -438,7 +438,7 @@ def sync(output, releases=None):
             # Installed 0.5.x clients require this exact legacy filename. The
             # public card can use the clearer name, but the update channel must
             # retain a verified, byte-identical alias until those clients migrate.
-            legacy_name = f'MarcoMovie-{version}-windows-setup.exe'
+            legacy_name = f'NovaBox-{version}-windows-setup.exe'
             setup = next(package for name, package in packages.items()
                          if name.endswith(('-windows-x64-setup.exe', '-windows-setup.exe')))
             if legacy_name not in packages:

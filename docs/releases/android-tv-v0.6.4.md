@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.6.4
+# NovaBox Android 电视 / 盒子 0.6.4
 
 发布日期：2026-11-28。应用版本 `0.6.4`（版本代码 `101`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为 Android 电视 / 盒子端流畅度、剧集海报加载、多仓与脚本兼容性、盘搜弹幕体验及跨端 WebDAV / Emby 直连能力专项升级。
 
@@ -23,12 +23,12 @@
 
 ## 验证范围与实机证据
 
-- **精确构建提交与云端双核复验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 `check_public_content.py`（`2885` 文件）、`format_java --check`、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`945` 应用类）、`run_guard_checks.py`（`170` 项）、`Build Multiplatform` Run [46096257329](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46096257329)（[Guardrails Job 140828164811](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46096257329/job/140828164811)、[Android TV & Lite Job 140830652662](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46096257329/job/140830652662)）及 Android TV 全套纯 JVM 回归。
+- **精确构建提交与云端双核复验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 `check_public_content.py`（`2885` 文件）、`format_java --check`、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`945` 应用类）、`run_guard_checks.py`（`170` 项）、`Build Multiplatform` Run [46096257329](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329)（[Guardrails Job 140828164811](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140828164811)、[Android TV & Lite Job 140830652662](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140830652662)）及 Android TV 全套纯 JVM 回归。
 - **物理电视真机升级验收**：在小米电视 Android 9（`MiTV-ASTP0`，`armeabi-v7a`）完成从 `0.6.3 (100)` 保留配置无损覆盖安装至 `0.6.4 (101)` 与冷启动拉起（零崩溃）。更多品牌电视与完整长片播放仍待继续覆盖。
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.6.4-preview.apk`）。
-- **TV APK SHA-256**：`MarcoMovie-0.6.4-android-tv.apk`（`56936646` B）— `d04df3eba20e728176bd79af3693d63b6e94ddc672a829d3e181f334e513dd3b`。
-- **对应源码包 SHA-256**：`MarcoMovie-android-tv-v0.6.4-source.zip`（`23452700` B）— `8fd9380f5472886b1ed26b156f3514be4a7b966251901e655f094f535a51568a`。
+- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `NovaBox-0.6.4-preview.apk`）。
+- **TV APK SHA-256**：`NovaBox-0.6.4-android-tv.apk`（`56936646` B）— `d04df3eba20e728176bd79af3693d63b6e94ddc672a829d3e181f334e513dd3b`。
+- **对应源码包 SHA-256**：`NovaBox-android-tv-v0.6.4-source.zip`（`23452700` B）— `8fd9380f5472886b1ed26b156f3514be4a7b966251901e655f094f535a51568a`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。

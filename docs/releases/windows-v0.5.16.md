@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.16
+# NovaBox Windows 0.5.16
 
 发布日期：2026-11-11。应用版本：`0.5.16`（构建号 `66`）。本次更新专门针对用户反馈的 Windows 端播放 4K 资源“放一秒卡一秒”、同名剧集（如 2026 年《谷雨》）误拉取人物/主播自拍头像，以及全局页面切换与滚动动画掉帧卡顿问题，重构本地代理连续推流与 `libmpv` 4K 硬解缓冲管线、补齐海报人物过滤与年份隔离，并引入 Windows 专属轻量级渲染与过渡快路径。
 
@@ -10,10 +10,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐）**：`MarcoMovie-0.5.16-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.16-windows-setup.exe`），SHA-256：`3eefd662aebc328c22b7e3e5196df0166cf3fcbf3b379cc2b5d266f83f4eee13`。
-- **绿色便携版**：`MarcoMovie-0.5.16-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.16-windows-x64.zip`），SHA-256：`6d775b55d38d76d4fe89576554f16fb92843fb064ff7322d946109de7f75b406`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.16-source.zip`，SHA-256：`69cefbd489a7a14b4062bcf356d661d329fbfbf9b5d0db55d4910b7a9b19a609`。
-- **构建提交**：`b2a23f1b082ca471b6d9f4d4590d09cf0d46527a`。[Windows x64 原生构建与解码校验记录（43051022050 / 130629223487）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43051022050/job/130629223487) · [跨平台片源回归（43051022516）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43051022516) · [公共内容守卫（43051021918）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43051021918)。
+- **安装版（推荐）**：`NovaBox-0.5.16-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.16-windows-setup.exe`），SHA-256：`3eefd662aebc328c22b7e3e5196df0166cf3fcbf3b379cc2b5d266f83f4eee13`。
+- **绿色便携版**：`NovaBox-0.5.16-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.16-windows-x64.zip`），SHA-256：`6d775b55d38d76d4fe89576554f16fb92843fb064ff7322d946109de7f75b406`。
+- **对应源码包**：`NovaBox-windows-v0.5.16-source.zip`，SHA-256：`69cefbd489a7a14b4062bcf356d661d329fbfbf9b5d0db55d4910b7a9b19a609`。
+- **构建提交**：`b2a23f1b082ca471b6d9f4d4590d09cf0d46527a`。[Windows x64 原生构建与解码校验记录（43051022050 / 130629223487）](https://github.com/Pilipala9919/NovaBox/actions/runs/43051022050/job/130629223487) · [跨平台片源回归（43051022516）](https://github.com/Pilipala9919/NovaBox/actions/runs/43051022516) · [公共内容守卫（43051021918）](https://github.com/Pilipala9919/NovaBox/actions/runs/43051021918)。
 
 ## 验证范围与已知限制
 

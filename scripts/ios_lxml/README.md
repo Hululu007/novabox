@@ -48,7 +48,7 @@ app; it must not take over an unrelated component's shared library callbacks.
 
 ## iOS native result and product integration
 
-[Run 42477373003](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42477373003)
+[Run 42477373003](https://github.com/Pilipala9919/NovaBox/actions/runs/42477373003)
 at `9214d45b7551d7088f0ae0c03fb6174b08467361` passed the ARM64 iOS 18.5
 simulator probe on CPython 3.14.10. Thirteen core behaviors completed 650 repeated
 assertions across three distinct own-GIL interpreters, including use after the
@@ -72,7 +72,7 @@ are not claimed by this result.
 
 ## Full iPhone/iPad validation package
 
-[Build 42478121521](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42478121521)
+[Build 42478121521](https://github.com/Pilipala9919/NovaBox/actions/runs/42478121521)
 at `f494d489d0de8e3263a140fbd609ecd61debb6d0` passed 354 Flutter tests and
 produced the unpublished iOS 0.5.1 (51) validation IPA. Package inspection verified
 all three lxml frameworks and import markers, 208 lxml package/resource/license
@@ -81,7 +81,7 @@ hashes matched that commit, and 2,987 staged runtime files matched the package.
 The 152 native Mach-O binaries are device ARM64 with deployment targets no newer
 than iOS 14; this is not evidence of running on iOS 14 or a physical device.
 
-`MarcoMovie-0.5.1-ios-iphone-ipad-unsigned.ipa` is 64,957,504 bytes, SHA-256
+`NovaBox-0.5.1-ios-iphone-ipad-unsigned.ipa` is 64,957,504 bytes, SHA-256
 `db08a9561256cfbfa1b1cc9072b9ffa6fa42ee3e518930c76ee26c08dbe0cc27`.
 The native Python dispatcher is selected, no owned probe fixture is bundled, and
 the package includes the latest PIN dialog and mobile fullscreen fixes. No

@@ -416,7 +416,7 @@ final class DlnaCastClient {
 
     static String buildDidlMetadata(String mediaUrl, String title) {
         String safeTitle =
-                title == null || title.trim().isEmpty() ? "Marco Movie 投屏视频" : title.trim();
+                title == null || title.trim().isEmpty() ? "NovaBox 投屏视频" : title.trim();
         String safeUrl = mediaUrl == null ? "" : mediaUrl.trim();
         String ext = LanCastMediaRelay.inferExtensionSuffix(safeUrl, "");
         String protoMime = "video/*";
@@ -568,7 +568,7 @@ final class DlnaCastClient {
                         + "ST: "
                         + st
                         + "\r\n"
-                        + "USER-AGENT: Android/12 UPnP/1.0 MarcoMovie/1.0\r\n\r\n";
+                        + "USER-AGENT: Android/12 UPnP/1.0 NovaBox/1.0\r\n\r\n";
         return msg.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -857,7 +857,7 @@ final class DlnaCastClient {
                 conn.setConnectTimeout(timeoutMs);
                 conn.setReadTimeout(timeoutMs);
                 conn.setInstanceFollowRedirects(false);
-                conn.setRequestProperty("User-Agent", "MarcoMovie-DLNA/1.0");
+                conn.setRequestProperty("User-Agent", "NovaBox-DLNA/1.0");
                 conn.setRequestProperty("Connection", "close");
                 int code = conn.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
@@ -1077,7 +1077,7 @@ final class DlnaCastClient {
             conn.setFixedLengthStreamingMode(payload.length);
             conn.setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\"");
             conn.setRequestProperty("SOAPACTION", "\"" + safeServiceType + "#" + safeAction + "\"");
-            conn.setRequestProperty("User-Agent", "MarcoMovie-DLNA/1.0");
+            conn.setRequestProperty("User-Agent", "NovaBox-DLNA/1.0");
             conn.setRequestProperty("Connection", "close");
             try (OutputStream out = conn.getOutputStream()) {
                 out.write(payload);

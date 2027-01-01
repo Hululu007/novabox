@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.5.13
+# NovaBox macOS 0.5.13
 
 发布日期：2026-11-11。应用版本：`0.5.13`（构建号 `63`）。本次更新专门解决防盗链片源 `403` 拒绝访问、跨域重定向丢失动态 `Set-Cookie`、无后缀或图片伪装 HLS 分片无法播放，以及 `parse=1` / `jx=1` 二次解析与动态网页播放页无法起播的问题，新增内置本机 `127.0.0.1` 通用媒体流代理网关、三级播放解析器与 macOS 原生无界面 `WKWebView` 媒体嗅探兜底，并同步合入直播包装地址解包、`T4` / `Appgz` / `AppTT` 协议适配与全网盘 HLS 重写。
 
@@ -11,11 +11,11 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包（Apple Silicon / Intel）**：`MarcoMovie-0.5.13-macos-desktop.zip`（更新兼容别名 `MarcoMovie-0.5.13-macos.zip`），SHA-256：`9450c1396cf2240376c59502f51dc77f73a22d623e4fb8f6bc32840218d048d9`。
-- **对应源码包**：`MarcoMovie-macos-v0.5.13-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43023663275)。
+- **macOS 桌面应用包（Apple Silicon / Intel）**：`NovaBox-0.5.13-macos-desktop.zip`（更新兼容别名 `NovaBox-0.5.13-macos.zip`），SHA-256：`9450c1396cf2240376c59502f51dc77f73a22d623e4fb8f6bc32840218d048d9`。
+- **对应源码包**：`NovaBox-macos-v0.5.13-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 
 - 通过公共内容守卫检查、Python / JS / CatPaw / T4 共享宿主检查、全部 `677` 项 Flutter 自动化测试，以及 macOS 原生 Release 构建与打包 `Mpv.framework` 合成鉴权及防盗链 HLS 回放回归。
-- 应用压缩包（`MarcoMovie-0.5.13-macos-desktop.zip` 及兼容别名 `MarcoMovie-0.5.13-macos.zip`）未公证，首次打开请右键选择“打开”；自动化测试不代表已完成物理 Mac 设备及用户私人账号全片验收，涉及人机验证或 DRM 加密的流仍保持安全拦截。
+- 应用压缩包（`NovaBox-0.5.13-macos-desktop.zip` 及兼容别名 `NovaBox-0.5.13-macos.zip`）未公证，首次打开请右键选择“打开”；自动化测试不代表已完成物理 Mac 设备及用户私人账号全片验收，涉及人机验证或 DRM 加密的流仍保持安全拦截。

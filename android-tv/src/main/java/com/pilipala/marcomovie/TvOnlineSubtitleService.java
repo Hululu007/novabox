@@ -58,7 +58,7 @@ final class TvOnlineSubtitleService {
     static final String DEFAULT_OPENSUBTITLES_BASE = "https://api.opensubtitles.com";
     static final int MAX_SUBTITLE_BYTES = 6 * 1024 * 1024;
     static final int MAX_CACHED_SUBTITLE_FILES = 24;
-    private static final String SUBTITLE_UA = "MarcoMovieTV/1.0";
+    private static final String SUBTITLE_UA = "NovaBoxTV/1.0";
 
     private static final Pattern SRT_DOT_TIME =
             Pattern.compile("(\\d{2}:\\d{2}:\\d{2})\\.(\\d{3})");

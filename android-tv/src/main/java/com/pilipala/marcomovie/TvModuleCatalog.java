@@ -770,7 +770,7 @@ final class TvModuleCatalog {
                     Request req =
                             new Request.Builder()
                                     .url(currentUrl)
-                                    .header("User-Agent", "MarcoMovie-TV/ModuleManager")
+                                    .header("User-Agent", "NovaBox-TV/ModuleManager")
                                     .build();
                     try (Response resp = client.newCall(req).execute()) {
                         int code = resp.code();

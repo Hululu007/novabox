@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     for name in ["ridge.mp4","ridge.m3u8",*(f"ridge-{n:02d}.ts" for n in range(16))]:
         shutil.copyfile(media/name,assets/name)
     manifest=work/"AndroidManifest.xml"
-    manifest.write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie.seekfixture"><uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/><application android:label="Marco Movie 快进验收" /><instrumentation android:name="com.pilipala.marcomovie.SeekMediaFixtureProbe" android:targetPackage="com.pilipala.marcomovie"/></manifest>',encoding="utf8")
+    manifest.write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie.seekfixture"><uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/><application android:label="NovaBox 快进验收" /><instrumentation android:name="com.pilipala.marcomovie.SeekMediaFixtureProbe" android:targetPackage="com.pilipala.marcomovie"/></manifest>',encoding="utf8")
     classes=module/"build/classes.jar"
     run(exe(SDK,"aapt2"),"link","-o",work/"resources.apk","--manifest",manifest,"-I",ANDROID,"-A",assets)
     run(exe(JDK/"bin","javac"),"-encoding","UTF-8","-source","8","-target","8","-classpath",os.pathsep.join([str(ANDROID),str(classes)]),"-d",work/"classes",module/"tests/device/SeekMediaFixtureProbe.java")
@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
         for dex in (work/"dex").glob("*.dex"):dest.write(dex,dex.name)
     run(exe(SDK,"zipalign"),"-f","4",work/"unsigned.apk",work/"aligned.apk")
     key = resolve_signing_key(module, fallback_dirs=[Path(os.environ.get("MARCOMOVIE_PROBE_KEY_MODULE",module))],auto_generate=False)
-    apk=out/"MarcoMovie-TV-seek-fixture.apk"
+    apk=out/"NovaBox-TV-seek-fixture.apk"
     run(exe(JDK/"bin","java"),"-jar",SDK/"lib/apksigner.jar","sign","--ks",key,"--ks-key-alias","marcomovie","--ks-pass","env:MARCOMOVIE_KEY_PASSWORD","--out",apk,work/"aligned.apk")
     run(exe(JDK/"bin","java"),"-jar",SDK/"lib/apksigner.jar","verify","--print-certs",apk)
     print(apk)

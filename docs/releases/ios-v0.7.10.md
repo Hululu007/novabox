@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.10
+# NovaBox iOS / iPadOS 0.7.10
 
 发布日期：2026-11-27。应用版本 `0.7.10`（构建号 `103`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次版本落地与 Windows / Android 移动端完全统一的三端 `MMAILAB1` Ed25519 离线口令门禁与「AI 观影实验室」五大核心场景及双鉴权接入、更新后首次启动防骗与自愿赞助弹窗、设置页「支持开发者」卡片、Dock 长按气泡朝上避让与快捷菜单扩充、播放 HUD 底栏收纳与加高「更多」面板、全新透明流光丝带开屏融接动画、iPad 桌面图标冷启动黑屏修复，以及含中文路径的订阅源地址兼容解析。
 
@@ -22,12 +22,12 @@
 
 ## 包信息与构建记录
 
-- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa`（`69468545` B，兼容别名 `MarcoMovie-0.7.10-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881`。
-- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.10-ios14-unsigned.ipa`（`69467034` B），SHA-256：`03b015dca08e5953fd81c3ec9152c1f9dc195c63d13eecaa35825df66cf2481e`。
-- **对应源码包**：`MarcoMovie-ios-v0.7.10-source.zip`（`22096812` B），SHA-256：`ef176088babe6484d4f13fd3b4cecbe9dda678bd3e9e8e597eccaf5cec659c11`。
-- **构建提交与 CI 记录**：`b7f8d2c5de5bddd25ed2956ec11ca325ea5b2c7c`（已合入 `main`）。[iOS 15.0+ 主包构建（Job 140244315468 · Run 45918436566）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45918436566/job/140244315468) / [iOS 14.0+ 兼容包构建（Job 140244315426 · Run 45918436566）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45918436566/job/140244315426) / [公开守卫与离线校验（Job 140243153066）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45918436566/job/140243153066)。
+- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.10-ios-iphone-ipad-unsigned.ipa`（`69468545` B，兼容别名 `NovaBox-0.7.10-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881`。
+- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.10-ios14-unsigned.ipa`（`69467034` B），SHA-256：`03b015dca08e5953fd81c3ec9152c1f9dc195c63d13eecaa35825df66cf2481e`。
+- **对应源码包**：`NovaBox-ios-v0.7.10-source.zip`（`22096812` B），SHA-256：`ef176088babe6484d4f13fd3b4cecbe9dda678bd3e9e8e597eccaf5cec659c11`。
+- **构建提交与 CI 记录**：`b7f8d2c5de5bddd25ed2956ec11ca325ea5b2c7c`（已合入 `main`）。[iOS 15.0+ 主包构建（Job 140244315468 · Run 45918436566）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140244315468) / [iOS 14.0+ 兼容包构建（Job 140244315426 · Run 45918436566）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140244315426) / [公开守卫与离线校验（Job 140243153066）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140243153066)。
 
 ## 验证范围与已知限制
 
 - **自动化与云端构建校验**：在提交 `b7f8d2c5de5bddd25ed2956ec11ca325ea5b2c7c` 上通过了 `Build Multiplatform` 双 IPA 工作流（Run `45918436566`：`Public Guardrails & Offline Java Checks` 含 `2779` 个追踪文件公开合规、`README.md` 版本对齐与 Flutter 3.38.9 三端一致性测试 + `macos-26` / Xcode `26.6` / `iphoneos26.5` `MinimumOSVersion = 15.0` 主包构建与全量 `1690` 项 `flutter test` 单测通过、`18` 项跳过 + `macos-15` / Xcode `16.4` / `iphoneos18.5` `MinimumOSVersion = 14.0` 兼容包构建），核对双包 `Info.plist` 版本 `0.7.10 (103)`、`MinimumOSVersion`（`15.0` / `14.0`）及全部 8 项发布资产 SHA-256 一致；新增 `ios_0710_feedback_test.dart`（含真实手机离线发码器三端通用口令验签、多平台范围拦截、过期自动重锁、未解锁态入口隐藏及本轮全部 UI/解析回归）与 `test_brand_icon.py` 专项测试。本轮尚未在全型号物理 iPhone / iPad 真机上完成覆盖升级、iPad 桌面冷启动与真实外部 AI 服务商在线穷尽实测验收。
-- **已知限制**：未签名 `.ipa` 需通过 TrollStore（巨魔）或个人自签工具安装；`MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa` 与 `MarcoMovie-0.7.10-ios-unsigned.ipa` 为同一份 iOS 15.0+ 主包（后者为旧版应用内更新兼容别名），手动安装任选其一即可；iOS 14.x 设备请使用 `ios14-unsigned.ipa` 兼容包（应用内检查更新会自动匹配）；AI 观影实验室处于内测阶段需口令开启，且不内置任何第三方接口密钥，需用户自行配置合规凭据后使用。
+- **已知限制**：未签名 `.ipa` 需通过 TrollStore（巨魔）或个人自签工具安装；`NovaBox-0.7.10-ios-iphone-ipad-unsigned.ipa` 与 `NovaBox-0.7.10-ios-unsigned.ipa` 为同一份 iOS 15.0+ 主包（后者为旧版应用内更新兼容别名），手动安装任选其一即可；iOS 14.x 设备请使用 `ios14-unsigned.ipa` 兼容包（应用内检查更新会自动匹配）；AI 观影实验室处于内测阶段需口令开启，且不内置任何第三方接口密钥，需用户自行配置合规凭据后使用。

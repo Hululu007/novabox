@@ -250,7 +250,7 @@ public final class MobileCodexReviewChecks {
             submittedOld.stackTrace = "";
             submittedOld.submitted = true;
             submittedOld.submittedIssueNumber = 77;
-            submittedOld.submittedIssueUrl = "https://github.com/Pilipala9919/MarcoMovie/issues/77";
+            submittedOld.submittedIssueUrl = "https://github.com/Pilipala9919/NovaBox/issues/77";
 
             CrashReportStore.saveReport(dir, fg);
             CrashReportStore.saveReport(dir, cached);
@@ -1751,7 +1751,7 @@ public final class MobileCodexReviewChecks {
                     CrashReportStore.loadPromptableReports(dir, now);
 
             CrashReportStore.markSubmitted(
-                    dir, submitCopy, 99, "https://github.com/Pilipala9919/MarcoMovie/issues/99");
+                    dir, submitCopy, 99, "https://github.com/Pilipala9919/NovaBox/issues/99");
             CrashReportStore.markDismissed(dir, staleSnapshot);
 
             List<CrashReportStore.CrashReport> afterInterleave = CrashReportStore.loadReports(dir);
@@ -1760,7 +1760,7 @@ public final class MobileCodexReviewChecks {
                     disk != null
                             && disk.submitted
                             && disk.submittedIssueNumber == 99
-                            && "https://github.com/Pilipala9919/MarcoMovie/issues/99"
+                            && "https://github.com/Pilipala9919/NovaBox/issues/99"
                                     .equals(disk.submittedIssueUrl)
                             && disk.dismissed,
                     "#10 Stale markDismissed after markSubmitted preserves submitted=true and issue=#99");

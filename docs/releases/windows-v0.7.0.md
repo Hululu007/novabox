@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.7.0
+# NovaBox Windows 0.7.0
 
 发布日期：2026-11-23。应用版本 `0.7.0`（构建号 `77`）。本次大版本更新围绕 Windows x64 桌面端开展视听画质、片源生态与原盘流式播放全方位升级：解封 MPV 三档高画质缩放与 HDR 动态色调映射、新增 4 档人声对白响度增强、随包内置免安装官方 Python 3.11.9 运行时、接入零捆绑原生 Edge WebView2 动态网页嗅探与异步 JS 兜底引擎、上线默认 512 MB 分块落盘缓存与 HLS 点播去广告，并新增蓝光/DVD 原盘 `.iso` 2 KiB 按需 Range 流式直播。
 
@@ -21,10 +21,10 @@
 
 ## 包信息与构建记录
 
-- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.0-windows-x64-setup.exe`（`65031100` B，兼容别名 `MarcoMovie-0.7.0-windows-setup.exe`），SHA-256：`eb16bf2bc834c071e3de26c0c82a6d9f2207cf9a88124ac467e839017f7ec221`。
-- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.0-windows-x64-portable.zip`（`93869408` B，兼容别名 `MarcoMovie-0.7.0-windows-x64.zip`），SHA-256：`2d01cf4c01f201b55eef1edd69b2f1386ab8253b3b65ae683217f8ad20fa908c`。
-- **对应源码包**：`MarcoMovie-windows-v0.7.0-source.zip`（`11341454` B），SHA-256：`2d354caaead240870789f408e22f848bc1cb553ff79fea4c304d4f6bfd7ebb5d`。
-- **构建提交与 CI 记录**：`45b1d3c4a3fe3ea2696ffa3c8e484754b26fa6af`。[Windows x64 原生构建与全量校验（Job 137341995186 · Run 45065556517）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45065556517/job/137341995186) / [公开守卫与离线校验（Job 137340782837）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45065556517/job/137340782837) / [Public content checks（45065556562）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45065556562)。
+- **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.0-windows-x64-setup.exe`（`65031100` B，兼容别名 `NovaBox-0.7.0-windows-setup.exe`），SHA-256：`eb16bf2bc834c071e3de26c0c82a6d9f2207cf9a88124ac467e839017f7ec221`。
+- **Windows 64 位绿色便携版**：`NovaBox-0.7.0-windows-x64-portable.zip`（`93869408` B，兼容别名 `NovaBox-0.7.0-windows-x64.zip`），SHA-256：`2d01cf4c01f201b55eef1edd69b2f1386ab8253b3b65ae683217f8ad20fa908c`。
+- **对应源码包**：`NovaBox-windows-v0.7.0-source.zip`（`11341454` B），SHA-256：`2d354caaead240870789f408e22f848bc1cb553ff79fea4c304d4f6bfd7ebb5d`。
+- **构建提交与 CI 记录**：`45b1d3c4a3fe3ea2696ffa3c8e484754b26fa6af`。[Windows x64 原生构建与全量校验（Job 137341995186 · Run 45065556517）](https://github.com/Pilipala9919/NovaBox/actions/runs/45065556517/job/137341995186) / [公开守卫与离线校验（Job 137340782837）](https://github.com/Pilipala9919/NovaBox/actions/runs/45065556517/job/137340782837) / [Public content checks（45065556562）](https://github.com/Pilipala9919/NovaBox/actions/runs/45065556562)。
 
 ## 验证范围与已知限制
 

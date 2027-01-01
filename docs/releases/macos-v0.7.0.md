@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.7.0
+# NovaBox macOS 0.7.0
 
 发布日期：2026-12-02。应用版本 `0.7.0`（构建号 `76`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。
 
@@ -30,7 +30,7 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包**：`MarcoMovie-0.7.0-macos-desktop.zip`（`146434129` B，兼容别名 `MarcoMovie-0.7.0-macos.zip`），SHA-256：`dd80f4f9fe081dc5e1bb5e9cf1874dc703771c1d7f3bf614661b2b4d5610c029`。
-- **对应源码包**：`MarcoMovie-macos-v0.7.0-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
-- **构建提交与 CI 记录**：精确构建 `macos/` 提交 `84a36898`。[Build macOS Desktop (Job 143258421117 · Run 46818429206)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46818429206/job/143258421117) / [Public Guardrails (Job 143258422014)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46818429206/job/143258422014)（`2969` 追踪文件公开合规守卫通过、全量 `1596` 项 Flutter 测试通过 / `15` 项非桌面跳过、`82/82` 项未修改 `.app` `Mpv.framework` 实测通过、`codesign --verify --deep --strict` 无 `get-task-allow`、Universal `arm64 + x86_64` 与 `Avcodec` `pgssub` 校验通过、`INTEL_LAUNCH_SMOKE=ALIVE_3S`、`CFBundleShortVersionString = 0.7.0` / `CFBundleVersion = 76`）。
+- **macOS 桌面应用包**：`NovaBox-0.7.0-macos-desktop.zip`（`146434129` B，兼容别名 `NovaBox-0.7.0-macos.zip`），SHA-256：`dd80f4f9fe081dc5e1bb5e9cf1874dc703771c1d7f3bf614661b2b4d5610c029`。
+- **对应源码包**：`NovaBox-macos-v0.7.0-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
+- **构建提交与 CI 记录**：精确构建 `macos/` 提交 `84a36898`。[Build macOS Desktop (Job 143258421117 · Run 46818429206)](https://github.com/Pilipala9919/NovaBox/actions/runs/46818429206/job/143258421117) / [Public Guardrails (Job 143258422014)](https://github.com/Pilipala9919/NovaBox/actions/runs/46818429206/job/143258422014)（`2969` 追踪文件公开合规守卫通过、全量 `1596` 项 Flutter 测试通过 / `15` 项非桌面跳过、`82/82` 项未修改 `.app` `Mpv.framework` 实测通过、`codesign --verify --deep --strict` 无 `get-task-allow`、Universal `arm64 + x86_64` 与 `Avcodec` `pgssub` 校验通过、`INTEL_LAUNCH_SMOKE=ALIVE_3S`、`CFBundleShortVersionString = 0.7.0` / `CFBundleVersion = 76`）。
 - **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。

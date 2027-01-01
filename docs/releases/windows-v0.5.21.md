@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.21
+# NovaBox Windows 0.5.21
 
 发布日期：2026-11-15。应用版本：`0.5.21`（构建号 `71`）。本次更新同步上线 4K 网盘 6 路并发分片回环代理、玩偶系 / 四盘聚合源同站死链自动回捞、百度/夸克/UC 网盘子目录解析加固以及本机回环引擎探活自愈与并发 DoH 防污染能力。
 
@@ -10,10 +10,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐）**：`MarcoMovie-0.5.21-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.21-windows-setup.exe`），SHA-256：`2c70981fc3609bd5f8d11c05705119976b7eda1164f63d001a91b5b67741119c`。
-- **绿色便携版**：`MarcoMovie-0.5.21-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.21-windows-x64.zip`），SHA-256：`e8ce3235f84b370680c029dbbe6331e3bfea126a7797bb5d2c6bd02c6b6938d3`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.21-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
-- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43729927928)。
+- **安装版（推荐）**：`NovaBox-0.5.21-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.21-windows-setup.exe`），SHA-256：`2c70981fc3609bd5f8d11c05705119976b7eda1164f63d001a91b5b67741119c`。
+- **绿色便携版**：`NovaBox-0.5.21-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.21-windows-x64.zip`），SHA-256：`e8ce3235f84b370680c029dbbe6331e3bfea126a7797bb5d2c6bd02c6b6938d3`。
+- **对应源码包**：`NovaBox-windows-v0.5.21-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
+- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/NovaBox/actions/runs/43729927928)。
 
 ## 验证范围与已知限制
 

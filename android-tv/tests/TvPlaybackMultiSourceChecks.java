@@ -1401,7 +1401,7 @@ public final class TvPlaybackMultiSourceChecks {
                 store4.buildEffectiveConfig(lib4, "", (cfg, s) -> true);
         org.json.JSONObject backupZeroEnabled =
                 new org.json.JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 1)
                         .put("config", b4Zero.config.raw);
@@ -1424,7 +1424,7 @@ public final class TvPlaybackMultiSourceChecks {
                 store4.buildEffectiveConfig(lib4, "", (cfg, s) -> true);
         org.json.JSONObject backupParentZero =
                 new org.json.JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 1)
                         .put("config", b4ParentZero.config.raw);
@@ -1445,7 +1445,7 @@ public final class TvPlaybackMultiSourceChecks {
                 store4.buildEffectiveConfig(lib4, "", (cfg, s) -> true);
         org.json.JSONObject backupOne =
                 new org.json.JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 1)
                         .put("config", b4One.config.raw);
@@ -1464,7 +1464,7 @@ public final class TvPlaybackMultiSourceChecks {
         try {
             org.json.JSONObject badSingle =
                     new org.json.JSONObject()
-                            .put("format", "MarcoMovie-1")
+                            .put("format", "NovaBox-1")
                             .put("schema", "marco-movie-backup")
                             .put("version", 1)
                             .put("config", "{\"sites\":[]}");
@@ -1482,7 +1482,7 @@ public final class TvPlaybackMultiSourceChecks {
             sBadMs.put("tv_multi_source_state", store4.exportStateJson());
             org.json.JSONObject badMs =
                     new org.json.JSONObject()
-                            .put("format", "MarcoMovie-1")
+                            .put("format", "NovaBox-1")
                             .put("schema", "marco-movie-backup")
                             .put("version", 1)
                             .put("config", b4Zero.config.raw)
@@ -1818,7 +1818,7 @@ public final class TvPlaybackMultiSourceChecks {
         org.json.JSONObject ms6 = store3.exportStateJsonStrict();
         org.json.JSONObject backup6 =
                 new org.json.JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 1)
                         .put("config", store3.buildEffectiveConfig(lib3, "", null).config.raw)

@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.18
+# NovaBox Windows 0.5.18
 
 发布日期：2026-11-12。应用版本：`0.5.18`（构建号 `68`）。本次更新带来沉浸式无边框窗口栏、简体中文安装向导，修复升级后桌面重复生成快捷方式、多订阅线路提示缺少运行环境及部分网盘片源读取失败等反馈问题，并同步升级全端观影交互。
 
@@ -21,10 +21,10 @@
 
 ## 包信息与构建记录
 
-- **安装版（推荐，简体中文向导）**：`MarcoMovie-0.5.18-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.18-windows-setup.exe`），SHA-256：`adfe249c4dcb0e247ae00175be3039b958066fd7f52720142c2ea2245cbb7a56`。
-- **绿色便携版**：`MarcoMovie-0.5.18-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.18-windows-x64.zip`），SHA-256：`dbb2f5c75197b36c98e193f41ef7911dc8f886bf05910ef6a69a9049ab4dcd1f`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.18-source.zip`，SHA-256：`9202a106441188a6b57e280f87a09af0f2c7d783213befd75f13958604199190`。
-- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43184837950)。
+- **安装版（推荐，简体中文向导）**：`NovaBox-0.5.18-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.18-windows-setup.exe`），SHA-256：`adfe249c4dcb0e247ae00175be3039b958066fd7f52720142c2ea2245cbb7a56`。
+- **绿色便携版**：`NovaBox-0.5.18-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.18-windows-x64.zip`），SHA-256：`dbb2f5c75197b36c98e193f41ef7911dc8f886bf05910ef6a69a9049ab4dcd1f`。
+- **对应源码包**：`NovaBox-windows-v0.5.18-source.zip`，SHA-256：`9202a106441188a6b57e280f87a09af0f2c7d783213befd75f13958604199190`。
+- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/Pilipala9919/NovaBox/actions/runs/43184837950)。
 
 ## 验证范围与已知限制
 

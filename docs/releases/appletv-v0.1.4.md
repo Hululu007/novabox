@@ -1,4 +1,4 @@
-# Marco Movie Apple TV 0.1.4
+# NovaBox Apple TV 0.1.4
 
 发布日期：2026-11-28。应用版本 `0.1.4`（构建号 `5`）；最低系统要求 `tvOS 16.0`（未签名 `.ipa`）。
 

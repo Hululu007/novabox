@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.16
+# NovaBox iOS / iPadOS 0.5.16
 
 应用版本：0.5.16（66）。本次修复 0.5.15 的百度扫码、网盘线路显示与重复入口问题；仅更新 iPhone / iPad 安装包。
 
@@ -23,6 +23,6 @@ IPA 沿用未签名发布方式。扫码成功后的真实账号交换、iPhone 
 
 构建提交：`bd631132d49a3c76f57bf178ae48a4a872537133`。
 
-[构建与检查记录（42813074825）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42813074825)。安装包、SHA-256 校验文件和对应源码一并提供。
+[构建与检查记录（42813074825）](https://github.com/Pilipala9919/NovaBox/actions/runs/42813074825)。安装包、SHA-256 校验文件和对应源码一并提供。
 
 IPA SHA-256：`5602961d0e9ac7491447d4941c2efb792b80a64078c027fd07262b8eeac703e9`。

@@ -252,7 +252,7 @@ final class MobileMediaBadgePacks {
                     Arrays.asList(
                             new BuiltinPackMeta(
                                     PACK_MONO_PURE,
-                                    "极简纯白 · Marco Movie",
+                                    "极简纯白 · NovaBox",
                                     "默认内置 · 46 枚 160px 透明纯白影院徽章（深浅自适应）",
                                     "默认内置"),
                             new BuiltinPackMeta(
@@ -390,7 +390,7 @@ final class MobileMediaBadgePacks {
         for (ImportedPack p : loadImportedPacks(a)) {
             if (p.id.equals(active)) return p.name;
         }
-        return "极简纯白 · Marco Movie";
+        return "极简纯白 · NovaBox";
     }
 
     static List<ImportedPack> loadImportedPacks(Context ctx) {
@@ -2694,7 +2694,7 @@ final class MobileMediaBadgePacks {
 
         int totalBadges = CATALOG.size();
         int totalGroups = builtinGroupCount();
-        String packTitle = "极简纯白 · Marco Movie";
+        String packTitle = "极简纯白 · NovaBox";
         if (isBuiltinPack(effectivePack)) {
             for (BuiltinPackMeta m : BUILTIN_PACKS) {
                 if (m.id.equals(effectivePack)) {
@@ -3805,7 +3805,7 @@ final class MobileMediaBadgePacks {
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
             conn.setReadTimeout(READ_TIMEOUT_MS);
-            conn.setRequestProperty("User-Agent", "MarcoMovie-Android/1.0 (+MediaBadgeImporter)");
+            conn.setRequestProperty("User-Agent", "NovaBox-Android/1.0 (+MediaBadgeImporter)");
             conn.setRequestProperty("Accept", "*/*");
             try {
                 int code = conn.getResponseCode();

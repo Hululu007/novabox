@@ -867,7 +867,7 @@ public final class OnboardingScreen extends FrameLayout {
         prevBtn.setVisibility(controller.isFirstAct() ? View.GONE : View.VISIBLE);
         nextBtn.setText(
                 controller.isLastAct()
-                        ? (zh ? "开启 Marco Movie" : "Get Started")
+                        ? (zh ? "开启 NovaBox" : "Get Started")
                         : (zh ? "继续" : "Continue"));
 
         // Mount interactive 120fps linear vector showcase for this act

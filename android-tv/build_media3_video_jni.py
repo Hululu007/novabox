@@ -12,7 +12,7 @@ import urllib.request
 MODULE = Path(__file__).resolve().parent
 SOURCE_NAME = "marco-decoder-sources.tar.xz"
 SOURCE_URL = (
-    "https://github.com/Pilipala9919/MarcoMovie/releases/download/"
+    "https://github.com/Pilipala9919/NovaBox/releases/download/"
     "decoders-1.5.1-armv7-v1/" + SOURCE_NAME
 )
 SOURCE_SHA256 = "b77e7958fa98a930a324517c9a93fdff04a328ebaedb1c288972f3e468d17dca"
@@ -27,7 +27,7 @@ def ffmpeg_headers_archive():
     cache = MODULE.parent / "tools/java-dependencies" / FFMPEG_71_NAME
     cache.parent.mkdir(parents=True, exist_ok=True)
     if not cache.is_file():
-        req = urllib.request.Request(FFMPEG_71_URL, headers={"User-Agent": "MarcoMovie-Build/1.0"})
+        req = urllib.request.Request(FFMPEG_71_URL, headers={"User-Agent": "NovaBox-Build/1.0"})
         with urllib.request.urlopen(req, timeout=120) as response:
             data = response.read()
         if hashlib.sha256(data).hexdigest() != FFMPEG_71_SHA256:

@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.24
+# NovaBox Android 手机 / 平板 0.5.24
 
 发布日期：2026-11-15。版本代码：`86`。本次更新新增播放器防误触锁屏模式，同步升级 HDR10 防闪烁与 HEVC / 杜比视界偏绿色彩修复、详情页豆瓣评分与烂番茄指数精准提取，以及全新金属胶片丝带 M 自适应品牌图标。
 
@@ -14,10 +14,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（ARM64 + ARMv7 双架构）**：`MarcoMovie-0.5.24-android-mobile.apk`（更新兼容别名 `MarcoMovie-0.5.24-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.24-android-mobile.apk`（更新兼容别名 `NovaBox-0.5.24-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`8d3ce735d7bb551155b2931e76fcf22fb601440bc5ce0b49297cb5fba021668c`。
-- **对应源码包**：`MarcoMovie-android-mobile-v0.5.24-source.zip`，SHA-256：`a5d929dca9a035e0dddfd8c20d14e59feb06ff07568d671072c60c4e26fd8f86`。
-- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43617109635)。
+- **对应源码包**：`NovaBox-android-mobile-v0.5.24-source.zip`，SHA-256：`a5d929dca9a035e0dddfd8c20d14e59feb06ff07568d671072c60c4e26fd8f86`。
+- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/Pilipala9919/NovaBox/actions/runs/43617109635)。
 
 ## 验证范围与已知限制
 

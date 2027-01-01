@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.18
+# NovaBox Android 手机 / 平板 0.5.18
 
 发布日期：2026-11-11。版本代码：75。
 
@@ -27,5 +27,5 @@
 ## 验证范围与限制
 
 - 通过公共内容守卫检查、Java 代码格式检查、全部离线纯 JVM 单元回归（含续作罗马数字检索与漫剧降权新增断言），以及 Android 双端正式签名构建与包体校验。
-- 本版本仅发布 Android 手机 / 平板安装包（`MarcoMovie-0.5.18-android-mobile.apk` 及兼容别名 `MarcoMovie-0.5.18-mobile.apk`），使用官方正式签名，支持应用内直接覆盖安装升级；不变更电视端、Lite、Windows、macOS 或 iOS 已发布版本。
+- 本版本仅发布 Android 手机 / 平板安装包（`NovaBox-0.5.18-android-mobile.apk` 及兼容别名 `NovaBox-0.5.18-mobile.apk`），使用官方正式签名，支持应用内直接覆盖安装升级；不变更电视端、Lite、Windows、macOS 或 iOS 已发布版本。
 - 自动化构建与离线/模拟器回归不代表特定实体手机型号或真实第三方网盘账号播放已完成实机验收。

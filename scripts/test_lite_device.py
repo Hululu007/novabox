@@ -1255,7 +1255,7 @@ def build_probe_apk(build_dir: Path, candidate: bool):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Run Marco Movie Lite API 14 emulator verification.')
+    parser = argparse.ArgumentParser(description='Run NovaBox Lite API 14 emulator verification.')
     parser.add_argument('--apk', type=str, default='', help='Path to target Lite APK to install and test.')
     parser.add_argument('--candidate', action='store_true', help='Test candidate IJK/TLS build.')
     parser.add_argument('--serial', type=str, default='emulator-5580', help='API 14 emulator serial (emulator-*).')

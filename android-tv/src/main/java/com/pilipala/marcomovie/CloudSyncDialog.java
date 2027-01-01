@@ -909,7 +909,7 @@ final class CloudSyncDialog {
         conn.setReadTimeout(8000);
         conn.setUseCaches(false);
         conn.setRequestMethod(method);
-        conn.setRequestProperty("User-Agent", "MarcoMovie-Sync/2.0");
+        conn.setRequestProperty("User-Agent", "NovaBox-Sync/2.0");
         conn.setRequestProperty("Accept", "application/json");
         try {
             if ("POST".equals(method)) {
@@ -1331,7 +1331,7 @@ final class CloudSyncDialog {
         final EditText urlInput =
                 styledInput(
                         a,
-                        "WebDAV 目录或文件地址（如 https://dav.example/dav/MarcoMovie/）",
+                        "WebDAV 目录或文件地址（如 https://dav.example/dav/NovaBox/）",
                         a.prefs.getString(Prefs.WEBDAV_URL, ""),
                         false);
         urlInput.setTag("cloud-sync-url");

@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.7.1
+# NovaBox Windows 0.7.1
 
 发布日期：2026-11-23。应用版本 `0.7.1`（构建号 `78`）。本次 Windows x64 专项更新重点解决核显电脑播放流畅度与兼容性、全屏隐藏进度条弹幕静止、海报与剧集不匹配、动态漫画与正式动漫混淆以及剧集内集数错位与弹幕匹配偏差问题。
 
@@ -21,10 +21,10 @@
 
 ## 包信息与构建记录
 
-- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.1-windows-x64-setup.exe`（`71616917` B，兼容别名 `MarcoMovie-0.7.1-windows-setup.exe`），SHA-256：`ae13048dc0d67152235b4a28e03f7301119f5d11b04c9d52d509319a97e05b06`。
-- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.1-windows-x64-portable.zip`（`102641882` B，兼容别名 `MarcoMovie-0.7.1-windows-x64.zip`），SHA-256：`1a992fc9f917c375177a36a3afc16ebec95aabdb64f47535c60c28a55333407a`。
-- **对应源码包**：`MarcoMovie-windows-v0.7.1-source.zip`（`11510458` B），SHA-256：`bfee0bb3f4ef67de243aa512e8f1c8bfa471c4c1c8882a18945096b93d849678`。
-- **构建提交与 CI 记录**：`a919dfd9c8605628c8a5bb59f330ede104e225f4`。[Windows x64 原生构建与全量校验（Job 137487699037 · Run 45112032102）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45112032102/job/137487699037) / [公开守卫与离线校验（Job 137486329825）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45112032102/job/137486329825) / [Public content checks（45112032114）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45112032114)。
+- **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.1-windows-x64-setup.exe`（`71616917` B，兼容别名 `NovaBox-0.7.1-windows-setup.exe`），SHA-256：`ae13048dc0d67152235b4a28e03f7301119f5d11b04c9d52d509319a97e05b06`。
+- **Windows 64 位绿色便携版**：`NovaBox-0.7.1-windows-x64-portable.zip`（`102641882` B，兼容别名 `NovaBox-0.7.1-windows-x64.zip`），SHA-256：`1a992fc9f917c375177a36a3afc16ebec95aabdb64f47535c60c28a55333407a`。
+- **对应源码包**：`NovaBox-windows-v0.7.1-source.zip`（`11510458` B），SHA-256：`bfee0bb3f4ef67de243aa512e8f1c8bfa471c4c1c8882a18945096b93d849678`。
+- **构建提交与 CI 记录**：`a919dfd9c8605628c8a5bb59f330ede104e225f4`。[Windows x64 原生构建与全量校验（Job 137487699037 · Run 45112032102）](https://github.com/Pilipala9919/NovaBox/actions/runs/45112032102/job/137487699037) / [公开守卫与离线校验（Job 137486329825）](https://github.com/Pilipala9919/NovaBox/actions/runs/45112032102/job/137486329825) / [Public content checks（45112032114）](https://github.com/Pilipala9919/NovaBox/actions/runs/45112032114)。
 
 ## 验证范围与已知限制
 

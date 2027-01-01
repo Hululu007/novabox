@@ -38,8 +38,8 @@ final class UpdatePolicy {
     static boolean editionUrl(String url, String version, boolean mobile) {
         if (!apkUrl(url)) return false;
         String platform = platform(mobile);
-        String legacy = "MarcoMovie-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
-        String named = "MarcoMovie-" + version + "-" + platform + ".apk";
+        String legacy = "NovaBox-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
+        String named = "NovaBox-" + version + "-" + platform + ".apk";
         for (String file : new String[] {named, legacy}) {
             if (url.equals(MIRROR + "ota/" + file) || url.equals(MIRROR + file)) return true;
             for (String tag :
@@ -50,7 +50,7 @@ final class UpdatePolicy {
                         platform + "-v" + version + "-preview"
                     }) {
                 if (url.equals(
-                        "https://github.com/Pilipala9919/MarcoMovie/releases/download/"
+                        "https://github.com/Pilipala9919/NovaBox/releases/download/"
                                 + tag
                                 + "/"
                                 + file)) return true;
@@ -64,7 +64,7 @@ final class UpdatePolicy {
         if (!editionUrl(primary, version, mobile))
             throw new IllegalArgumentException("APK edition");
         String file = primary.substring(primary.lastIndexOf('/') + 1);
-        String named = "MarcoMovie-" + version + "-" + platform(mobile) + ".apk";
+        String named = "NovaBox-" + version + "-" + platform(mobile) + ".apk";
         if (github == null || github.isEmpty()) {
             if (primary.startsWith("https://github.com/")) github = primary;
             else if (file.equals(named))
@@ -91,10 +91,10 @@ final class UpdatePolicy {
         if (version == null
                 || !version.matches("[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.]+)?")
                 || version.length() > 48) throw new IllegalArgumentException("version");
-        String file = "MarcoMovie-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
+        String file = "NovaBox-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
         return new String[] {
             MIRROR + file,
-            "https://github.com/Pilipala9919/MarcoMovie/releases/download/v"
+            "https://github.com/Pilipala9919/NovaBox/releases/download/v"
                     + version
                     + "-preview/"
                     + file
@@ -112,12 +112,12 @@ final class UpdatePolicy {
                     && (("github.com".equals(u.getHost())
                                     && u.getPath()
                                             .startsWith(
-                                                    "/Pilipala9919/MarcoMovie/releases/download/")
+                                                    "/Pilipala9919/NovaBox/releases/download/")
                                     && u.getPath().endsWith(".apk"))
                             || ("marcotv.wlj9919.top".equals(u.getHost())
                                     && u.getPath()
                                             .matches(
-                                                    "/movie/(?:ota/)?MarcoMovie-[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.]+)*\\.apk")))
+                                                    "/movie/(?:ota/)?NovaBox-[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.]+)*\\.apk")))
                     && !u.getPath().contains("..")
                     && u.getRawPath().equals(u.getPath());
         } catch (Exception e) {

@@ -164,7 +164,7 @@ final class SettingsScreen {
         brandFoot.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14));
         brandFoot.setBackground(TvV17Surface.rounded(0x4d141822, a.dp(16), 0x1cffffff, a.dp(1)));
         TextView brandTitle =
-                a.text("Marco Movie  " + UpdateManager.installedVersion(a), 13, 0xd8f5f5f7);
+                a.text("NovaBox  " + UpdateManager.installedVersion(a), 13, 0xd8f5f5f7);
         brandTitle.setTypeface(null, Typeface.BOLD);
         brandFoot.addView(brandTitle);
         TextView hint = a.text("↑↓ 即时切换 · → 进入右侧 · 返回退出", 11.5f, 0x99ebebf5);
@@ -2730,7 +2730,7 @@ final class SettingsScreen {
                 () -> pick(45, "application/json", true));
         link(
                 "还原配置与偏好",
-                "从 Marco Movie 备份文件还原",
+                "从 NovaBox 备份文件还原",
                 "settings-restore",
                 () -> pick(46, "application/json", false));
         link("观看历史", "查看、继续播放或删除本机观看记录", "settings-history", () -> open(a::historyPage));
@@ -2822,7 +2822,7 @@ final class SettingsScreen {
                                     a.recreate();
                                 }));
         a.paragraph(
-                "Marco Movie "
+                "NovaBox "
                         + UpdateManager.installedVersion(a)
                         + " · 作者 Pilipala。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
     }
@@ -3019,7 +3019,7 @@ final class SettingsScreen {
                             create ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType(mime);
-            if (create) intent.putExtra(Intent.EXTRA_TITLE, "MarcoMovie-backup.json");
+            if (create) intent.putExtra(Intent.EXTRA_TITLE, "NovaBox-backup.json");
             a.startActivityForResult(intent, request);
         } catch (Exception error) {
             a.notice("电视没有文件选择器。壁纸也可以通过图片地址导入；文件导入导出需要安装文件管理器。");
@@ -3133,7 +3133,7 @@ final class SettingsScreen {
                             }
                             org.json.JSONObject backup =
                                     new org.json.JSONObject()
-                                            .put("format", "MarcoMovie-1")
+                                            .put("format", "NovaBox-1")
                                             .put("schema", "marco-movie-backup")
                                             .put("version", 1)
                                             .put("origin", a.configOrigin)

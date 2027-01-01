@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.6.9
+# NovaBox Android 电视 / 盒子 0.6.9
 
 发布版本：0.6.9（版本代码 106）。此更新仅适用于 Android 电视 / 盒子版。
 

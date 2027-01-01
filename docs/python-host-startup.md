@@ -4,15 +4,15 @@
 
 The dedicated HTML asset removes unrelated DRPY dependencies. Retained evidence:
 
-- [Android 6 TV](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42447209942)
+- [Android 6 TV](https://github.com/Pilipala9919/NovaBox/actions/runs/42447209942)
   passed 122 source, 25 subtitle and 96 home/history assertions. The HTML fixture
   initialized in 970 ms on this emulator.
-- [Windows/macOS](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42447209951)
+- [Windows/macOS](https://github.com/Pilipala9919/NovaBox/actions/runs/42447209951)
   each passed all 36 selected HTTP/Python tests without skips.
-- [Native iOS](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42447209919)
+- [Native iOS](https://github.com/Pilipala9919/NovaBox/actions/runs/42447209919)
   passed 200 unique checks on each of ARM64 and Intel, both iOS 18.5. Production
   and fixture hashes, including the new parser, matched the exact commit.
-- [Android 16 phone](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42447210008)
+- [Android 16 phone](https://github.com/Pilipala9919/NovaBox/actions/runs/42447210008)
   passed the previously failing HTML initialization in 7085 ms, then its HTML,
   regex, JSON, IO, detail and play contracts. It failed after 42 assertions while
   initializing a separate source importing `requests`, before the HTTP session
@@ -44,16 +44,16 @@ ports. No installer is released here.
 
 ## Verified follow-up at `dd8484f`
 
-- [Android 16 phone](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199091)
+- [Android 16 phone](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199091)
   passed all 122 source assertions, including all 22 T4 cases. The formerly
   failing requests session fixture initialized in 1192 ms in this run. The HTML
   fixture took 6850 ms including host initialization; this is not a claim that
   every source or device now starts instantly.
-- [Android 6 TV](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199093)
+- [Android 6 TV](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199093)
   passed 122 source, 25 subtitle and 96 home/history assertions.
-- [Windows/macOS](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199050)
+- [Windows/macOS](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199050)
   each passed 36 selected tests without skips.
-- [iOS runtime](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448199065)
+- [iOS runtime](https://github.com/Pilipala9919/NovaBox/actions/runs/42448199065)
   passed 200 unique assertions per CPU on iOS 18.5. Intel passed on attempt 1.
   The first ARM64 attempt timed out in `simctl launch` without an application
   result; the failure was retained, and only that job was rerun with identical
@@ -65,9 +65,9 @@ The initial public offline suite found an old proxy fixture that did not load
 the new asset. Commit `72760e5` adds the missing fixture input; the production
 loaders were already included at `dd8484f`. Its 56 real-loopback proxy checks
 passed locally, and the complete
-[public suite](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448455517)
+[public suite](https://github.com/Pilipala9919/NovaBox/actions/runs/42448455517)
 passed. The automatically triggered
-[TV follow-up](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42448455521)
+[TV follow-up](https://github.com/Pilipala9919/NovaBox/actions/runs/42448455521)
 also passed all 122/25/96 assertions. The earlier failure remains recorded.
 
 These results cover embedded source engines and synthetic protocols. Physical

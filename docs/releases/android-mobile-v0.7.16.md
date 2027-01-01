@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.7.16
+# NovaBox Android 手机 / 平板 0.7.16
 
 适用于 Android 6 及以上，版本代码 116。可覆盖升级此前的手机版并保留本地配置与收藏。
 

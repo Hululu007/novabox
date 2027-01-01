@@ -1586,7 +1586,7 @@ final class MobileHomePage {
             MainActivity a, boolean darkBackground, Runnable onTap) {
         ImageView brand = new ImageView(a);
         brand.setTag("home-brand");
-        brand.setContentDescription("Marco Movie");
+        brand.setContentDescription("NovaBox");
         brand.setScaleType(ImageView.ScaleType.FIT_CENTER);
         brand.setImageResource(brandArtwork(darkBackground));
         if (onTap != null) {
@@ -1649,7 +1649,7 @@ final class MobileHomePage {
     private static BrandHeaderViews buildIosBrandHeader(final MainActivity a, boolean lightInk) {
         ImageView logo = new ImageView(a);
         logo.setTag("home-brand");
-        logo.setContentDescription("Marco Movie");
+        logo.setContentDescription("NovaBox");
         logo.setScaleType(ImageView.ScaleType.FIT_START);
         logo.setImageResource(brandArtwork(lightInk));
         logo.setBackground(null);
@@ -1707,7 +1707,7 @@ final class MobileHomePage {
     }
 
     /**
-     * Classic 4+1 floating Home top bar: left horizontal Marco Movie wordmark (5-tap Privacy Space
+     * Classic 4+1 floating Home top bar: left horizontal NovaBox wordmark (5-tap Privacy Space
      * trigger) + right consolidated {@code 配置} pill that opens the exact same unified source hub
      * sheet ({@link MobileRootShell#showUnifiedSourceHubSheet()}) as tapping the top-right logo in
      * Dynamic Pill mode.
@@ -5231,7 +5231,7 @@ final class MobileHomePage {
                             leftLightWash, new FrameLayout.LayoutParams(washW, -1, Gravity.LEFT));
                 }
 
-                // Top cinema vignette keeping status bar & floating Marco Movie header crisp even
+                // Top cinema vignette keeping status bar & floating NovaBox header crisp even
                 // over bright posters
                 View topScrim = new View(a);
                 topScrim.setBackground(

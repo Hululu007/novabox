@@ -482,7 +482,7 @@ public final class MainActivity extends Activity {
                 if (android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS.equals(action)) {
                     toast("请在「权限 → 文件和媒体 / 存储」中选择「始终允许」，完成后按返回键");
                 } else {
-                    toast("请开启 Marco Movie 的「允许管理所有文件」开关，完成后按返回键");
+                    toast("请开启 NovaBox 的「允许管理所有文件」开关，完成后按返回键");
                 }
                 return true;
             } catch (Throwable ignored) {
@@ -3380,7 +3380,7 @@ public final class MainActivity extends Activity {
         AppDialog dialog =
                 new AppDialog.Builder(this)
                         .setTitle("退出应用")
-                        .setMessage("确定要退出 Marco Movie 吗？")
+                        .setMessage("确定要退出 NovaBox 吗？")
                         .setNegativeButton("取消", null)
                         .setPositiveButton(
                                 "退出应用",

@@ -112,7 +112,7 @@ WHEELS = (
     },
 )
 
-SITECUSTOMIZE_CODE = """\"\"\"Site initialization for bundled Marco Movie Windows Python runtime.\"\"\"
+SITECUSTOMIZE_CODE = """\"\"\"Site initialization for bundled NovaBox Windows Python runtime.\"\"\"
 import importlib
 import importlib.abc
 import importlib.util

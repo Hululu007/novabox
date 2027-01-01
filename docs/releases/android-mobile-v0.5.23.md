@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.23
+# NovaBox Android 手机 / 平板 0.5.23
 
 发布日期：2026-11-14。版本代码：`84`。本次更新新增订阅源各线路手动分组、手动编辑与单条/批量删除能力，并同步补齐多套 `Wex` / `FTY` / `WoGG` 片源兼容、镜像防拦截回退、后台异步持久化与凭据安全存储加固。
 
@@ -10,14 +10,14 @@
 
 ## 功能与同步
 
-- 升级 WebDAV 多端同步（坚果云自动创建 `MarcoMovie/` 子目录、ETag 并发校验与 412 冲突重试），并采用 `AndroidKeyStore` AES-256-GCM 加密保护敏感配置凭据与新增「仅允许 HTTPS 插件」安全开关。
+- 升级 WebDAV 多端同步（坚果云自动创建 `NovaBox/` 子目录、ETag 并发校验与 412 冲突重试），并采用 `AndroidKeyStore` AES-256-GCM 加密保护敏感配置凭据与新增「仅允许 HTTPS 插件」安全开关。
 
 ## 包信息与构建记录
 
-- **安装包（ARM64 + ARMv7 双架构）**：`MarcoMovie-0.5.23-android-mobile.apk`（更新兼容别名 `MarcoMovie-0.5.23-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.23-android-mobile.apk`（更新兼容别名 `NovaBox-0.5.23-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`7c43554e14d776337aaab1e857ae40ba04f8ddf3b9496c61a4aa888d8b6521b3`。
-- **对应源码包**：`MarcoMovie-android-mobile-v0.5.23-source.zip`，SHA-256：`90255894dc49d9416af602a4075147e8706fdb0052a642adc19507ad34b26c85`。
-- **构建提交**：`9a7cba393e69825031ac29230cb5afa1e0961d41`。[多端原生构建与校验记录（43575866858）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43575866858)。
+- **对应源码包**：`NovaBox-android-mobile-v0.5.23-source.zip`，SHA-256：`90255894dc49d9416af602a4075147e8706fdb0052a642adc19507ad34b26c85`。
+- **构建提交**：`9a7cba393e69825031ac29230cb5afa1e0961d41`。[多端原生构建与校验记录（43575866858）](https://github.com/Pilipala9919/NovaBox/actions/runs/43575866858)。
 
 ## 验证范围与已知限制
 

@@ -485,7 +485,7 @@ public class MoviePlayer {
         if (version == null || version.isEmpty() || "未知".equals(version)) {
             version = "0.5.22";
         }
-        sDefaultUserAgent = "MarcoMovie/" + version;
+        sDefaultUserAgent = "NovaBox/" + version;
         return sDefaultUserAgent;
     }
 
@@ -2927,7 +2927,7 @@ public class MoviePlayer {
     static boolean isGenericAppUserAgent(String ua) {
         if (ua == null || ua.trim().isEmpty()) return true;
         String t = ua.trim();
-        return t.startsWith("MarcoMovie/")
+        return t.startsWith("NovaBox/")
                 || t.startsWith("okhttp/")
                 || t.startsWith("Lavf/")
                 || t.startsWith("ExoPlayer");

@@ -1,4 +1,4 @@
-# Marco Movie HarmonyOS NEXT 0.2.3
+# NovaBox HarmonyOS NEXT 0.2.3
 
 发布日期：2026-12-19 · 构建号 `1000009` · 适用于 HarmonyOS NEXT API 12 及以上的 ARM64 手机、折叠屏、平板、二合一设备与智慧屏。应用不内置任何影视资源。
 

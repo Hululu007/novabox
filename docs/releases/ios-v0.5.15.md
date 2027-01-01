@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.15
+# NovaBox iOS / iPadOS 0.5.15
 
 发布日期：2026-11-10。应用版本：0.5.15（65）。本次按用户明确授权同步发布到 GitHub 仓库与镜像站；各平台独立推进版本，其他平台安装包不更新。
 
@@ -21,8 +21,8 @@ IPA 为**未签名包**，沿用现有安装方式。尚无本轮安装到真实
 
 构建提交：`713eced076d3c14e61b1a04810098a10385977b5`。
 
-[构建与检查记录（42795074628）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42795074628)。安装包、SHA-256 校验文件和对应源码一并提供。
+[构建与检查记录（42795074628）](https://github.com/Pilipala9919/NovaBox/actions/runs/42795074628)。安装包、SHA-256 校验文件和对应源码一并提供。
 
 IPA SHA-256：`cadcb46c618234faf8a779ac365e90c7ae977695249ba77e5a19ebfdf487d7bd`。
 
-完整范围见 [iOS 原源与网盘适配验证记录](https://github.com/Pilipala9919/MarcoMovie/blob/fix/ios-original-cloud-20261110/docs/ios-source-integrity-20261110.md)。
+完整范围见 [iOS 原源与网盘适配验证记录](https://github.com/Pilipala9919/NovaBox/blob/fix/ios-original-cloud-20261110/docs/ios-source-integrity-20261110.md)。

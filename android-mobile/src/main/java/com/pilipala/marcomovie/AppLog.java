@@ -142,7 +142,7 @@ final class AppLog {
     }
 
     private static String safeTag(String tag) {
-        return tag == null || tag.isEmpty() ? "MarcoMovie" : tag;
+        return tag == null || tag.isEmpty() ? "NovaBox" : tag;
     }
 
     private static String formatLine(String safeMsg, Throwable error) {

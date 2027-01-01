@@ -110,7 +110,7 @@ final class BackupManager {
         String suffix = tv ? "tv" : "mobile";
         SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US);
         String stamp = fmt.format(new Date(epochMs > 0L ? epochMs : System.currentTimeMillis()));
-        return "MarcoMovie-" + suffix + "-backup-" + stamp + ".json";
+        return "NovaBox-" + suffix + "-backup-" + stamp + ".json";
     }
 
     static String formatBackupFileMeta(long sizeBytes, String modifiedText) {
@@ -283,7 +283,7 @@ final class BackupManager {
                     body,
                     "已登录网盘",
                     netdiskRows,
-                    "支持直接备份到已登录的夸克、UC、百度或阿里云盘，自动保存在 MarcoMovieBackups 目录");
+                    "支持直接备份到已登录的夸克、UC、百度或阿里云盘，自动保存在 NovaBoxBackups 目录");
         }
 
         // Group 3: Mounted AList servers (when present)
@@ -396,7 +396,7 @@ final class BackupManager {
                             }));
         }
         if (!netdiskRows.isEmpty()) {
-            addSheetGroup(a, body, "已登录网盘", netdiskRows, "可直接从已登录网盘的 MarcoMovieBackups 目录读取历史备份文件");
+            addSheetGroup(a, body, "已登录网盘", netdiskRows, "可直接从已登录网盘的 NovaBoxBackups 目录读取历史备份文件");
         }
 
         // Group 3: Mounted AList servers
@@ -472,7 +472,7 @@ final class BackupManager {
                 createSheetInput(
                         a,
                         p,
-                        "WebDAV 地址（如 https://dav.jianguoyun.com/dav/MarcoMovie）",
+                        "WebDAV 地址（如 https://dav.jianguoyun.com/dav/NovaBox）",
                         alreadyConfigured ? "" : savedUrl,
                         InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         final EditText userInput =
@@ -1114,7 +1114,7 @@ final class BackupManager {
         }
         JSONObject backup =
                 new JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 2)
                         .put("deviceScope", tv ? Prefs.SCOPE_TV : Prefs.SCOPE_MOBILE)

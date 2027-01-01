@@ -47,7 +47,7 @@ final class MobileShareCopy {
     }
 
     private String create() throws Exception {
-        String name = "MarcoMovie-" + UUID.randomUUID().toString().substring(0, 12);
+        String name = "NovaBox-" + UUID.randomUUID().toString().substring(0, 12);
         JSONObject data;
         switch (drive) {
             case "115":

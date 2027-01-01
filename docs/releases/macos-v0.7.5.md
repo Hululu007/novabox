@@ -1,6 +1,6 @@
 <!-- publish-after: 2026-12-22T17:05:00Z -->
 
-# Marco Movie macOS 0.7.5
+# NovaBox macOS 0.7.5
 
 发布日期：2026-12-19。应用版本 `0.7.5`（构建号 `81`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。应用不内置任何影视资源。
 
@@ -15,7 +15,7 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包**：`MarcoMovie-0.7.5-macos-desktop.zip`（`147091926` B，兼容别名 `MarcoMovie-0.7.5-macos.zip`），SHA-256：`b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023`。
-- **对应源码包**：`MarcoMovie-macos-v0.7.5-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
-- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`1c4b7fa9`](https://github.com/Pilipala9919/MarcoMovie/commit/1c4b7fa948c7a0d0e211f23f86564e8ea920a89d)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #50509966678)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50509966678)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.5` / `CFBundleVersion = 81`）。
+- **macOS 桌面应用包**：`NovaBox-0.7.5-macos-desktop.zip`（`147091926` B，兼容别名 `NovaBox-0.7.5-macos.zip`），SHA-256：`b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023`。
+- **对应源码包**：`NovaBox-macos-v0.7.5-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。
+- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`1c4b7fa9`](https://github.com/Pilipala9919/NovaBox/commit/1c4b7fa948c7a0d0e211f23f86564e8ea920a89d)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #50509966678)](https://github.com/Pilipala9919/NovaBox/actions/runs/50509966678)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.5` / `CFBundleVersion = 81`）。
 - **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。

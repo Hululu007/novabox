@@ -1,4 +1,4 @@
-# Marco Movie Apple TV 0.2.2
+# NovaBox Apple TV 0.2.2
 
 发布日期：2026-12-19 · 构建号 `8` · 适用于 tvOS 16.0 及以上版本（`.ipa` 未签名包）。应用不内置任何影视资源。
 

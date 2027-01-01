@@ -18,7 +18,7 @@ final class TvRemoteConsoleHtml {
         h.append("<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/>")
                 .append(
                         "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'/>")
-                .append("<title>Marco Movie 电视控制台</title><style>")
+                .append("<title>NovaBox 电视控制台</title><style>")
                 .append("*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}")
                 .append(
                         "body{margin:0;padding:0 0 calc(92px + env(safe-area-inset-bottom,0px));font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#0b0f17;color:#f3f6fc;min-height:100vh;-webkit-font-smoothing:antialiased}")
@@ -141,7 +141,7 @@ final class TvRemoteConsoleHtml {
 
         // Header + persistent badge + scrollable 10 tabs
         h.append("<div class='top'><div class='top-head'><div>")
-                .append("<h1>Marco Movie 电视控制台</h1>")
+                .append("<h1>NovaBox 电视控制台</h1>")
                 .append("<div class='sub' id='hdrSub'>正在连接电视状态…</div></div>")
                 .append(
                         "<div class='conn-pill' id='connPill'><i class='dot'></i><span id='connTxt'>持久在线</span></div>")
@@ -410,7 +410,7 @@ final class TvRemoteConsoleHtml {
                         "<div class='acts'><label class='btn pri' style='flex:1'>选择手机本地备份文件 (.json)<input type='file' id='bakFileIn' accept='.json,application/json,text/plain' style='display:none' onchange='uploadBackupFile(this)'/></label></div>")
                 .append("<label class='lbl'>或直接粘贴备份 JSON 文本</label>")
                 .append(
-                        "<textarea id='bakPasteIn' placeholder='粘贴 Marco Movie 备份 JSON 文本'></textarea>")
+                        "<textarea id='bakPasteIn' placeholder='粘贴 NovaBox 备份 JSON 文本'></textarea>")
                 .append(
                         "<div class='acts'><button class='btn ok' style='flex:1' onclick='restoreBackupText()'>验证并还原到电视</button></div></div>")
                 .append("</section>");

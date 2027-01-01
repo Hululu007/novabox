@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.8.10 (build 117)
+# NovaBox iOS / iPadOS 0.8.10 (build 117)
 
 > 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。
 
@@ -23,28 +23,28 @@
 
 ## 云端双包构建与自动化验证
 
-- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`48052029045`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48052029045) · 精确 `ios/` 构建提交 [`3c862451`](https://github.com/Pilipala9919/MarcoMovie/commit/3c862451c7f4c4098df3b6a90aec9c2c46c942b8)，`main` 合并后 `ios/` 目录与该提交字节一致）：
-  - **Offline Guardrails, README Sync & iOS Python Tests**（[`147427906361`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48052029045/job/147427906361)）：公开合规守卫（3463 文件）、README 版本同步校验及全部 35 项 iOS Python 工程与契约测试通过。
-  - **iOS & iPadOS Simulator QA**（[`147427906383`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48052029045/job/147427906383)）：`MarcoIOSCore` 全量 `swift test`（285/285 通过，含 8 项 iPad 布局/防回弹选线/更新进度/电视时钟偏好单测）与 5 形态模拟器（iPhone 竖/横、iPhone Duo、iPad 竖/横）全场景回归（零失败、零崩溃）及高清截图验收全部通过。
-  - **Build iOS & iPadOS Native IPA（Xcode 26 / iOS 15.0+ & Liquid Glass SDK）**（[`147427906017`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48052029045/job/147427906017)）：通过 `swift test`（285/285）、132 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
-  - **Build iOS 14.0+ Native Compat IPA（Xcode 16 / iOS 14.0+ Universal）**（[`147427906386`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48052029045/job/147427906386)）：通过 133 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
+- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`48052029045`](https://github.com/Pilipala9919/NovaBox/actions/runs/48052029045) · 精确 `ios/` 构建提交 [`3c862451`](https://github.com/Pilipala9919/NovaBox/commit/3c862451c7f4c4098df3b6a90aec9c2c46c942b8)，`main` 合并后 `ios/` 目录与该提交字节一致）：
+  - **Offline Guardrails, README Sync & iOS Python Tests**（[`147427906361`](https://github.com/Pilipala9919/NovaBox/actions/runs/48052029045/job/147427906361)）：公开合规守卫（3463 文件）、README 版本同步校验及全部 35 项 iOS Python 工程与契约测试通过。
+  - **iOS & iPadOS Simulator QA**（[`147427906383`](https://github.com/Pilipala9919/NovaBox/actions/runs/48052029045/job/147427906383)）：`MarcoIOSCore` 全量 `swift test`（285/285 通过，含 8 项 iPad 布局/防回弹选线/更新进度/电视时钟偏好单测）与 5 形态模拟器（iPhone 竖/横、iPhone Duo、iPad 竖/横）全场景回归（零失败、零崩溃）及高清截图验收全部通过。
+  - **Build iOS & iPadOS Native IPA（Xcode 26 / iOS 15.0+ & Liquid Glass SDK）**（[`147427906017`](https://github.com/Pilipala9919/NovaBox/actions/runs/48052029045/job/147427906017)）：通过 `swift test`（285/285）、132 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
+  - **Build iOS 14.0+ Native Compat IPA（Xcode 16 / iOS 14.0+ Universal）**（[`147427906386`](https://github.com/Pilipala9919/NovaBox/actions/runs/48052029045/job/147427906386)）：通过 133 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
 - **已知边界**：安装包为未签名/临时签名 `.ipa`，需通过巨魔（TrollStore）、轻松签、AltStore、Sideloadly、LiveContainer、PlayCover 或自签工具安装；真机实测体验与第三方签名器跳转行为仍以各硬件与系统版本为准。
 
 ## Apple Silicon Mac 安装指引
 
 在配备 M1/M2/M3/M4 芯片的 Mac 上可直接安装本版 `.ipa`：
-1. **Sideloadly**（推荐，免费 Apple ID 即可）：选择目标设备为本机 Mac，拖入 `MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa` 即可签名安装。
+1. **Sideloadly**（推荐，免费 Apple ID 即可）：选择目标设备为本机 Mac，拖入 `NovaBox-0.8.10-ios-iphone-ipad-unsigned.ipa` 即可签名安装。
 2. **PlayCover**：直接拖入未签名 `.ipa` 即可运行（已内置钥匙串本地加密保险库降级）。
 
 ## 资产校验清单（SHA-256）
 
 | 文件 | 大小 (Bytes) | SHA-256 |
 |---|---:|---|
-| `MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa` | 62622650 | `4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453` |
-| `MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa.sha256` | — | `MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-0.8.10-ios-unsigned.ipa` | 62622650 | `4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453` |
-| `MarcoMovie-0.8.10-ios-unsigned.ipa.sha256` | — | `MarcoMovie-0.8.10-ios-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-0.8.10-ios14-unsigned.ipa` | 65045247 | `2fbf0917c6514982c424ad17d0b784c59e8369e77da2f7b2dcfed9fe18016878` |
-| `MarcoMovie-0.8.10-ios14-unsigned.ipa.sha256` | — | `MarcoMovie-0.8.10-ios14-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-ios-v0.8.10-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
-| `MarcoMovie-ios-v0.8.10-source.zip.sha256` | — | `MarcoMovie-ios-v0.8.10-source.zip` 校验摘要 |
+| `NovaBox-0.8.10-ios-iphone-ipad-unsigned.ipa` | 62622650 | `4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453` |
+| `NovaBox-0.8.10-ios-iphone-ipad-unsigned.ipa.sha256` | — | `NovaBox-0.8.10-ios-iphone-ipad-unsigned.ipa` 校验摘要 |
+| `NovaBox-0.8.10-ios-unsigned.ipa` | 62622650 | `4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453` |
+| `NovaBox-0.8.10-ios-unsigned.ipa.sha256` | — | `NovaBox-0.8.10-ios-unsigned.ipa` 校验摘要 |
+| `NovaBox-0.8.10-ios14-unsigned.ipa` | 65045247 | `2fbf0917c6514982c424ad17d0b784c59e8369e77da2f7b2dcfed9fe18016878` |
+| `NovaBox-0.8.10-ios14-unsigned.ipa.sha256` | — | `NovaBox-0.8.10-ios14-unsigned.ipa` 校验摘要 |
+| `NovaBox-ios-v0.8.10-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
+| `NovaBox-ios-v0.8.10-source.zip.sha256` | — | `NovaBox-ios-v0.8.10-source.zip` 校验摘要 |

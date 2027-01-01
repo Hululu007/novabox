@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.19
+# NovaBox Android 电视 / 盒子 0.5.19
 
 发布日期：2026-11-11。版本代码：74。
 
@@ -21,5 +21,5 @@
 ## 验证范围与限制
 
 - 通过全部离线 Java 单元回归、Node CatPaw/T4 宿主筛选透传测试、公共内容守卫检查，以及 GitHub Actions Android 多架构构建与 API 23 电视模拟器 UI/宿主自动化回归。
-- 本版本仅发布 Android TV / 盒子安装包（`MarcoMovie-0.5.19-android-tv.apk` 及兼容别名 `MarcoMovie-0.5.19-preview.apk`），使用官方正式签名，支持应用内直接覆盖升级；不变更手机、Lite、Windows、macOS 或 iOS 已发布版本。
+- 本版本仅发布 Android TV / 盒子安装包（`NovaBox-0.5.19-android-tv.apk` 及兼容别名 `NovaBox-0.5.19-preview.apk`），使用官方正式签名，支持应用内直接覆盖升级；不变更手机、Lite、Windows、macOS 或 iOS 已发布版本。
 - 自动化构建与模拟器回归不代表特定实体电视型号或第三方片源响应速度已完成实机验收。

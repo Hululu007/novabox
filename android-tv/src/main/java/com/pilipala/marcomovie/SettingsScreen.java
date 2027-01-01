@@ -196,7 +196,7 @@ final class SettingsScreen {
         shell.addView(columns, new LinearLayout.LayoutParams(innerW, columnsH));
 
         // Left Fixed Primary Sidebar: scrollable 6-category rail above pinned footer card so
-        // 110%/120% UI_SCALE_PERCENT never clips Marco Movie footer or traps DPAD focus.
+        // 110%/120% UI_SCALE_PERCENT never clips NovaBox footer or traps DPAD focus.
         LinearLayout navigation = a.vertical();
         navigation.setTag("tv-settings-left-rail");
         navigation.setClipChildren(false);
@@ -255,7 +255,7 @@ final class SettingsScreen {
         brandFoot.setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12));
         brandFoot.setBackground(TvV17Surface.rounded(0x4d141822, a.dp(16), 0x1cffffff, a.dp(1)));
         TextView brandTitle =
-                a.text("Marco Movie  " + UpdateManager.installedVersion(a), 12.5f, 0xd8f5f5f7);
+                a.text("NovaBox  " + UpdateManager.installedVersion(a), 12.5f, 0xd8f5f5f7);
         brandTitle.setTypeface(null, Typeface.BOLD);
         brandTitle.setSingleLine(true);
         brandTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -746,7 +746,7 @@ final class SettingsScreen {
                     a.showOnboarding(true);
                 });
         a.paragraph(
-                "Marco Movie "
+                "NovaBox "
                         + installed
                         + " · 作者 Pilipala。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
     }
@@ -1810,7 +1810,7 @@ final class SettingsScreen {
                 () -> pick(45, "application/json", true));
         link(
                 "还原配置与偏好",
-                "从 Marco Movie 备份文件还原",
+                "从 NovaBox 备份文件还原",
                 "settings-restore",
                 () -> pick(46, "application/json", false));
         File localSafe = lastSafeBackupFile(a);
@@ -4320,7 +4320,7 @@ final class SettingsScreen {
                 () -> pick(45, "application/json", true));
         link(
                 "还原配置与偏好",
-                "从 Marco Movie 备份文件还原",
+                "从 NovaBox 备份文件还原",
                 "settings-restore",
                 () -> pick(46, "application/json", false));
         File localSafe = lastSafeBackupFile(a);
@@ -4418,7 +4418,7 @@ final class SettingsScreen {
                                     a.recreate();
                                 }));
         a.paragraph(
-                "Marco Movie "
+                "NovaBox "
                         + UpdateManager.installedVersion(a)
                         + " · 作者 Pilipala。本产品仅为工具，不含任何影视资源；内容与配置请自行合法获取。播放能力取决于服务授权和设备支持。");
     }
@@ -4987,10 +4987,10 @@ final class SettingsScreen {
                 int cut = full.indexOf("/Android/data/");
                 if (cut > 0) {
                     File volume = new File(full.substring(0, cut));
-                    File usbRootBackup = new File(volume, "MarcoMovieBackups");
+                    File usbRootBackup = new File(volume, "NovaBoxBackups");
                     if (volume.exists() && !full.startsWith("/storage/emulated/")) {
                         targetDirs.add(usbRootBackup);
-                        labels.add("U盘 / 外部存储 · " + volume.getName() + "/MarcoMovieBackups");
+                        labels.add("U盘 / 外部存储 · " + volume.getName() + "/NovaBoxBackups");
                         File usbAppDir = new File(dir, "backups");
                         targetDirs.add(usbAppDir);
                         labels.add("U盘专属目录（免权限直写） · " + volume.getName());
@@ -5327,7 +5327,7 @@ final class SettingsScreen {
         String stamp =
                 new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.ROOT)
                         .format(new java.util.Date());
-        return "MarcoMovie-backup-" + stamp + ".json";
+        return "NovaBox-backup-" + stamp + ".json";
     }
 
     private static String formatBackupSize(long bytes) {
@@ -5604,7 +5604,7 @@ final class SettingsScreen {
                     BoundedJsonStreamWriter w =
                             new BoundedJsonStreamWriter(fos, MAX_BACKUP_BYTES)) {
                 w.writeAscii(
-                        "{\"format\":\"MarcoMovie-1\",\"schema\":\"marco-movie-backup\",\"version\":1");
+                        "{\"format\":\"NovaBox-1\",\"schema\":\"marco-movie-backup\",\"version\":1");
                 w.writeAscii(",\"origin\":");
                 w.writeJsonString(a.configOrigin == null ? "" : a.configOrigin);
                 w.writeAscii(",\"configOrigin\":");
@@ -7630,7 +7630,7 @@ final class SettingsScreen {
         }
         org.json.JSONObject backup =
                 new org.json.JSONObject()
-                        .put("format", "MarcoMovie-1")
+                        .put("format", "NovaBox-1")
                         .put("schema", "marco-movie-backup")
                         .put("version", 1)
                         .put("origin", a.configOrigin)

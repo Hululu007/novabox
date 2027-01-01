@@ -12,7 +12,7 @@
 
 构建代码：`56b2eb80b93bae98b8754952d779bff1b7a9582a`。83 项 Flutter 测试通过，Windows 安装版和便携版构建通过。
 
-[Windows 构建与测试记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42356451432)。Windows 11 已实际验证普通窗口与最大化窗口的双击进入、双击退出、Esc、F11 及离开播放页后的恢复，使用本地生成视频和实际播放器页面。
+[Windows 构建与测试记录](https://github.com/Pilipala9919/NovaBox/actions/runs/42356451432)。Windows 11 已实际验证普通窗口与最大化窗口的双击进入、双击退出、Esc、F11 及离开播放页后的恢复，使用本地生成视频和实际播放器页面。
 
 33 条 Guard / Android 插件线路跨平台移植仍未完成，不属于本版已修复内容。
 

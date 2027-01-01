@@ -21,7 +21,7 @@ import org.json.JSONObject;
  * 1. Curated/gallery & detail fast loading (adaptive grace-window race, smart queries, cache, health)
  * 2. Instant bottom sheets & responsive edge-to-edge status bar (zero cross-window blur lag)
  * 3. Home logo 5-tap Privacy Space & removal of Settings long-press Privacy Space
- * 4. iOS-style 3-button Home top-right cluster & larger Marco Movie brand header
+ * 4. iOS-style 3-button Home top-right cluster & larger NovaBox brand header
  * 5. Offline download watch-history resume + HLS discontinuity/disguised-TS crash/blue-screen fixes
  * 6. Subscription custom naming across all imports, multi-file select, and batch management
  * 7. Smooth overlapping cross-fade transitions & dead-code cleanup

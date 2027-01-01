@@ -542,7 +542,7 @@ final class MobileDynamicPill {
 
     /**
      * Pure-JVM strictly non-overlapping two-phase collapse/expand morph sample between the full
-     * {@code MobileDynamicPill} and the compact floating {@code [Logo + Marco Movie]} capsule.
+     * {@code MobileDynamicPill} and the compact floating {@code [Logo + NovaBox]} capsule.
      *
      * <p>Maintains a ghost-free dead-band on {@code [0.44, 0.46]} under normal motion so two
      * translucent frosted glass shells never stack double rims in the same frame, and degrades
@@ -1000,7 +1000,7 @@ final class MobileDynamicPill {
 
             collapsedBrandPill = a.row();
             collapsedBrandPill.setTag("mobile-dynamic-pill-collapsed");
-            collapsedBrandPill.setContentDescription("Marco Movie 点击展开底部灵动丸");
+            collapsedBrandPill.setContentDescription("NovaBox 点击展开底部灵动丸");
             collapsedBrandPill.setGravity(Gravity.CENTER);
             collapsedBrandPill.setPadding(a.dp(6), a.dp(2), a.dp(6), a.dp(2));
             collapsedBrandPill.setBackground(null);
@@ -1020,7 +1020,7 @@ final class MobileDynamicPill {
             collapsedBrandPill.addView(
                     collapsedLogoView, new LinearLayout.LayoutParams(-2, a.dp(27)));
 
-            collapsedTitleView = a.text("Marco Movie", 13.5f, p.textPrimary);
+            collapsedTitleView = a.text("NovaBox", 13.5f, p.textPrimary);
             collapsedTitleView.setTag("pill-collapsed-title");
             collapsedTitleView.setVisibility(View.GONE);
             collapsedBrandPill.addView(collapsedTitleView, new LinearLayout.LayoutParams(0, 0));
@@ -1139,7 +1139,7 @@ final class MobileDynamicPill {
 
             brandWordmarkView = new ImageView(a);
             brandWordmarkView.setTag("pill-brand-wordmark");
-            brandWordmarkView.setContentDescription("Marco Movie 点击回到首页顶部");
+            brandWordmarkView.setContentDescription("NovaBox 点击回到首页顶部");
             brandWordmarkView.setImageResource(
                     dark
                             ? R.drawable.brand_horizontal_for_dark

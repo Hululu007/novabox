@@ -4,15 +4,15 @@
 
 | 适用设备 / 用途 | 文件名 |
 |---|---|
-| 安卓手机、平板 | `MarcoMovie-X.Y.Z-android-mobile.apk` |
-| 安卓电视、盒子 | `MarcoMovie-X.Y.Z-android-tv.apk` |
-| Android Lite 精简版 | `MarcoMovie-X.Y.Z-android-lite.apk` |
-| Windows 64 位安装版 | `MarcoMovie-X.Y.Z-windows-x64-setup.exe` |
-| Windows 64 位免安装版 | `MarcoMovie-X.Y.Z-windows-x64-portable.zip` |
-| Mac 桌面版 | `MarcoMovie-X.Y.Z-macos-desktop.zip` |
-| iPhone、iPad 未签名包 | `MarcoMovie-X.Y.Z-ios-iphone-ipad-unsigned.ipa` |
-| Apple TV (tvOS) 未签名包 | `MarcoMovie-X.Y.Z-tvos-appletv-unsigned.ipa` |
-| HarmonyOS NEXT（手机 / 平板 / 智慧屏通用包） | `MarcoMovie-X.Y.Z-harmonyos-universal.hap` |
+| 安卓手机、平板 | `NovaBox-X.Y.Z-android-mobile.apk` |
+| 安卓电视、盒子 | `NovaBox-X.Y.Z-android-tv.apk` |
+| Android Lite 精简版 | `NovaBox-X.Y.Z-android-lite.apk` |
+| Windows 64 位安装版 | `NovaBox-X.Y.Z-windows-x64-setup.exe` |
+| Windows 64 位免安装版 | `NovaBox-X.Y.Z-windows-x64-portable.zip` |
+| Mac 桌面版 | `NovaBox-X.Y.Z-macos-desktop.zip` |
+| iPhone、iPad 未签名包 | `NovaBox-X.Y.Z-ios-iphone-ipad-unsigned.ipa` |
+| Apple TV (tvOS) 未签名包 | `NovaBox-X.Y.Z-tvos-appletv-unsigned.ipa` |
+| HarmonyOS NEXT（手机 / 平板 / 智慧屏通用包） | `NovaBox-X.Y.Z-harmonyos-universal.hap` |
 
 同一文件旁提供同名 `.sha256` 校验文件。Mac 名称不额外宣称处理器架构；
 具体兼容范围以该次构建的验证记录为准。iPhone 包保留未签名标识。

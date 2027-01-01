@@ -69,7 +69,7 @@ manifest = out / 'AndroidManifest.xml'
 manifest.write_text(
     '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie.test">'
     '<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>'
-    '<application android:label="Marco Movie local test"/>'
+    '<application android:label="NovaBox local test"/>'
     f'<instrumentation android:name="com.pilipala.marcomovie.{probe_name}" android:targetPackage="com.pilipala.marcomovie"/>'
     '</manifest>',
     encoding='utf-8',

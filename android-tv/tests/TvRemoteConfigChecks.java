@@ -260,7 +260,7 @@ public final class TvRemoteConfigChecks {
                     public TvRemoteConfigServer.BinaryPayload handleBackupExport() {
                         return new TvRemoteConfigServer.BinaryPayload(
                                 "application/json; charset=utf-8",
-                                "MarcoMovie-backup-test.json",
+                                "NovaBox-backup-test.json",
                                 "{\"version\":1}".getBytes(StandardCharsets.UTF_8),
                                 null);
                     }
@@ -289,7 +289,7 @@ public final class TvRemoteConfigChecks {
             String html = bodyOf(htmlResp);
             check(
                     htmlResp.startsWith("HTTP/1.1 200 OK")
-                            && html.contains("Marco Movie 电视控制台")
+                            && html.contains("NovaBox 电视控制台")
                             && html.contains("导航栏")
                             && html.contains("多仓管理")
                             && html.contains("源管理")

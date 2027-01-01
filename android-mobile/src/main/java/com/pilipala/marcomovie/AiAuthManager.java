@@ -1596,8 +1596,8 @@ final class AiAuthManager {
                             s,
                             200,
                             hasErr
-                                    ? "<h3>授权未完成</h3><p>请返回 Marco Movie 查看提示。</p>"
-                                    : "<h3>授权已接收</h3><p>请切回 Marco Movie 完成连接，可关闭此标签页。</p>");
+                                    ? "<h3>授权未完成</h3><p>请返回 NovaBox 查看提示。</p>"
+                                    : "<h3>授权已接收</h3><p>请切回 NovaBox 完成连接，可关闭此标签页。</p>");
                     return params;
                 } catch (SocketTimeoutException ignored) {
                 }
@@ -2208,7 +2208,7 @@ final class AiAuthManager {
         }
         if (OAUTH_OPENROUTER.equals(req.oauthProviderId) || base.contains("openrouter.ai")) {
             headers.put("HTTP-Referer", "https://marcotv.wlj9919.top");
-            headers.put("X-Title", "Marco Movie");
+            headers.put("X-Title", "NovaBox");
         }
         HttpResult res = postJson(endpoint, body.toString(), headers, transport);
         if (res.code < 200 || res.code >= 300) {

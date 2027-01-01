@@ -343,7 +343,7 @@ CLOUD_SHARE_HOSTS = {
         'caiyun.139.com', 'personal-kd-njs.yun.139.com', 'www.123pan.com',
         'mypikpak.com', 'api-drive.mypikpak.com', 'user.mypikpak.com',
     },
-    'ios/Sources/MarcoMovieIOS/NativeServices/NetdiskWebAuthViewController.swift': {
+    'ios/Sources/NovaBoxIOS/NativeServices/NetdiskWebAuthViewController.swift': {
         'pan.xunlei.com', 'pan.guangyapan.com', 'cloud.189.cn', 'yun.139.com',
         'www.123pan.com', 'mypikpak.com',
     },

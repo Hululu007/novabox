@@ -31,7 +31,7 @@ final class StartupIntro extends FrameLayout {
         setClickable(false);
         artwork = new ImageView(host);
         artwork.setScaleType(ImageView.ScaleType.FIT_XY);
-        // MarcoMovie Brand Kit, For-Dark / Hybrid-Original-Texture, vertical lockup.
+        // NovaBox Brand Kit, For-Dark / Hybrid-Original-Texture, vertical lockup.
         artwork.setImageResource(R.drawable.tv_start_brand);
         int width = getResources().getDimensionPixelSize(R.dimen.tv_start_brand_width);
         int height = getResources().getDimensionPixelSize(R.dimen.tv_start_brand_height);

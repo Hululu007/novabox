@@ -268,7 +268,7 @@ public final class Tv0721FixesChecks {
 
         TvPreviewRangeFile.Budget pbBudget =
                 TvPreviewRangeFile.Budget.forPlayback(
-                        "MarcoMovie-Test", true, Collections.<String, String>emptyMap(), null);
+                        "NovaBox-Test", true, Collections.<String, String>emptyMap(), null);
         check(
                 pbBudget.followRedirects && pbBudget.playbackMode && pbBudget.maxRequests >= 20,
                 "Item 5: Playback seek budget allows redirects and >=20 range requests");

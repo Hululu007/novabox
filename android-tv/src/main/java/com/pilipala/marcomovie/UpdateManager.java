@@ -331,8 +331,8 @@ final class UpdateManager {
         try {
             File extDl = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
             if (extDl != null) {
-                new File(extDl, "MarcoMovie-update.apk").delete();
-                new File(extDl, "MarcoMovie-update.apk.tmp").delete();
+                new File(extDl, "NovaBox-update.apk").delete();
+                new File(extDl, "NovaBox-update.apk.tmp").delete();
             }
         } catch (Throwable ignored) {
         }
@@ -347,7 +347,7 @@ final class UpdateManager {
     }
 
     private void workerCancel(HttpURLConnection active) {
-        new Thread(active::disconnect, "MarcoMovie-cancel-update").start();
+        new Thread(active::disconnect, "NovaBox-cancel-update").start();
     }
 
     private void downloadFile(Release r) throws Exception {
@@ -594,7 +594,7 @@ final class UpdateManager {
         c.setConnectTimeout(10000);
         c.setReadTimeout(25000);
         if (offset > 0) c.setRequestProperty("Range", "bytes=" + offset + "-");
-        c.setRequestProperty("User-Agent", "MarcoMovie-Updater");
+        c.setRequestProperty("User-Agent", "NovaBox-Updater");
         c.setRequestProperty("Accept-Encoding", "identity");
         c.setUseCaches(false);
         return c;

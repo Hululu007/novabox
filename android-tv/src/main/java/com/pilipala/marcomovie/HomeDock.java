@@ -784,11 +784,11 @@ final class HomeDock {
 
         ImageView mark = new ImageView(a);
         mark.setTag("home-brand-mark");
-        mark.setContentDescription("Marco Movie");
+        mark.setContentDescription("NovaBox");
         mark.setImageResource(R.drawable.mm_brand_horizontal);
         mark.setScaleType(ImageView.ScaleType.FIT_CENTER);
         mark.setAdjustViewBounds(true);
-        // Official 720x125 (5.76:1) horizontal brand lockup PNG (ribbon M + geometric MarcoMovie)
+        // Official 720x125 (5.76:1) horizontal brand lockup PNG (ribbon M + geometric NovaBox)
         pill.addView(
                 mark,
                 new LinearLayout.LayoutParams(
@@ -1165,7 +1165,7 @@ final class HomeDock {
         brand.setFocusable(false);
         brand.setClickable(false);
         brand.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
-        brand.setContentDescription("Marco Movie");
+        brand.setContentDescription("NovaBox");
         LinearLayout.LayoutParams header =
                 new LinearLayout.LayoutParams(-1, a.dp(Math.round(44 * fitScale)));
         header.bottomMargin = a.dp(Math.round(8 * fitScale));
@@ -1183,7 +1183,7 @@ final class HomeDock {
         brand.addView(mark, icon);
         ImageView wordmark = new ImageView(a);
         wordmark.setTag("home-brand-word");
-        wordmark.setContentDescription("Marco Movie");
+        wordmark.setContentDescription("NovaBox");
         wordmark.setImageResource(R.drawable.mm_brand_horizontal);
         wordmark.setScaleType(ImageView.ScaleType.FIT_START);
         wordmark.setVisibility(View.INVISIBLE);

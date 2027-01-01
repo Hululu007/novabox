@@ -12,7 +12,7 @@ import android.widget.TextView;
 
 /**
  * TV & Mobile settings panel for the local LAN Spider Gateway ({@code marco-spider-gateway-v1}),
- * letting iOS / macOS / Windows Marco Movie devices auto-discover and pair with this Android device
+ * letting iOS / macOS / Windows NovaBox devices auto-discover and pair with this Android device
  * over UDP 41978 + HTTP Bearer authentication.
  */
 final class SpiderGatewayDialog {
@@ -55,7 +55,7 @@ final class SpiderGatewayDialog {
 
         TextView intro =
                 a.text(
-                        "开启后，同一 Wi-Fi 下的 iPhone / iPad / Mac / Windows 端 Marco Movie 可在「设置 → 蜘蛛扩展与网关 → 局域网发现 Android 端」自动搜到本机，用本机原生解析 .so 线路（只传目录与播放地址，视频流仍由对方直连）。",
+                        "开启后，同一 Wi-Fi 下的 iPhone / iPad / Mac / Windows 端 NovaBox 可在「设置 → 蜘蛛扩展与网关 → 局域网发现 Android 端」自动搜到本机，用本机原生解析 .so 线路（只传目录与播放地址，视频流仍由对方直连）。",
                         13,
                         MainActivity.MUTED);
         intro.setLineSpacing(a.dp(3), 1f);
@@ -220,7 +220,7 @@ final class SpiderGatewayDialog {
         edit.setSingleLine(true);
         edit.setText(currentName);
         edit.setSelection(edit.getText().length());
-        edit.setHint("例如：客厅电视 · Marco Movie");
+        edit.setHint("例如：客厅电视 · NovaBox");
         edit.setTextColor(MainActivity.WHITE);
         edit.setHintTextColor(MainActivity.MUTED);
         edit.setBackground(a.bg(0xff242834, 12));
@@ -238,7 +238,7 @@ final class SpiderGatewayDialog {
                                             edit.getText() == null
                                                     ? ""
                                                     : edit.getText().toString());
-                            if (next.isEmpty()) next = "Marco Movie Android 网关";
+                            if (next.isEmpty()) next = "NovaBox Android 网关";
                             a.prefs.edit().putString(Prefs.SPIDER_GATEWAY_NAME, next).apply();
                             if (a.spiderGateway != null) a.spiderGateway.updateDeviceName(next);
                             a.toast("网关名称已更新为：" + next);

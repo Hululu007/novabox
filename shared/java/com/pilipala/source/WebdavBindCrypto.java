@@ -15,7 +15,7 @@ import org.json.JSONObject;
 
 /**
  * Pure HMAC-SHA256 authenticated encryption ({@code marco-bind-box-v1}) and QR URI codecs for
- * direct LAN WebDAV binding between mobile, TV, and desktop Marco Movie clients.
+ * direct LAN WebDAV binding between mobile, TV, and desktop NovaBox clients.
  *
  * <p>Compatible with Android API 14+, standard JVM unit runners, Dart {@code package:crypto}, and
  * Swift {@code CryptoKit}.

@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.23
+# NovaBox Windows 0.5.23
 
 应用版本：`0.5.23`（构建号 `73`）。本次只更新 Windows，继续使用已确认的柔光背景设计与原有用户数据。
 

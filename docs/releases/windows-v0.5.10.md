@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.10
+# NovaBox Windows 0.5.10
 
 发布日期：2026-11-10。各平台独立推进版本。
 
@@ -22,4 +22,4 @@
 
 构建提交：`a4896e4a24051a682510b4566e76917675f9d4e7`。
 
-[构建与检查记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42825902587)。
+[构建与检查记录](https://github.com/Pilipala9919/NovaBox/actions/runs/42825902587)。

@@ -16,11 +16,11 @@ public final class UpdateLayoutChecks {
         String hash = new String(new char[64]).replace('\0', 'a');
         String[] urls = UpdatePolicy.downloads("0.4.12");
         check(
-                urls[0].equals("https://marcotv.wlj9919.top/movie/MarcoMovie-0.4.12-preview.apk"),
+                urls[0].equals("https://marcotv.wlj9919.top/movie/NovaBox-0.4.12-preview.apk"),
                 "mirror path");
         check(
                 urls[1].equals(
-                        "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.4.12-preview/MarcoMovie-0.4.12-preview.apk"),
+                        "https://github.com/Pilipala9919/NovaBox/releases/download/v0.4.12-preview/NovaBox-0.4.12-preview.apk"),
                 "official path");
         String[] mobileUrls = UpdatePolicy.downloads("0.4.12", true);
         for (String url : mobileUrls) {

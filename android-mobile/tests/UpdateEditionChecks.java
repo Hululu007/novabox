@@ -27,7 +27,7 @@ public final class UpdateEditionChecks {
 
     static JSONObject feed(boolean mobile, String version, int code) throws Exception {
         String platform = UpdatePolicy.platform(mobile);
-        String name = "MarcoMovie-" + version + "-" + platform + ".apk";
+        String name = "NovaBox-" + version + "-" + platform + ".apk";
         return new JSONObject()
                 .put("schema", 1)
                 .put("platform", platform)
@@ -39,7 +39,7 @@ public final class UpdateEditionChecks {
                 .put("url", UpdatePolicy.MIRROR + name)
                 .put(
                         "githubUrl",
-                        "https://github.com/Pilipala9919/MarcoMovie/releases/download/"
+                        "https://github.com/Pilipala9919/NovaBox/releases/download/"
                                 + platform
                                 + "-v"
                                 + version
@@ -67,17 +67,17 @@ public final class UpdateEditionChecks {
             check(release.code == 57 && release.version.equals("0.5.7"), "own version");
             check(
                     release.downloads[0].equals(
-                            UpdatePolicy.MIRROR + "ota/MarcoMovie-0.5.7-" + platform + ".apk"),
+                            UpdatePolicy.MIRROR + "ota/NovaBox-0.5.7-" + platform + ".apk"),
                     "named APK routes through /movie/ota/ proxy first");
             check(
                     release.downloads[1].contains("/" + platform + "-v0.5.7/"),
                     "actual release tag retained");
             JSONObject otaOwn = feed(mobile, "0.7.36", 136);
-            otaOwn.put("url", UpdatePolicy.MIRROR + "ota/MarcoMovie-0.7.36-" + platform + ".apk");
+            otaOwn.put("url", UpdatePolicy.MIRROR + "ota/NovaBox-0.7.36-" + platform + ".apk");
             UpdateRelease otaRelease = new UpdateRelease(otaOwn, "stable", mobile);
             check(
                     otaRelease.downloads[0].equals(
-                            UpdatePolicy.MIRROR + "ota/MarcoMovie-0.7.36-" + platform + ".apk"),
+                            UpdatePolicy.MIRROR + "ota/NovaBox-0.7.36-" + platform + ".apk"),
                     "explicit /movie/ota/ URL accepted and prioritized");
             rejects("opposite edition metadata", () -> new UpdateRelease(own, "stable", !mobile));
             JSONObject mislabeled = feed(!mobile, "0.5.7", 57).put("platform", platform);
@@ -165,7 +165,7 @@ public final class UpdateEditionChecks {
                     "dedicated feed never skipped");
         }
         String noisyNotes =
-                "# Marco Movie Android 电视 / 盒子 0.5.22\n\n"
+                "# NovaBox Android 电视 / 盒子 0.5.22\n\n"
                         + "发布日期：2026-11-12。版本代码：`81`。本次更新带来独立片头片尾记忆与首页自动加载体验。\n\n"
                         + "## 核心修复与优化\n\n"
                         + "- **独立片头片尾跳过记录**：每部影片单独保存片头片尾时间（`VideoSkipStore`），不再全局覆盖其他剧集。\n"

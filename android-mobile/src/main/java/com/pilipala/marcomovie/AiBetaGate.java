@@ -27,7 +27,7 @@ import org.json.JSONObject;
 
 /**
  * Unified cross-platform (Android Mobile / iOS / Windows) offline RFC 8032 Ed25519 beta passcode
- * gate for Marco Movie AI Cinema Lab.
+ * gate for NovaBox AI Cinema Lab.
  *
  * <p>Canonical format shared with Windows &amp; iOS ({@code flutter/lib/core/ai_lab_passcode.dart}
  * and {@code scripts/sign_manifest.py}): {@code MMAILAB1.<payload_b64url>.<sig_b64url>} where the

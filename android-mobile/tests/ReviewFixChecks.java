@@ -336,7 +336,7 @@ public final class ReviewFixChecks {
                         && Prefs.clampSearchTimeoutSeconds(99) == 30,
                 "preference range clamp helpers bound out-of-range values");
         check(
-                Prefs.isBackupObject("MarcoMovie-1", null, 0)
+                Prefs.isBackupObject("NovaBox-1", null, 0)
                         && Prefs.isBackupObject(null, "marco-movie-backup", 1)
                         && !Prefs.isBackupObject("other", "other", 2),
                 "backup format validator accepts Android and Flutter backup envelopes");

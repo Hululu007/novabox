@@ -1,4 +1,4 @@
-# Marco Movie Windows x64 0.7.12
+# NovaBox Windows x64 0.7.12
 
 2026 年 12 月 27 日发布，构建号 89。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。
 

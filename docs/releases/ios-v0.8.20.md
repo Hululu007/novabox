@@ -1,6 +1,6 @@
 <!-- publish-after: 2026-12-23T05:10:00Z -->
 
-# Marco Movie iOS / iPadOS 0.8.20（构建号 127）
+# NovaBox iOS / iPadOS 0.8.20（构建号 127）
 
 发布日期：2026-12-20。
 
@@ -18,19 +18,19 @@
 
 ## 下载
 
-- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa`。
-- iOS 14 选择 `MarcoMovie-0.8.20-ios14-unsigned.ipa`。
+- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `NovaBox-0.8.20-ios-iphone-ipad-unsigned.ipa`。
+- iOS 14 选择 `NovaBox-0.8.20-ios14-unsigned.ipa`。
 
 ## 验证范围
 
-- CI 构建提交：[`38451004`](https://github.com/Pilipala9919/MarcoMovie/commit/38451004f9fe1911a0deb227a4eb87b4c9e28109)
-- CI 全量验证记录：[Run #50581541538](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50581541538)（4/4 全部通过：离线护栏与 50 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
+- CI 构建提交：[`38451004`](https://github.com/Pilipala9919/NovaBox/commit/38451004f9fe1911a0deb227a4eb87b4c9e28109)
+- CI 全量验证记录：[Run #50581541538](https://github.com/Pilipala9919/NovaBox/actions/runs/50581541538)（4/4 全部通过：离线护栏与 50 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
 
 ## 安装包 SHA-256
 
 | 文件 | 大小 / 说明 | SHA-256 |
 |---|---|---|
-| `MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa` | 66187006（iOS 15.0+ 主包，推荐） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |
-| `MarcoMovie-0.8.20-ios-unsigned.ipa` | 66187006（iOS 15.0+ 主包，同字节兼容文件名） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |
-| `MarcoMovie-0.8.20-ios14-unsigned.ipa` | 68722285（iOS 14.0+ 兼容包） | `9dff922f6e1b78539c9082bb0fa5d63d57b723846ab07ae782e89ba3ca63b426` |
-| `MarcoMovie-ios-v0.8.20-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
+| `NovaBox-0.8.20-ios-iphone-ipad-unsigned.ipa` | 66187006（iOS 15.0+ 主包，推荐） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |
+| `NovaBox-0.8.20-ios-unsigned.ipa` | 66187006（iOS 15.0+ 主包，同字节兼容文件名） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |
+| `NovaBox-0.8.20-ios14-unsigned.ipa` | 68722285（iOS 14.0+ 兼容包） | `9dff922f6e1b78539c9082bb0fa5d63d57b723846ab07ae782e89ba3ca63b426` |
+| `NovaBox-ios-v0.8.20-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |

@@ -38,7 +38,7 @@ be checked before claiming native acceptance or enabling product packaging.
 
 ## Recorded ARM64 result
 
-The ARM64 job of [run 42470008082](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42470008082)
+The ARM64 job of [run 42470008082](https://github.com/Pilipala9919/NovaBox/actions/runs/42470008082)
 at `7e7cad071c82cf40d64e9cb57b7e45ba694ad4c6` passed all 162 checks in each
 launch order on an iOS 18.5 simulator (324 total). All 161 recorded repository
 input hashes were verified, as were the 41-library inventory and all 120 bundled
@@ -53,7 +53,7 @@ does not publish an IPA or remove the separate real-source/device release gates.
 
 ## Product package verification
 
-[Product build 42471976044](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42471976044)
+[Product build 42471976044](https://github.com/Pilipala9919/NovaBox/actions/runs/42471976044)
 at `97130777cd6c39a5c831f8c0c4af532c977af3ee` passed 348 Flutter tests and
 produced an unpublished iPhone/iPad validation IPA (0.5.1, build 51). Its SHA-256
 is `3b227694cac618084511eb653c12f146d787b2f2364314d55db483907679f620`

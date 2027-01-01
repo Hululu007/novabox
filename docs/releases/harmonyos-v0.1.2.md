@@ -1,4 +1,4 @@
-# Marco Movie HarmonyOS NEXT 0.1.2
+# NovaBox HarmonyOS NEXT 0.1.2
 
 发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `1000003`），最低系统要求：HarmonyOS NEXT API 12（5.0+）。本次更新全面恢复 API 12 最低系统兼容，修复凭据安全存储、独立更新通道、直播同台换源与暂停防误重开、带请求头首播与倍速回显，并统一本地文件导入、备份往返和全站搜索体验。
 
@@ -14,9 +14,9 @@
 
 ## 包信息与构建记录
 
-- **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`MarcoMovie-0.1.2-harmonyos-universal.hap`（`52194925` B，更新兼容别名 `MarcoMovie-0.1.2-harmonyos.hap`），SHA-256：`22fcc43e12a912b994309da06c4ab17726246ca1d3dfd14ea23dc3d51ddf3979`。
-- **对应源码包**：`MarcoMovie-harmonyos-v0.1.2-source.zip`（`16564672` B），SHA-256：`6e49d63845afa5fa8344a6825d0eb56f73575cf810134aaaa890033e7e63a2a8`。
-- **构建提交与 CI 记录**：`0a1e07d53c5ea91defd7e6b9a3eaad6451443e74`。[HarmonyOS NEXT Release 构建与校验（Job 138167806675 · Run 45310961797）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138167806675) · [公共守卫与离线校验（Job 138166288101）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138166288101)。
+- **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`NovaBox-0.1.2-harmonyos-universal.hap`（`52194925` B，更新兼容别名 `NovaBox-0.1.2-harmonyos.hap`），SHA-256：`22fcc43e12a912b994309da06c4ab17726246ca1d3dfd14ea23dc3d51ddf3979`。
+- **对应源码包**：`NovaBox-harmonyos-v0.1.2-source.zip`（`16564672` B），SHA-256：`6e49d63845afa5fa8344a6825d0eb56f73575cf810134aaaa890033e7e63a2a8`。
+- **构建提交与 CI 记录**：`0a1e07d53c5ea91defd7e6b9a3eaad6451443e74`。[HarmonyOS NEXT Release 构建与校验（Job 138167806675 · Run 45310961797）](https://github.com/Pilipala9919/NovaBox/actions/runs/45310961797/job/138167806675) · [公共守卫与离线校验（Job 138166288101）](https://github.com/Pilipala9919/NovaBox/actions/runs/45310961797/job/138166288101)。
 
 ## 验证范围与已知限制
 

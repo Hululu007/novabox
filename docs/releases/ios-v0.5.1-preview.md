@@ -1,4 +1,4 @@
-# Marco Movie iPhone / iPad 0.5.1 验证版
+# NovaBox iPhone / iPad 0.5.1 验证版
 
 发布日期：2026-11-08。仅适用于 iPhone / iPad，版本 0.5.1（51），最低目标 iOS / iPadOS 14.0。
 
@@ -6,8 +6,8 @@
 
 ## 下载与安装
 
-- [下载 iPhone / iPad 未签名 IPA](https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.1-preview/MarcoMovie-0.5.1-ios-iphone-ipad-unsigned.ipa)
-- [IPA SHA-256 校验文件](https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.1-preview/MarcoMovie-0.5.1-ios-iphone-ipad-unsigned.ipa.sha256)
+- [下载 iPhone / iPad 未签名 IPA](https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1-preview/NovaBox-0.5.1-ios-iphone-ipad-unsigned.ipa)
+- [IPA SHA-256 校验文件](https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1-preview/NovaBox-0.5.1-ios-iphone-ipad-unsigned.ipa.sha256)
 - IPA 需要自行签名，或使用设备系统支持的安装方式；不承诺所有系统均可使用 TrollStore。
 - 包大小：65,205,842 字节。SHA-256：`45a89f48b91273e6829bfa594fb230a84b3b1e03ce33df1726a1a417b94a07a2`。
 
@@ -24,7 +24,7 @@
 
 ## 已完成验证
 
-- [iOS 构建 42483330484](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42483330484) 成功，393 项 Flutter 测试通过。
+- [iOS 构建 42483330484](https://github.com/Pilipala9919/NovaBox/actions/runs/42483330484) 成功，393 项 Flutter 测试通过。
 - ARM64 与 x86_64 iOS 模拟器各通过 202 项原生运行检查；对应 53 项运行输入与本包源码一致。
 - 核对 2,987 个包内运行库文件、16 项源码输入、152 个 ARM64 原生二进制，以及 41 个 Crypto、3 个 lxml 组件。
 - 夸克匿名二维码创建与等待轮询成功；未完成真实账号确认、分享转存和实机媒体播放验证。

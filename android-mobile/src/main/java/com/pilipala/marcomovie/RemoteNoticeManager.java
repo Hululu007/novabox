@@ -37,7 +37,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Fetches, caches, and enforces MarcoMovie Android Mobile/Tablet remote notices, force-upgrade
+ * Fetches, caches, and enforces NovaBox Android Mobile/Tablet remote notices, force-upgrade
  * gates, and dismissible announcements backed by {@link RemoteNoticePolicy}.
  */
 final class RemoteNoticeManager {
@@ -532,7 +532,7 @@ final class RemoteNoticeManager {
                 ClipboardManager cm =
                         (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("MarcoMovie", safe));
+                    cm.setPrimaryClip(ClipData.newPlainText("NovaBox", safe));
                 }
             } catch (Exception ignoredClip) {
                 // ignore
@@ -604,7 +604,7 @@ final class RemoteNoticeManager {
             conn.setRequestMethod("GET");
             conn.setRequestProperty("Accept", "application/json");
             conn.setRequestProperty("Cache-Control", "no-cache");
-            conn.setRequestProperty("User-Agent", "MarcoMovie-RemoteNotice");
+            conn.setRequestProperty("User-Agent", "NovaBox-RemoteNotice");
             try {
                 int code = conn.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {

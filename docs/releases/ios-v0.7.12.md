@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.12 (build 105)
+# NovaBox iOS / iPadOS 0.7.12 (build 105)
 
 > 仅包含 `iOS / iPadOS` 独立版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。
 
@@ -18,21 +18,21 @@
 
 ## 云端双包构建与自动化验证
 
-- GitHub Actions `Build Multiplatform`（[`46095499184`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184) · 提交 [`89098494`](https://github.com/Pilipala9919/MarcoMovie/commit/890984945a754fc0a5be5b0c7475cb2c8b149eb2)，发布仓库主线合入 Android 端非 Flutter 补丁至 [`66f17867`](https://github.com/Pilipala9919/MarcoMovie/commit/66f178674c52e7baf20ad4881a3d508ca8ab8ed5)）：
-  - 前置公开守卫与一致性检查（[`140825777452`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184/job/140825777452)）：`check_public_content.py`（`2888` 个追踪文件零告警）、`sync_readme_versions.py --check`、跨端脚本/Python 打包测试及 `79` 项三端一致性测试全部通过。
-  - 主包 `Build iOS & iPadOS`（[`140826862151`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184/job/140826862151)，`macos-26` / `Xcode 26.6` / `iphoneos26.5`，`MinimumOSVersion = 15.0`）：全量 `1796` 项 `flutter test` 通过（`18` 项桌面专项跳过）。
-  - 兼容包 `Build iOS 14.0+ Compat`（[`140826862137`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184/job/140826862137)，Xcode 16，`MinimumOSVersion = 14.0`）：构建与校验通过。
+- GitHub Actions `Build Multiplatform`（[`46095499184`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184) · 提交 [`89098494`](https://github.com/Pilipala9919/NovaBox/commit/890984945a754fc0a5be5b0c7475cb2c8b149eb2)，发布仓库主线合入 Android 端非 Flutter 补丁至 [`66f17867`](https://github.com/Pilipala9919/NovaBox/commit/66f178674c52e7baf20ad4881a3d508ca8ab8ed5)）：
+  - 前置公开守卫与一致性检查（[`140825777452`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140825777452)）：`check_public_content.py`（`2888` 个追踪文件零告警）、`sync_readme_versions.py --check`、跨端脚本/Python 打包测试及 `79` 项三端一致性测试全部通过。
+  - 主包 `Build iOS & iPadOS`（[`140826862151`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140826862151)，`macos-26` / `Xcode 26.6` / `iphoneos26.5`，`MinimumOSVersion = 15.0`）：全量 `1796` 项 `flutter test` 通过（`18` 项桌面专项跳过）。
+  - 兼容包 `Build iOS 14.0+ Compat`（[`140826862137`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140826862137)，Xcode 16，`MinimumOSVersion = 14.0`）：构建与校验通过。
 - 发布资产已校验字节一致（主包与兼容别名）、`Info.plist`（`0.7.12` / `105`、`MinimumOSVersion`、`NSCameraUsageDescription`）及全部 SHA-256 摘要。真实多机型物理 iPhone / iPad 实机安装升级、外部真实 Emby/AI 网关与实机扫码仍待真机验收。
 
 ## 资产校验清单（SHA-256）
 
 | 文件 | 大小 (Bytes) | SHA-256 |
 |---|---:|---|
-| `MarcoMovie-0.7.12-ios-iphone-ipad-unsigned.ipa` | 69843367 | `0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13` |
-| `MarcoMovie-0.7.12-ios-iphone-ipad-unsigned.ipa.sha256` | — | `MarcoMovie-0.7.12-ios-iphone-ipad-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-0.7.12-ios-unsigned.ipa` | 69843367 | `0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13` |
-| `MarcoMovie-0.7.12-ios-unsigned.ipa.sha256` | — | `MarcoMovie-0.7.12-ios-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-0.7.12-ios14-unsigned.ipa` | 69842541 | `c48d74299d3630c8ed88acd0613acc57bb11f44534895c8c234846f94dfd46c5` |
-| `MarcoMovie-0.7.12-ios14-unsigned.ipa.sha256` | — | `MarcoMovie-0.7.12-ios14-unsigned.ipa` 校验摘要 |
-| `MarcoMovie-ios-v0.7.12-source.zip` | 23300081 | `384e9537a9194c74771b5b4517e9541a07f0b73bbae916004dc28cc8136d2a0c` |
-| `MarcoMovie-ios-v0.7.12-source.zip.sha256` | — | `MarcoMovie-ios-v0.7.12-source.zip` 校验摘要 |
+| `NovaBox-0.7.12-ios-iphone-ipad-unsigned.ipa` | 69843367 | `0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13` |
+| `NovaBox-0.7.12-ios-iphone-ipad-unsigned.ipa.sha256` | — | `NovaBox-0.7.12-ios-iphone-ipad-unsigned.ipa` 校验摘要 |
+| `NovaBox-0.7.12-ios-unsigned.ipa` | 69843367 | `0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13` |
+| `NovaBox-0.7.12-ios-unsigned.ipa.sha256` | — | `NovaBox-0.7.12-ios-unsigned.ipa` 校验摘要 |
+| `NovaBox-0.7.12-ios14-unsigned.ipa` | 69842541 | `c48d74299d3630c8ed88acd0613acc57bb11f44534895c8c234846f94dfd46c5` |
+| `NovaBox-0.7.12-ios14-unsigned.ipa.sha256` | — | `NovaBox-0.7.12-ios14-unsigned.ipa` 校验摘要 |
+| `NovaBox-ios-v0.7.12-source.zip` | 23300081 | `384e9537a9194c74771b5b4517e9541a07f0b73bbae916004dc28cc8136d2a0c` |
+| `NovaBox-ios-v0.7.12-source.zip.sha256` | — | `NovaBox-ios-v0.7.12-source.zip` 校验摘要 |

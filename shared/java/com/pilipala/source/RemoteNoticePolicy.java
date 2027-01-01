@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.TimeZone;
 
 /**
- * Pure Java (API 14+) evaluator, validator, and offline-cache codec for MarcoMovie remote blocking
+ * Pure Java (API 14+) evaluator, validator, and offline-cache codec for NovaBox remote blocking
  * notices, force-upgrade gates, and dismissible announcements.
  *
  * <p>Shared by {@code android-tv}, {@code android-mobile}, and {@code lite}. Must remain strictly

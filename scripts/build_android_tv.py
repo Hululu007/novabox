@@ -1,4 +1,4 @@
-"""Build the standalone Marco Movie Android TV APK from android-tv/."""
+"""Build the standalone NovaBox Android TV APK from android-tv/."""
 from pathlib import Path
 import hashlib
 import json

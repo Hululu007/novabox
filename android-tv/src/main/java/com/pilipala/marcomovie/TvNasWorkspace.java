@@ -158,7 +158,7 @@ final class TvNasWorkspace {
         panel.addView(titleTv, new LinearLayout.LayoutParams(-1, -2));
 
         TextView subTv =
-                a.text("在首页任意位置双击菜单键，随时切换本地 NAS 媒体库（飞牛影视 / Emby）或 Marco 在线资源库", 12.5f, 0xffaeb8c7);
+                a.text("在首页任意位置双击菜单键，随时切换本地 NAS 媒体库（飞牛影视 / Emby）或 NovaBox 在线资源库", 12.5f, 0xffaeb8c7);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(-1, -2);
         subLp.topMargin = a.dp(4);
         subLp.bottomMargin = a.dp(16);
@@ -193,7 +193,7 @@ final class TvNasWorkspace {
         final LinearLayout marcoCard =
                 buildWorkspaceCard(
                         a,
-                        "Marco 资源库",
+                        "NovaBox 资源库",
                         "在线订阅源 · 豆瓣推荐 · 盘搜与多仓聚合",
                         !currentlyNas ? "当前使用" : "在线影视",
                         !currentlyNas,

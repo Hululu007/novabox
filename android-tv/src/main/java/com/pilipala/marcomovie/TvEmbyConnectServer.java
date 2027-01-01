@@ -718,7 +718,7 @@ final class TvEmbyConnectServer implements Closeable {
                 + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">"
                 + "<title>"
                 + escHtml(title)
-                + " · Marco Movie</title>"
+                + " · NovaBox</title>"
                 + "<style>"
                 + "*{box-sizing:border-box}"
                 + "body{margin:0;background:#0d1017;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;padding:20px 16px 36px;}"

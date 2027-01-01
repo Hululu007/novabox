@@ -3422,7 +3422,7 @@ final class MobileRootShell {
 
         handleRef[0] =
                 MobileBottomSheet.showHandle(
-                        a, "Marco Movie · 源站与配置", "收纳式换源、多仓与网盘配置中心", null, null, content, true);
+                        a, "NovaBox · 源站与配置", "收纳式换源、多仓与网盘配置中心", null, null, content, true);
     }
 
     private LinearLayout.LayoutParams withRightMargin(LinearLayout.LayoutParams lp, int rightPx) {

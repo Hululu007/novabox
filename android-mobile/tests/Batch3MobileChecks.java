@@ -1003,9 +1003,9 @@ public final class Batch3MobileChecks {
 
         // Mobile channel check retained
         String mobileApkUrl =
-                "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-mobile-v0.7.1/MarcoMovie-0.7.1-android-mobile.apk";
+                "https://github.com/Pilipala9919/NovaBox/releases/download/android-mobile-v0.7.1/NovaBox-0.7.1-android-mobile.apk";
         String tvApkUrl =
-                "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.1/MarcoMovie-0.7.1-android-tv.apk";
+                "https://github.com/Pilipala9919/NovaBox/releases/download/android-tv-v0.7.1/NovaBox-0.7.1-android-tv.apk";
         String dummySha = sha256Hex("valid-mobile-apk".getBytes(StandardCharsets.UTF_8));
         UpdatePolicy.validate(
                 101, "0.7.1", 23, 1024, dummySha, mobileApkUrl, false, "stable", true);
@@ -1466,7 +1466,7 @@ public final class Batch3MobileChecks {
 
     private static JSONObject makeDedicatedMobileFeed(String version, int code, int minSdk)
             throws Exception {
-        String name = "MarcoMovie-" + version + "-android-mobile.apk";
+        String name = "NovaBox-" + version + "-android-mobile.apk";
         String sha = new String(new char[64]).replace('\0', 'b');
         return new JSONObject()
                 .put("schema", 1)
@@ -1479,7 +1479,7 @@ public final class Batch3MobileChecks {
                 .put("url", UpdatePolicy.MIRROR + name)
                 .put(
                         "githubUrl",
-                        "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-mobile-v"
+                        "https://github.com/Pilipala9919/NovaBox/releases/download/android-mobile-v"
                                 + version
                                 + "/"
                                 + name)

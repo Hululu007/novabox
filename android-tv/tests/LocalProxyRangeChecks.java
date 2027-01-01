@@ -213,7 +213,7 @@ public final class LocalProxyRangeChecks {
 
             DefaultHttpDataSource.Factory httpFactory =
                     new DefaultHttpDataSource.Factory()
-                            .setUserAgent("MarcoMovieTest/1.0")
+                            .setUserAgent("NovaBoxTest/1.0")
                             .setConnectTimeoutMs(5000)
                             .setReadTimeoutMs(5000);
             DataSource ds =

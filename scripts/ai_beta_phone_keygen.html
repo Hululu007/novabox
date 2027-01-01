@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Marco Movie · 三端统一离线发码器 (Ed25519)</title>
+<title>NovaBox · 三端统一离线发码器 (Ed25519)</title>
 <style>
 :root{--bg:#0a0b0e;--card:#15171e;--sub:#20232d;--fg:#f3f5f9;--muted:#949ba8;--accent:#007aff;--ok:#10b981;--warn:#f59e0b;--danger:#ff453a;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1197,7 +1197,7 @@ function copyLastCodes(withCaption) {
     .map(it => lastIssued.multiTarget ? `[${it.platform}] ${it.code}` : it.code)
     .join("\n");
   if (!withCaption) return copyText(raw);
-  copyText(`【Marco Movie · AI 观影实验室测试口令】\n${lastIssued.summary}\n复制对应平台口令前往设置「AI 观影实验室」粘贴解锁：\n${raw}`);
+  copyText(`【NovaBox · AI 观影实验室测试口令】\n${lastIssued.summary}\n复制对应平台口令前往设置「AI 观影实验室」粘贴解锁：\n${raw}`);
 }
 function verifyInputCode() {
   const vcEl = document.getElementById("verifyAndroidVcIn");

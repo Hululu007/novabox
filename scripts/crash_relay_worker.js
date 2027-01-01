@@ -1,15 +1,15 @@
 /**
- * Cloudflare Worker relay for Marco Movie automatic crash-report submission to GitHub Issues.
+ * Cloudflare Worker relay for NovaBox automatic crash-report submission to GitHub Issues.
  *
  * Route: https://marcotv.wlj9919.top/movie/api/crash-report
  * Required secret binding:
  *   GITHUB_TOKEN  - Fine-grained GitHub PAT with ONLY "Issues: Read and write"
- *                   on repository Pilipala9919/MarcoMovie.
+ *                   on repository Pilipala9919/NovaBox.
  * Optional env var:
- *   GITHUB_REPO   - Defaults to "Pilipala9919/MarcoMovie".
+ *   GITHUB_REPO   - Defaults to "Pilipala9919/NovaBox".
  */
 
-const DEFAULT_REPO = 'Pilipala9919/MarcoMovie';
+const DEFAULT_REPO = 'Pilipala9919/NovaBox';
 const MAX_PAYLOAD_BYTES = 64 * 1024;
 const ALLOWED_LABELS = new Set(['bug', 'crash-report', 'android-tv', 'android-mobile']);
 
@@ -60,7 +60,7 @@ async function githubFetch(path, token, init = {}) {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'MarcoMovie-CrashRelay/1.0',
+      'User-Agent': 'NovaBox-CrashRelay/1.0',
       ...(init.headers || {}),
     },
   });
@@ -93,7 +93,7 @@ export default {
     }
 
     const repo = (env && env.GITHUB_REPO) || DEFAULT_REPO;
-    const title = redactSecondary(payload.title || '[Crash] MarcoMovie report').slice(0, 140);
+    const title = redactSecondary(payload.title || '[Crash] NovaBox report').slice(0, 140);
     const body = redactSecondary(payload.body || '').slice(0, 56000);
     const fingerprint = String(payload.fingerprint || '')
       .replace(/[^a-fA-F0-9_-]/g, '')

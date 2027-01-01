@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.34
+# NovaBox iOS / iPadOS 0.5.34
 
 发布日期：2026-11-20。应用版本：`0.5.34`（构建号 `84`），基于 Xcode 26.6 / iOS 26 SDK 编译（最低系统要求仍为 iOS / iPadOS 14.0，iOS 14–18 自动无缝回退至高保真磨砂玻璃组件）。本次更新全面升级原生 **iOS 26 Liquid Glass（液态玻璃）** 交互体验，重构全屏影院级液态玻璃全局搜索（底部悬浮搜索栏 + 智能同名多源聚合 + 零态热播），重塑系统级 iOS 26 设置页与原生隐私空间密码弹窗，解决跨页转场黑屏遮挡与图标闪烁跳动，并落地「本地优先」脚本扩展包与可选自建蜘蛛网关（含内置零基础中文图文教程），显著拓展跨平台 `.so` 加密线路兼容能力。
 
@@ -19,9 +19,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.34-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.34-ios-unsigned.ipa`），SHA-256：`930a5826f8388b65fbafc4e2721c31da8c0a6855abeede3941bf18679776217b`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.34-source.zip`，SHA-256：`172a10d021ec17a2d1240d8d84ad74c9863a231a0061e36956ca0f31b1a0c0d0`。
-- **构建提交**：`120cb3fccab350ebbd04aab39cc0ec9a050c9ba7`。[iOS / iPadOS 原生构建与全量校验记录（44647960899）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44647960899)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.34-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.34-ios-unsigned.ipa`），SHA-256：`930a5826f8388b65fbafc4e2721c31da8c0a6855abeede3941bf18679776217b`。
+- **对应源码包**：`NovaBox-ios-v0.5.34-source.zip`，SHA-256：`172a10d021ec17a2d1240d8d84ad74c9863a231a0061e36956ca0f31b1a0c0d0`。
+- **构建提交**：`120cb3fccab350ebbd04aab39cc0ec9a050c9ba7`。[iOS / iPadOS 原生构建与全量校验记录（44647960899）](https://github.com/Pilipala9919/NovaBox/actions/runs/44647960899)。
 
 ## 验证范围与已知限制
 

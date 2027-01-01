@@ -210,7 +210,7 @@ final class UpdateScreen {
 
         LinearLayout titleCol = a.vertical();
         heroVersionTitle =
-                a.text("Marco Movie " + UpdateManager.installedVersion(a), 19, MainActivity.WHITE);
+                a.text("NovaBox " + UpdateManager.installedVersion(a), 19, MainActivity.WHITE);
         heroVersionTitle.setTypeface(null, Typeface.BOLD);
         titleCol.addView(heroVersionTitle);
 
@@ -556,7 +556,7 @@ final class UpdateScreen {
 
         LinearLayout titleCol = a.vertical();
         heroVersionTitle =
-                a.text("Marco Movie " + UpdateManager.installedVersion(a), 19, MainActivity.WHITE);
+                a.text("NovaBox " + UpdateManager.installedVersion(a), 19, MainActivity.WHITE);
         heroVersionTitle.setTypeface(null, Typeface.BOLD);
         heroVersionTitle.setSingleLine(true);
         heroVersionTitle.setEllipsize(TextUtils.TruncateAt.END);
@@ -920,9 +920,9 @@ final class UpdateScreen {
 
         if (heroVersionTitle != null) {
             if (rel != null) {
-                heroVersionTitle.setText("Marco Movie " + rel.version);
+                heroVersionTitle.setText("NovaBox " + rel.version);
             } else {
-                heroVersionTitle.setText("Marco Movie " + installedVer);
+                heroVersionTitle.setText("NovaBox " + installedVer);
             }
         }
 
@@ -1305,7 +1305,7 @@ final class UpdateScreen {
             cleanVer = cleanVer.substring(0, cleanVer.length() - 1);
         }
         if (cleanVer.isEmpty()) cleanVer = "update";
-        return "MarcoMovie-" + cleanVer + (tvDevice ? "-android-tv.apk" : "-android-mobile.apk");
+        return "NovaBox-" + cleanVer + (tvDevice ? "-android-tv.apk" : "-android-mobile.apk");
     }
 
     private boolean openUnknownSourcesSettings() {
@@ -1379,7 +1379,7 @@ final class UpdateScreen {
                                 .setTitle("允许安装更新")
                                 .setMessage(
                                         deviceName
-                                                + "需要允许 Marco Movie 安装应用。打开系统授权后返回本页再次点击安装；若已在系统安全设置中开启全局未知来源，也可直接尝试安装。")
+                                                + "需要允许 NovaBox 安装应用。打开系统授权后返回本页再次点击安装；若已在系统安全设置中开启全局未知来源，也可直接尝试安装。")
                                 .setPositiveButton(
                                         "打开授权页面",
                                         (d, n) -> {
@@ -1431,7 +1431,7 @@ final class UpdateScreen {
                                 UpdateApkProvider.URI, "application/vnd.android.package-archive")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         .putExtra(Intent.EXTRA_RETURN_RESULT, true);
-        intent.setClipData(ClipData.newRawUri("Marco Movie update", UpdateApkProvider.URI));
+        intent.setClipData(ClipData.newRawUri("NovaBox update", UpdateApkProvider.URI));
         return intent;
     }
 
@@ -1441,7 +1441,7 @@ final class UpdateScreen {
                         .setDataAndType(
                                 UpdateApkProvider.URI, "application/vnd.android.package-archive")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        intent.setClipData(ClipData.newRawUri("Marco Movie update", UpdateApkProvider.URI));
+        intent.setClipData(ClipData.newRawUri("NovaBox update", UpdateApkProvider.URI));
         return intent;
     }
 
@@ -1464,7 +1464,7 @@ final class UpdateScreen {
         }
         if (!useFile) {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intent.setClipData(ClipData.newRawUri("Marco Movie update", uri));
+            intent.setClipData(ClipData.newRawUri("NovaBox update", uri));
         }
         if (Intent.ACTION_INSTALL_PACKAGE.equals(action)) {
             intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
@@ -1499,7 +1499,7 @@ final class UpdateScreen {
         try {
             File extDl = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
             if (extDl != null) {
-                targets.add(new File(extDl, "MarcoMovie-update.apk"));
+                targets.add(new File(extDl, "NovaBox-update.apk"));
             }
         } catch (RuntimeException ignored) {
         }
@@ -1844,7 +1844,7 @@ final class UpdateScreen {
                 ContentValues cv = new ContentValues();
                 cv.put(OpenableColumns.DISPLAY_NAME, fileName);
                 cv.put("mime_type", "application/vnd.android.package-archive");
-                cv.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/MarcoMovie");
+                cv.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/NovaBox");
                 Uri target =
                         ctx.getContentResolver()
                                 .insert(Uri.parse("content://media/external/downloads"), cv);
@@ -1853,7 +1853,7 @@ final class UpdateScreen {
                             OutputStream out = ctx.getContentResolver().openOutputStream(target)) {
                         if (out == null) throw new IOException("无法写入系统下载目录");
                         copyStream(in, out);
-                        return "Download/MarcoMovie/" + fileName;
+                        return "Download/NovaBox/" + fileName;
                     } catch (IOException | RuntimeException e) {
                         try {
                             ctx.getContentResolver().delete(target, null, null);

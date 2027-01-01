@@ -66,7 +66,7 @@ public final class MobileIos077ParityChecks {
                                 form ? h.containsKey("Cookie") : h.containsKey("Authorization"),
                                 drive + " account");
                         if (state[0] == 0
-                                && (body == null || !body.toString().contains("MarcoMovie-")))
+                                && (body == null || !body.toString().contains("NovaBox-")))
                             return lookup.request(path, body, h);
                         String payload = PersonalNetdiskLibrary.sharePayload(body, h);
                         if (body != null && form)
@@ -1635,7 +1635,7 @@ public final class MobileIos077ParityChecks {
                             sendJson(ex, 200, "{\"errno\":0}");
                             return;
                         }
-                        if (path.endsWith("/api/list") && query.contains("MarcoMovie-")) {
+                        if (path.endsWith("/api/list") && query.contains("NovaBox-")) {
                             if (cleanupWrites.get() == 2) {
                                 sendJson(ex, 200, "{\"errno\":0,\"list\":[]}");
                                 return;
@@ -1688,7 +1688,7 @@ public final class MobileIos077ParityChecks {
                                             ex.getRequestBody().readAllBytes(),
                                             StandardCharsets.UTF_8);
                             check(
-                                    b.contains("MarcoMovie-")
+                                    b.contains("NovaBox-")
                                             && b.contains("refuse")
                                             && aliPhase.compareAndSet(0, 1),
                                     "Ali unique folder");

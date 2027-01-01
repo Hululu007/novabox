@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.24
+# NovaBox Android 电视 / 盒子 0.5.24
 
 发布日期：2026-11-15。版本代码：`85`。本次更新专项修复 HDR10 片源频闪与 HEVC / 杜比视界片源画面偏绿问题，新增全屏播放右上角「已播时长 / 总时长 · 现在时间」悬浮胶囊、首页返回键二次退出确认弹窗、选集详情页豆瓣评分与烂番茄指数展示，并重绘现代悬浮卡片片头片尾专属图标与升级全新金属胶片丝带 M 品牌标识。
 
@@ -17,10 +17,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（32 位电视 / 盒子专版）**：`MarcoMovie-0.5.24-android-tv.apk`（更新兼容别名 `MarcoMovie-0.5.24-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（32 位电视 / 盒子专版）**：`NovaBox-0.5.24-android-tv.apk`（更新兼容别名 `NovaBox-0.5.24-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`de5bbcf9c9af31148af1b04bffac2813be1ba05d8f40cf7caeeef4cbb3df8773`。
-- **对应源码包**：`MarcoMovie-android-tv-v0.5.24-source.zip`，SHA-256：`a5d929dca9a035e0dddfd8c20d14e59feb06ff07568d671072c60c4e26fd8f86`。
-- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43617109635)。
+- **对应源码包**：`NovaBox-android-tv-v0.5.24-source.zip`，SHA-256：`a5d929dca9a035e0dddfd8c20d14e59feb06ff07568d671072c60c4e26fd8f86`。
+- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/Pilipala9919/NovaBox/actions/runs/43617109635)。
 
 ## 验证范围与已知限制
 

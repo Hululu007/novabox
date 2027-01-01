@@ -1,4 +1,4 @@
-# Marco Movie Windows x64 0.7.6
+# NovaBox Windows x64 0.7.6
 
 发布日期：2026-11-28。应用版本 `0.7.6`（构建号 `83`）；支持 Windows 10 / 11（64 位安装包与绿色便携版）。
 

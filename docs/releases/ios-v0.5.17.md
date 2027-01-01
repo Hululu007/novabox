@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.17
+# NovaBox iOS / iPadOS 0.5.17
 
 应用版本：0.5.17（67）。修复百度扫码确认后未完成网盘登录，以及从旧观看记录或收藏进入玩偶影片时读取失败的问题。本次仅更新 iPhone / iPad 安装包。
 
@@ -24,6 +24,6 @@ IPA 沿用未签名发布方式。iPhone 升级后的真实扫码、登录保持
 
 构建提交：`782ca7e83d18d7dda8e84a2c6a3b238ce37525eb`。
 
-[构建与检查记录（42825063184）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42825063184)。下载后的 IPA 验证为 **0.5.17（67）**，两个 IPA 别名内容相同；150 个原生二进制均为 iOS ARM64，无模拟器文件，最低系统版本声明不高于 iOS 14。
+[构建与检查记录（42825063184）](https://github.com/Pilipala9919/NovaBox/actions/runs/42825063184)。下载后的 IPA 验证为 **0.5.17（67）**，两个 IPA 别名内容相同；150 个原生二进制均为 iOS ARM64，无模拟器文件，最低系统版本声明不高于 iOS 14。
 
 IPA SHA-256：`208c8d56440e07e2807826410e577902fae02b7369e33423f8af5c0f00db9725`。

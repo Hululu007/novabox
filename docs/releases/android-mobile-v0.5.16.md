@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.16
+# NovaBox Android 手机 / 平板 0.5.16
 
 发布日期：2026-11-10。各平台独立推进版本。
 
@@ -16,4 +16,4 @@ Android 全部源码编译、既有回归组及下载隔离检查通过；隐私
 
 构建提交：`d26b46302ac038f1749c8cb53916f739f33addba`。
 
-[构建与检查记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42755615534)。安装包、校验文件和对应源码一并附在此版本；Android 包使用既有签名，校验结果见随包 build-report.json。
+[构建与检查记录](https://github.com/Pilipala9919/NovaBox/actions/runs/42755615534)。安装包、校验文件和对应源码一并附在此版本；Android 包使用既有签名，校验结果见随包 build-report.json。

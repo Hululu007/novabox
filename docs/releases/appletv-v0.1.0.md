@@ -1,6 +1,6 @@
-# Marco Movie Apple TV 0.1.0
+# NovaBox Apple TV 0.1.0
 
-发布日期：2026-11-17。应用版本：`0.1.0`（构建号 `1`），最低系统要求：tvOS 16.0。本次发布为 Marco Movie 原生 Apple TV（`tvOS`）首发版本，基于 Swift 5.9、SwiftUI、AVKit 与内嵌 QuickJS-NG 打造 10 英尺大屏交互体验，并与全平台互通同步备份及 4K 网盘原画分片代理。
+发布日期：2026-11-17。应用版本：`0.1.0`（构建号 `1`），最低系统要求：tvOS 16.0。本次发布为 NovaBox 原生 Apple TV（`tvOS`）首发版本，基于 Swift 5.9、SwiftUI、AVKit 与内嵌 QuickJS-NG 打造 10 英尺大屏交互体验，并与全平台互通同步备份及 4K 网盘原画分片代理。
 
 ## 更新内容
 
@@ -12,9 +12,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（Apple TV / tvOS 16.0+）**：`MarcoMovie-0.1.0-tvos-appletv-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.1.0-appletv-unsigned.ipa`），SHA-256：`02e7c3cef2c999800ddf69aa4bc22715019ef045b0ec26354dd08e8defb5cdad`。
-- **对应源码包**：`MarcoMovie-appletv-v0.1.0-source.zip`，SHA-256：`f7e4395a82c78c722230c93460000deb473ad1b4b49d1f993baa95d6807aed85`。
-- **构建提交**：`511f5b2daea0d7d604c73a6cfd518cc8b8afd707`。[多端原生构建与校验记录（44111559315）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44111559315) · [公共内容守卫检查（44111559279）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44111559279)。
+- **未签名 IPA（Apple TV / tvOS 16.0+）**：`NovaBox-0.1.0-tvos-appletv-unsigned.ipa`（更新兼容别名 `NovaBox-0.1.0-appletv-unsigned.ipa`），SHA-256：`02e7c3cef2c999800ddf69aa4bc22715019ef045b0ec26354dd08e8defb5cdad`。
+- **对应源码包**：`NovaBox-appletv-v0.1.0-source.zip`，SHA-256：`f7e4395a82c78c722230c93460000deb473ad1b4b49d1f993baa95d6807aed85`。
+- **构建提交**：`511f5b2daea0d7d604c73a6cfd518cc8b8afd707`。[多端原生构建与校验记录（44111559315）](https://github.com/Pilipala9919/NovaBox/actions/runs/44111559315) · [公共内容守卫检查（44111559279）](https://github.com/Pilipala9919/NovaBox/actions/runs/44111559279)。
 
 ## 验证范围与已知限制
 

@@ -41,7 +41,7 @@ import java.util.regex.Pattern;
 /**
  * On-demand Blu-ray / DVD / video {@code .iso} streaming proxy for Android Mobile.
  *
- * <p>Direct Java counterpart to Marco Movie's Flutter/iOS/macOS {@code BlurayIsoProxy}, optimized
+ * <p>Direct Java counterpart to NovaBox's Flutter/iOS/macOS {@code BlurayIsoProxy}, optimized
  * for high-latency cloud-drive HTTP proxies (e.g. Quark/FTY local proxies and {@link
  * CloudMediaProxy}):
  *

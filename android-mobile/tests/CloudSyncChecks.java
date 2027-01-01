@@ -63,25 +63,25 @@ public final class CloudSyncChecks {
 
     private static void testResolveWebdavFileUrlMatrix() {
         check(
-                "https://dav.jianguoyun.com/dav/MarcoMovie/marco-movie-sync.json"
+                "https://dav.jianguoyun.com/dav/NovaBox/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("dav.jianguoyun.com")),
-                "Jianguoyun bare host resolves to /dav/MarcoMovie/marco-movie-sync.json");
+                "Jianguoyun bare host resolves to /dav/NovaBox/marco-movie-sync.json");
         check(
-                "https://dav.jianguoyun.com/dav/MarcoMovie/marco-movie-sync.json"
+                "https://dav.jianguoyun.com/dav/NovaBox/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("https://dav.jianguoyun.com/")),
-                "Jianguoyun root slash URL resolves to /dav/MarcoMovie/marco-movie-sync.json");
+                "Jianguoyun root slash URL resolves to /dav/NovaBox/marco-movie-sync.json");
         check(
-                "https://dav.jianguoyun.com/dav/MarcoMovie/marco-movie-sync.json"
+                "https://dav.jianguoyun.com/dav/NovaBox/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("https://dav.jianguoyun.com/dav/")),
-                "Jianguoyun root folder trailing slash appends MarcoMovie");
+                "Jianguoyun root folder trailing slash appends NovaBox");
         check(
-                "https://dav.jianguoyun.com/dav/MarcoMovie/marco-movie-sync.json"
+                "https://dav.jianguoyun.com/dav/NovaBox/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("https://dav.jianguoyun.com/dav")),
-                "Jianguoyun root folder without trailing slash appends MarcoMovie");
+                "Jianguoyun root folder without trailing slash appends NovaBox");
         check(
-                "https://dav.jianguoyun.com/dav/MarcoMovie/marco-movie-sync.json"
+                "https://dav.jianguoyun.com/dav/NovaBox/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("dav.jianguoyun.com/dav/")),
-                "Jianguoyun scheme-less URL auto-prepends https and appends MarcoMovie");
+                "Jianguoyun scheme-less URL auto-prepends https and appends NovaBox");
         check(
                 "https://dav.jianguoyun.com/dav/我的坚果云/marco-movie-sync.json"
                         .equals(
@@ -97,7 +97,7 @@ public final class CloudSyncChecks {
         check(
                 "https://nas.test:5006/marco-movie-sync.json"
                         .equals(CloudSync.resolveWebdavFileUrl("https://nas.test:5006/")),
-                "Non-Jianguoyun WebDAV server does not append MarcoMovie subfolder");
+                "Non-Jianguoyun WebDAV server does not append NovaBox subfolder");
     }
 
     private static void testWebdavErrorDiagnostics() {
@@ -449,7 +449,7 @@ public final class CloudSyncChecks {
                                 return;
                             }
                             if (!createdDirs.contains("/dav/")
-                                    || !createdDirs.contains("/dav/MarcoMovie/")) {
+                                    || !createdDirs.contains("/dav/NovaBox/")) {
                                 ex.sendResponseHeaders(409, -1);
                                 return;
                             }
@@ -465,7 +465,7 @@ public final class CloudSyncChecks {
         dav.start();
         try {
             int port = dav.getAddress().getPort();
-            String davDirUrl = "http://127.0.0.1:" + port + "/dav/MarcoMovie/";
+            String davDirUrl = "http://127.0.0.1:" + port + "/dav/NovaBox/";
 
             WatchHistory.Entry e = new WatchHistory.Entry();
             e.site = "s_dav";
@@ -505,10 +505,10 @@ public final class CloudSyncChecks {
                     lastAuth.get().startsWith("Basic "),
                     "WebDAV request sends RFC 4648 Basic Authorization header");
             check(
-                    mkcolSequence.contains("/dav/") && mkcolSequence.contains("/dav/MarcoMovie/"),
+                    mkcolSequence.contains("/dav/") && mkcolSequence.contains("/dav/NovaBox/"),
                     "MKCOL creates nested collections in hierarchy");
             check(
-                    mkcolSequence.indexOf("/dav/") < mkcolSequence.indexOf("/dav/MarcoMovie/"),
+                    mkcolSequence.indexOf("/dav/") < mkcolSequence.indexOf("/dav/NovaBox/"),
                     "MKCOL sequence creates parent collection before child collection");
 
             CloudSync.MergeResult pullRes =
@@ -570,7 +570,7 @@ public final class CloudSyncChecks {
                 new java.util.concurrent.atomic.AtomicBoolean();
 
         dav.createContext(
-                "/etag-dav/MarcoMovie/",
+                "/etag-dav/NovaBox/",
                 ex -> {
                     try {
                         String method = ex.getRequestMethod();
@@ -626,7 +626,7 @@ public final class CloudSyncChecks {
         dav.start();
         try {
             int port = dav.getAddress().getPort();
-            String url = "http://127.0.0.1:" + port + "/etag-dav/MarcoMovie/";
+            String url = "http://127.0.0.1:" + port + "/etag-dav/NovaBox/";
 
             // 1. Initial push when file absent on GET (404) -> sends If-None-Match: *
             storedPayload.set(null);
@@ -1263,14 +1263,14 @@ public final class CloudSyncChecks {
                 CloudSync.baseCollectionDepth(
                                 "https://dav.jianguoyun.com/dav/", java.net.URI.create(jgyFile))
                         == 1,
-                "M-W2 Jianguoyun /dav/ base skips /dav/ and only creates MarcoMovie/ below base");
+                "M-W2 Jianguoyun /dav/ base skips /dav/ and only creates NovaBox/ below base");
         check(
                 CloudSync.baseCollectionDepth("dav.jianguoyun.com", java.net.URI.create(jgyFile))
                         == 1,
-                "M-W2 Jianguoyun host-only input skips /dav/ and creates MarcoMovie/ below base");
+                "M-W2 Jianguoyun host-only input skips /dav/ and creates NovaBox/ below base");
         String ncFile =
                 CloudSync.resolveWebdavFileUrl(
-                        "https://nc.example/remote.php/dav/files/alice/MarcoMovie/");
+                        "https://nc.example/remote.php/dav/files/alice/NovaBox/");
         check(
                 CloudSync.baseCollectionDepth(
                                 "https://nc.example/remote.php/dav/files/alice/",
@@ -1434,7 +1434,7 @@ public final class CloudSyncChecks {
                         }
                         if ("PUT".equalsIgnoreCase(m)) {
                             byte[] body = readAll(ex.getRequestBody());
-                            if (!dav403Created.contains("/dav/MarcoMovie/")) {
+                            if (!dav403Created.contains("/dav/NovaBox/")) {
                                 ex.sendResponseHeaders(409, -1);
                                 return;
                             }
@@ -1578,10 +1578,10 @@ public final class CloudSyncChecks {
                     cond412Headers.size() == 1 && "im=null,inm=null".equals(cond412Headers.get(0)),
                     "M-W1 subsequent sync to remembered host skips conditional headers immediately");
 
-            // M-W2a: /dav/ returns 403 on MKCOL -> continues to /dav/MarcoMovie/ (201) and succeeds
+            // M-W2a: /dav/ returns 403 on MKCOL -> continues to /dav/NovaBox/ (201) and succeeds
             CloudSync.clearNoConditionalWriteHostsForTest();
             CloudSync.syncWebdav(
-                    "http://127.0.0.1:" + port + "/dav/MarcoMovie/",
+                    "http://127.0.0.1:" + port + "/dav/NovaBox/",
                     "alice",
                     "pass",
                     remote ->
@@ -1589,9 +1589,9 @@ public final class CloudSyncChecks {
                                     "[]", "[]", "", Collections.emptyList(), false, remote, 1500L));
             check(
                     dav403MkcolPaths.contains("/dav/")
-                            && dav403MkcolPaths.contains("/dav/MarcoMovie/")
+                            && dav403MkcolPaths.contains("/dav/NovaBox/")
                             && dav403Store.get() != null,
-                    "M-W2 MKCOL continues past /dav/ returning 403 and creates /dav/MarcoMovie/");
+                    "M-W2 MKCOL continues past /dav/ returning 403 and creates /dav/NovaBox/");
 
             // M-W2b: MKCOL stops immediately on 401 without requesting child collections
             try {
@@ -1960,15 +1960,15 @@ public final class CloudSyncChecks {
                                 return;
                             }
                         }
-                        if (rawPath.startsWith("/dav/MarcoMovie/")) {
+                        if (rawPath.startsWith("/dav/NovaBox/")) {
                             if ("MKCOL".equalsIgnoreCase(method)) {
-                                createdDirs.add("/dav/MarcoMovie/");
+                                createdDirs.add("/dav/NovaBox/");
                                 ex.sendResponseHeaders(201, -1);
                                 return;
                             }
                             if ("GET".equalsIgnoreCase(method)) {
                                 getCountFor409.incrementAndGet();
-                                if (!createdDirs.contains("/dav/MarcoMovie/")) {
+                                if (!createdDirs.contains("/dav/NovaBox/")) {
                                     ex.sendResponseHeaders(409, -1);
                                     return;
                                 }
@@ -2026,7 +2026,7 @@ public final class CloudSyncChecks {
             // 1. GET returns 409 because parent folder doesn't exist -> MKCOL creates it -> retry
             // GET 404 -> PUT succeeds
             CloudSync.syncWebdav(
-                    "http://127.0.0.1:" + port + "/dav/MarcoMovie/",
+                    "http://127.0.0.1:" + port + "/dav/NovaBox/",
                     "u",
                     "p",
                     remote ->
@@ -2034,7 +2034,7 @@ public final class CloudSyncChecks {
                                     "[]", "[]", "", Collections.emptyList(), false, remote, 1000L));
             check(
                     getCountFor409.get() == 2
-                            && createdDirs.contains("/dav/MarcoMovie/")
+                            && createdDirs.contains("/dav/NovaBox/")
                             && stored.get() != null,
                     "WebDAV GET 409 creates missing parent folder via MKCOL, retries GET, and completes PUT");
 
@@ -2108,7 +2108,7 @@ public final class CloudSyncChecks {
                         String path = exchange.getRequestURI().getPath();
                         byte[] reqBody = readAll(exchange.getRequestBody());
 
-                        // Root /dav/MarcoMovie/ rejects MKCOL (403) and PUT (409) like real
+                        // Root /dav/NovaBox/ rejects MKCOL (403) and PUT (409) like real
                         // Jianguoyun when no third-party app folder exists yet.
                         if ("/dav/".equals(path)) {
                             if ("PROPFIND".equals(method)) {
@@ -2132,8 +2132,8 @@ public final class CloudSyncChecks {
                             }
                         }
 
-                        if ("/dav/MarcoMovie/".equals(path)
-                                || "/dav/MarcoMovie/marco-movie-sync.json".equals(path)) {
+                        if ("/dav/NovaBox/".equals(path)
+                                || "/dav/NovaBox/marco-movie-sync.json".equals(path)) {
                             if ("MKCOL".equals(method)) {
                                 exchange.sendResponseHeaders(403, -1);
                                 return;
@@ -2231,7 +2231,7 @@ public final class CloudSyncChecks {
                             "http://127.0.0.1:" + port + "/dav/", "user\u200B", "pass\r\n");
             check(
                     propfindCalls.get() >= 1
-                            && testMsg.contains("\u6211\u7684\u575a\u679c\u4e91/MarcoMovie"),
+                            && testMsg.contains("\u6211\u7684\u575a\u679c\u4e91/NovaBox"),
                     "Jianguoyun PROPFIND discovery locates /dav/我的坚果云/ from root /dav/ and sanitizes CR/LF/ZWSP credentials");
 
             // Device A pushes vod_a
@@ -2256,10 +2256,10 @@ public final class CloudSyncChecks {
                                     2000L));
 
             String targetPath =
-                    "/dav/\u6211\u7684\u575a\u679c\u4e91/MarcoMovie/marco-movie-sync.json";
+                    "/dav/\u6211\u7684\u575a\u679c\u4e91/NovaBox/marco-movie-sync.json";
             check(
                     files.containsKey(targetPath),
-                    "Jianguoyun root /dav/ sync relocates and writes payload under /dav/我的坚果云/MarcoMovie/");
+                    "Jianguoyun root /dav/ sync relocates and writes payload under /dav/我的坚果云/NovaBox/");
 
             // Device B pushes vod_b and merges with Device A's vod_a
             WatchHistory.Entry hb = new WatchHistory.Entry();

@@ -81,7 +81,7 @@
 
 ## 2026-12-08 Android 手机 / 平板 0.7.19
 
-精修首页顶栏视觉与交互：左侧改为纯透明放大的官方横版 `MarcoMovie` 品牌展示（彻底去除按钮底框、按压动效与点击反馈，连点 5 次作为静默隐藏入口触发隐私空间）；右侧三按钮对齐 iOS 紧凑胶囊样式（`多仓` / `换源` / `配置`），换源按钮固定显示「换源」不再显示当前线路名称；修复多仓/订阅重命名等底部输入弹窗被软键盘遮挡的问题（接入 `WindowInsets.Type.ime()` 逐帧避让）；修复 TV 跨设备同步观影历史点击频繁弹出「原片源不在当前订阅中」弹窗、首页「光影风向标 / 热播剧影榜 / 灵感片单」点击被个别异常插件触发「当前片源主动拒绝运行」踢回首页，以及电视直播开启「同名频道多线路合并」后同名频道未合并的问题。[手机端发布说明](docs/releases/android-mobile-v0.7.19.md)
+精修首页顶栏视觉与交互：左侧改为纯透明放大的官方横版 `NovaBox` 品牌展示（彻底去除按钮底框、按压动效与点击反馈，连点 5 次作为静默隐藏入口触发隐私空间）；右侧三按钮对齐 iOS 紧凑胶囊样式（`多仓` / `换源` / `配置`），换源按钮固定显示「换源」不再显示当前线路名称；修复多仓/订阅重命名等底部输入弹窗被软键盘遮挡的问题（接入 `WindowInsets.Type.ime()` 逐帧避让）；修复 TV 跨设备同步观影历史点击频繁弹出「原片源不在当前订阅中」弹窗、首页「光影风向标 / 热播剧影榜 / 灵感片单」点击被个别异常插件触发「当前片源主动拒绝运行」踢回首页，以及电视直播开启「同名频道多线路合并」后同名频道未合并的问题。[手机端发布说明](docs/releases/android-mobile-v0.7.19.md)
 
 ## 2026-12-08 iOS / iPadOS 0.8.9 零 VPN 透明艺术字 DoH/对冲竞速加速与 TMDB 反代规范化及连通性诊断（iOS 0.8.9）
 
@@ -622,7 +622,7 @@ TMDB 艺术字优先选择明确标记的简体中文版。电视体验版中的
 - [Android 电视 / 盒子 0.5.23](docs/releases/android-tv-v0.5.23.md) · [Android 手机 / 平板 0.5.23](docs/releases/android-mobile-v0.5.23.md) · [Android Lite 0.5.5](docs/releases/android-lite-v0.5.5.md) · [iOS / iPadOS 0.5.26](docs/releases/ios-v0.5.26.md) · [Windows 0.5.19](docs/releases/windows-v0.5.19.md) · [macOS 0.5.16](docs/releases/macos-v0.5.16.md)
 - **订阅源各线路手动分组、单条编辑与单条/批量删除（全端）**：Windows、macOS、iOS / iPadOS、Android 电视、Android 手机/平板及 Android TV Lite 全版本「切换片源 / 线路管理」新增分组筛选胶囊栏与「管理分组 / 批量分组 / 批量删除 / 恢复已删线路」操作；支持对任意单条线路手动移动或新建分组、手动编辑线路名称/分组/API 地址/解析 `playUrl`/扩展 `ext`/可搜索开关、一键重置为订阅原始参数以及删除与恢复单条线路；修改按订阅原始站点标识持久化，刷新或重导订阅后自动保留用户自定义分组与编删设置。
 - **电视端搜索二维码手机扫码输入（Android TV / Android Lite）**：电视端全局搜索页与 Lite 搜索页新增「扫码输入 / 手机扫码输入」入口，生成带一次性随机令牌的局域网手机网页输入二维码；手机扫码后可直接打字或语音输入片名推送至电视并立即触发搜索，免除遥控器逐字母选词输入。
-- **电视端新增投屏接收功能并常驻 Dock 栏（Android TV / Android Lite）**：电视端右侧/顶部悬浮 Dock 栏（及 Lite 顶栏与首页快捷栏）新增「投屏」入口；同时内置 UPnP / DLNA 标准媒体渲染器（支持主流视频 App 在同一 Wi-Fi 下直接搜索「Marco Movie TV / Lite」投屏播放并同步进度与音量）与局域网扫码网页直投遥控器（支持直接推送 `.m3u8` / `.mp4` 直链、附带可选 `Referer` / `User-Agent` 及手机端播放/暂停/快进快退/音量控制）。
+- **电视端新增投屏接收功能并常驻 Dock 栏（Android TV / Android Lite）**：电视端右侧/顶部悬浮 Dock 栏（及 Lite 顶栏与首页快捷栏）新增「投屏」入口；同时内置 UPnP / DLNA 标准媒体渲染器（支持主流视频 App 在同一 Wi-Fi 下直接搜索「NovaBox TV / Lite」投屏播放并同步进度与音量）与局域网扫码网页直投遥控器（支持直接推送 `.m3u8` / `.mp4` 直链、附带可选 `Referer` / `User-Agent` 及手机端播放/暂停/快进快退/音量控制）。
 - **片源防拦截回退、更多 `Wex` / `FTY` / `WoGG` 兼容与全端稳定性加固**：补充 `JumiTV` 与多套 `Wex` / `FTY` / `WoGG` 结构化纯数据提取适配器，优化站点镜像自动切换、Cloudflare / 验证码拦截识别及本机回环代理绕过；升级全端凭据安全存储、原子文件持久化、WebDAV 坚果云子目录与 ETag 并发保护、桌面端拖拽/滚轮与播放快捷键及未适配线路灰显原因提示。
 
 - [Engineering/CI] CI 构建与工程架构现代化（Lane G § G1–G6）：
@@ -674,7 +674,7 @@ TMDB 艺术字优先选择明确标记的简体中文版。电视体验版中的
   - E2: `SourceController` 订阅保存（`ConfigStore.write`）从主线程移至后台 worker 执行器异步落盘并声明 `synchronized` 同步写保护，消除主线程 `fsync` 导致的抽帧卡顿；
   - E3: 手机端 ZIP 扩展包导入支持手动跟随跨协议 HTTP/HTTPS 3xx 重定向（最多 5 跳），自动维护并透传重定向 Cookie，拦截非法协议与凭据注入，强制 `finally` 释放网络连接防套接字泄漏，严格校验 28 MB 上限；
   - E4: 弹幕拉取重定向跨域时自动剥离 `Authorization`、`Proxy-Authorization`、`Cookie` 等源站敏感凭据，同域重定向安全继承并保留有效会话凭据；
-  - E5: 动态获取应用真实版本号组装播放器 User-Agent（兜底 `MarcoMovie/0.5.22`），替换硬编码的 `0.2.0`；全面消除 11 处缺失 `Locale.ROOT` 的大小写转换，杜绝土耳其语等特异 Locale 下引起的 `.ZIP` 扩展名失效、海报防盗链失效、频道搜索异常与剧集规整错位。
+  - E5: 动态获取应用真实版本号组装播放器 User-Agent（兜底 `NovaBox/0.5.22`），替换硬编码的 `0.2.0`；全面消除 11 处缺失 `Locale.ROOT` 的大小写转换，杜绝土耳其语等特异 Locale 下引起的 `.ZIP` 扩展名失效、海报防盗链失效、频道搜索异常与剧集规整错位。
 
 - [Flutter/Storage] 存储架构升级与播放进度节流（Lane D2 § D4）：
   - 将订阅配置（subscriptions.json）与观看历史（watch_history.json）从 SharedPreferences 迁移至独立原子 JSON 文件；
@@ -696,7 +696,7 @@ TMDB 艺术字优先选择明确标记的简体中文版。电视体验版中的
   - Android gunzipIfNeeded 增加解压炸弹保护，解压超过 4MB 上限时显式抛出错误，不再静默截断；
   - 建立全平台统一的 7 种站点能力状态（ok、needs-jar、unsupported-type、adapter-missing、ext-too-large、custom-site-url、parser-required）及标准中文解释；
   - Android 站点选择器片源计数显示为“可用 X / 共 Y”，点击不可用站点时弹出具体原因；TV Lite 站点列表不可用站点灰显并附带具体原因说明。
-- [Android/Flutter/Lite] 修复坚果云 WebDAV 同步 404 错误：根目录自动追加 MarcoMovie/ 子目录，补齐递归父目录 MKCOL 创建，优化 404/409 诊断提示。
+- [Android/Flutter/Lite] 修复坚果云 WebDAV 同步 404 错误：根目录自动追加 NovaBox/ 子目录，补齐递归父目录 MKCOL 创建，优化 404/409 诊断提示。
 - [Windows/macOS] 桌面端交互体验优化：支持鼠标拖拽滚动；横向列表支持滚轮横向滚动与悬停翻页箭头；半屏贴靠（宽度≥700）保持侧边栏导航；设置最小窗口尺寸（720x520）；播放器新增快捷键（M 静音、N/P 切集、[] 调速、Ctrl/Cmd+W 退出）。
 - [Android/Lite] 订阅解析与格式容错：增强 JSON null 容错（新建 Json.java，使用 JSONObject.NULL 覆盖测试）；缺少 type 的 HTTP 站点默认按 CMS 0/1 解析；支持无扩展名 type 3 脚本源（严格排除 .jar 与 /csp_ 路径）；完善 ext 相对路径解析（支持 http/https/file 来源）；TVBox 2423 结束标记强制偶数对齐并过滤空白。
 - [Flutter] 订阅解析与性能优化：播放线路保留全部解析线路并优先排序直链；观看历史与订阅配置增加内存缓存，避免主界面重复全量解析卡顿；TVBox 2423 密文结束符强制偶数位对齐。
@@ -1146,14 +1146,14 @@ iPhone 仍需完成指定订阅及插件线路的独立运行、实际播放验�
   - 从搜索结果进入影视详情页再返回时，搜索弹窗/搜索页与已检索结果列表、滚动位置完整驻留，无需重新打开搜索即可直接换源选片；约束顶栏片源胶囊最大宽度并自适应省略，防止超长源名将搜索按钮挤出屏幕。
 - **方向键交互式字幕大小/位置/样式调节、弹幕自动加载与手机端二级无 Emoji 设置页重构（`PlaybackControls`、`SubtitleOverlayView`、`DanmakuView`、`MobileShell`）**：
   - 字幕调整改为全透明实时预览 HUD（上下键调高低位置、左右键调字号大小、确认键切换全透明描边/毛玻璃/浅灰底样式）；重构手机端设置为无 Emoji 矢量图标二级分组菜单并原地刷新消除高刷屏重影；修复横屏右侧工具栏文字排版与电视端/Windows 端掉帧问题。
-- **Windows 安装向导程序（`MarcoMovie-0.4.36-windows-setup.exe`）与后续版本一键在线更新**：
+- **Windows 安装向导程序（`NovaBox-0.4.36-windows-setup.exe`）与后续版本一键在线更新**：
   - 新增 Inno Setup 安装程序（内置 VC++ 运行库、自动创建桌面与开始菜单快捷方式、启动即显窗口），并在桌面端设置中内置在线检测与安装向导自动升级。
 
 ## 0.4.35 — 2026-11-06
 
 - **Android 电视端与手机/平板 64 位安装包独立分包（`preview.apk` 电视版 + `mobile.apk` 64位手机版）**：
-  - **Android 电视专享版（`MarcoMovie-0.4.35-preview.apk`）**：锁定大屏电视横屏 UI（`EDITION="tv"`），即使外接空中飞鼠或无线鼠标接收器也不会误入手机布局；保留 32 位 `armeabi-v7a` 架构以降低 1.5GB 内存电视占用，并完整搭载 `FFmpeg` / `AV1` / `VP9` 软解扩展。
-  - **Android 手机 / 平板 64 位版（`MarcoMovie-0.4.35-mobile.apk`）**：原生搭载 `arm64-v8a`（64 位）与 `armeabi-v7a`（32 位）双架构 `QuickJS` 与 `libtorrent` 库，全面兼容仅支持 64 位应用的现代旗舰手机，默认启用竖屏/平板触控 UI（`EDITION="mobile"`）。
+  - **Android 电视专享版（`NovaBox-0.4.35-preview.apk`）**：锁定大屏电视横屏 UI（`EDITION="tv"`），即使外接空中飞鼠或无线鼠标接收器也不会误入手机布局；保留 32 位 `armeabi-v7a` 架构以降低 1.5GB 内存电视占用，并完整搭载 `FFmpeg` / `AV1` / `VP9` 软解扩展。
+  - **Android 手机 / 平板 64 位版（`NovaBox-0.4.35-mobile.apk`）**：原生搭载 `arm64-v8a`（64 位）与 `armeabi-v7a`（32 位）双架构 `QuickJS` 与 `libtorrent` 库，全面兼容仅支持 64 位应用的现代旗舰手机，默认启用竖屏/平板触控 UI（`EDITION="mobile"`）。
 - **电视端搜索支持双击输入框直接调出系统电视输入法（`GlobalSearchScreen`）**：
   - 在电视端全局搜索页聚焦顶部搜索框时，支持连续按两次遥控器确认键（或双击输入框）直接唤起电视系统软键盘输入法，输入内容实时同步至搜索框并自动检索；单击输入框仍保持跳转至左侧内置拼音键盘首字母键。
 - **修复电视端详情选集页背景竖线与新增电视端字幕设置、大小与高低位置调整（`ImmersivePoster` & `PlaybackControls` & `SettingsScreen`）**：
@@ -1178,7 +1178,7 @@ iPhone 仍需完成指定订阅及插件线路的独立运行、实际播放验�
 - **优化观看历史断点续播，精准恢复至上次退出的时间节点（全平台）**：
   - **Flutter（iOS / 跨平台端 `player_screen.dart` & `detail_screen.dart`）**：修复此前 600ms 延迟定时器在 `.m3u8` 流尚未解析出时长前就提前清空 `_pendingResumeMs` 导致跳转失效的问题；改为向 `Media` 传入原生 `start` 起始时间点、在 `duration > 0` 时精准执行 `seek` 并带 550ms 二次校验防回跳，同时在暂停、切集、退后台及退出播放时立即持久化进度，防止加载期 `00:00` 覆盖已有进度；详情页主播放按钮（直接显示 `续播 xx:xx`）、集数胶囊、16:9 剧集卡片与全部剧集网格点击已看集数时均自动恢复至上次退出秒数。
   - **Android 原生端（`PlaybackController.java`、`PlaybackControls.java`、`CatalogScreen.java`、`MobileDetailScreen.java`）**：修复 `onPrepared` 中异步 `seekTo` 后立即执行 `savePlaybackHistoryOnPrepared` 将历史进度重置为 `0` 的缺陷；在 `resolvePlayer` 中自动关联当前剧集已存断点、在 `prepared()` 与 `tick()` 中双重保障 HLS 流跳转并调用 `recordUserSeek` 锁定进度显示，切源/退后台/退出时严禁以 `0` 覆盖有效历史时间戳。
-- **新增 Android 4.0+（`API 14+`）老设备专属轻量版安装包（`MarcoMovie-0.4.34-lite.apk`）**：
+- **新增 Android 4.0+（`API 14+`）老设备专属轻量版安装包（`NovaBox-0.4.34-lite.apk`）**：
   - 独立模块 `com.pilipala.marcomovie.lite`（`minSdkVersion="14"`，支持 Android 4.0 Ice Cream Sandwich 及以上老旧电视、机顶盒与老手机，可与标准版并存安装），直接基于官方 API 14 平台库编译并强制单 DEX（Single-DEX）与 v1（JAR）+ v2 全签名兼容。
   - 支持局域网手机扫码推送配置与直接输入 HTTP(S) 配置地址、带注释 JSON 配置解析、分类标签筛选、关键词搜索、多线路选集以及遥控器方向键 / 触屏手势（滑动快进快退、进度条拖动）播放控制。
 - **修复创维/酷开等电视切换片源显示「加载失败」后持续闪退死循环的问题**：

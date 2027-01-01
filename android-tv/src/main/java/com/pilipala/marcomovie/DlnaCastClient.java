@@ -299,7 +299,7 @@ final class DlnaCastClient {
 
     static String buildDidlMetadata(String mediaUrl, String title) {
         String safeTitle =
-                title == null || title.trim().isEmpty() ? "Marco Movie 投屏视频" : title.trim();
+                title == null || title.trim().isEmpty() ? "NovaBox 投屏视频" : title.trim();
         String safeUrl = mediaUrl == null ? "" : mediaUrl.trim();
         return "<DIDL-Lite xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\" "
                 + "xmlns:dc=\"http://purl.org/dc/elements/1.1/\" "
@@ -368,7 +368,7 @@ final class DlnaCastClient {
                                 + "ST: "
                                 + st
                                 + "\r\n"
-                                + "USER-AGENT: Android/12 UPnP/1.0 MarcoMovie/1.0\r\n\r\n";
+                                + "USER-AGENT: Android/12 UPnP/1.0 NovaBox/1.0\r\n\r\n";
                 byte[] bytes = msg.getBytes(StandardCharsets.UTF_8);
                 socket.send(new DatagramPacket(bytes, bytes.length, group, SSDP_PORT));
             }
@@ -433,7 +433,7 @@ final class DlnaCastClient {
             conn.setConnectTimeout(timeoutMs);
             conn.setReadTimeout(timeoutMs);
             conn.setInstanceFollowRedirects(false);
-            conn.setRequestProperty("User-Agent", "MarcoMovie-DLNA/1.0");
+            conn.setRequestProperty("User-Agent", "NovaBox-DLNA/1.0");
             int code = conn.getResponseCode();
             if (code < 200 || code >= 300) return null;
             try (InputStream in = conn.getInputStream();
@@ -506,7 +506,7 @@ final class DlnaCastClient {
             conn.setFixedLengthStreamingMode(payload.length);
             conn.setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\"");
             conn.setRequestProperty("SOAPACTION", "\"" + serviceType + "#" + action + "\"");
-            conn.setRequestProperty("User-Agent", "MarcoMovie-DLNA/1.0");
+            conn.setRequestProperty("User-Agent", "NovaBox-DLNA/1.0");
             try (OutputStream out = conn.getOutputStream()) {
                 out.write(payload);
                 out.flush();

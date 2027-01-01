@@ -1402,7 +1402,7 @@ final class CloudSyncDialog {
         conn.setReadTimeout(8000);
         conn.setUseCaches(false);
         conn.setRequestMethod(method);
-        conn.setRequestProperty("User-Agent", "MarcoMovie-Sync/2.0");
+        conn.setRequestProperty("User-Agent", "NovaBox-Sync/2.0");
         conn.setRequestProperty("Accept", "application/json");
         try {
             if ("POST".equals(method)) {

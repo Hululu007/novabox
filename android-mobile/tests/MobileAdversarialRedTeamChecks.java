@@ -1691,7 +1691,7 @@ public final class MobileAdversarialRedTeamChecks {
                 "RT-R2-06",
                 "InlineReturn tracks rawEpisode across transitions, returnToPortraitInline prevents cross-episode URL/position bleed, and MobileInlinePlayer gates skip on !userSeeking && isPlaying()");
 
-        // R2.7 Home scroll-down collapse -> floating [Logo + Marco Movie] capsule & scroll-up
+        // R2.7 Home scroll-down collapse -> floating [Logo + NovaBox] capsule & scroll-up
         // restore -> full Dynamic Pill.
         MobileDynamicPill.PillCollapseMorphSample morph0 =
                 MobileDynamicPill.computeCollapseMorphSample(0f, false, 10f);

@@ -114,7 +114,7 @@ final class TvMediaBadgePacks {
                     Arrays.asList(
                             new BuiltinPackMeta(
                                     PACK_MONO_PURE,
-                                    "极简纯白 · Marco Movie",
+                                    "极简纯白 · NovaBox",
                                     "46 枚 160px 透明纯白影院徽章，Apple TV 级极简通透质感",
                                     "默认内置"),
                             new BuiltinPackMeta(

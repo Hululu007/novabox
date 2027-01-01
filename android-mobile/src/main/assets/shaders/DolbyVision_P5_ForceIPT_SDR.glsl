@@ -7,7 +7,7 @@
 // (no downstream PQ EOTF). Inverts BT.709 YCbCr->RGB, converts IPT-PQ-C2 -> LMS_PQ -> linear LMS
 // -> linear BT.2020 -> Rec.709 -> BT.2390 EETF (1000 -> 203 nits), and pre-encodes inverse BT.1886.
 
-//!DESC MarcoMovie-DolbyVision-P5-ForceIPT-SDR
+//!DESC NovaBox-DolbyVision-P5-ForceIPT-SDR
 //!HOOK MAIN
 //!BIND HOOKED
 

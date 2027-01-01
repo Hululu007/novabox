@@ -1006,7 +1006,7 @@ public final class MediaDiskCache {
             }
             if (!hasUa) {
                 String cloudUa = defaultCloudMediaUaForUrl(session.url);
-                rb.header("User-Agent", cloudUa.isEmpty() ? "MarcoMovie/0.2.0" : cloudUa);
+                rb.header("User-Agent", cloudUa.isEmpty() ? "NovaBox/0.2.0" : cloudUa);
             }
             rb.header("Accept-Encoding", "identity");
             rb.header("Range", "bytes=" + from + "-" + end);
@@ -1576,7 +1576,7 @@ public final class MediaDiskCache {
         }
         if (!hasUa) {
             String cloudUa = defaultCloudMediaUaForUrl(url);
-            rb.header("User-Agent", cloudUa.isEmpty() ? "MarcoMovie/0.2.0" : cloudUa);
+            rb.header("User-Agent", cloudUa.isEmpty() ? "NovaBox/0.2.0" : cloudUa);
         }
         rb.header("Accept-Encoding", "identity");
         if (rangeHeader != null && !rangeHeader.isEmpty()) {

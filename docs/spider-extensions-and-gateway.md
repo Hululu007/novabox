@@ -1,10 +1,10 @@
 # 跨平台蜘蛛扩展包与自建蜘蛛网关规范
 
-> **零官方服务器原则**：Marco Movie **不内置、不提供、不托管**任何片源或中转服务器。所有解析默认完全在用户本机执行；自建网关功能默认关闭，仅在用户主动填写自己的局域网设备或私有 NAS / Docker 地址时才会启用。
+> **零官方服务器原则**：NovaBox **不内置、不提供、不托管**任何片源或中转服务器。所有解析默认完全在用户本机执行；自建网关功能默认关闭，仅在用户主动填写自己的局域网设备或私有 NAS / Docker 地址时才会启用。
 
 ## 一、本机优先三级解析架构（Local-First）
 
-为了在 iOS、iPadOS、macOS、Windows、鸿蒙等非 Android 系统上逐步覆盖原本依赖 Android 原生加密库（`.so`）的 `csp_*` 线路，Marco Movie 采用严格的**本机优先**三级解析顺序：
+为了在 iOS、iPadOS、macOS、Windows、鸿蒙等非 Android 系统上逐步覆盖原本依赖 Android 原生加密库（`.so`）的 `csp_*` 线路，NovaBox 采用严格的**本机优先**三级解析顺序：
 
 1. **本机内置跨平台适配（默认优先）**
    - 直接运行内置 Dart 适配器、QuickJS（JS / CatVod ES 模块）、DRPY2、Python 与 HTTP T4。
@@ -141,4 +141,4 @@ X-Marco-Gateway-Protocol: marco-spider-gateway-v1
 cd gateway
 MARCO_GATEWAY_TOKEN="your-random-token" python3 spider_gateway_server.py
 ```
-然后在 Marco Movie 中打开 **设置 → 蜘蛛扩展与网关**，填入 `http://127.0.0.1:9981`（或您的局域网设备地址）与令牌，点击「测试网关连接」并启用即可。
+然后在 NovaBox 中打开 **设置 → 蜘蛛扩展与网关**，填入 `http://127.0.0.1:9981`（或您的局域网设备地址）与令牌，点击「测试网关连接」并启用即可。

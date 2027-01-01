@@ -1,4 +1,4 @@
-# Marco Movie 仓库开发规范
+# NovaBox 仓库开发规范
 
 ## Android 电视端与手机端彻底分离规则（强制）
 
@@ -35,7 +35,7 @@
 2. **独立验证命令**：
    - macOS Runner 回归：`python -X utf8 -m unittest discover -s macos -p "test_*.py"`
    - macOS Dart 分析与测试：在 `macos/` 下运行 `flutter pub get`、`flutter analyze --no-fatal-infos --no-fatal-warnings`、`flutter test`
-   - macOS 成品验包：`python -X utf8 scripts/verify_macos_candidate.py --app <MarcoMovie.app> --flutter-dir macos`
+   - macOS 成品验包：`python -X utf8 scripts/verify_macos_candidate.py --app <NovaBox.app> --flutter-dir macos`
    - 通用守卫：`python -X utf8 scripts/check_public_content.py`、`python -X utf8 scripts/sync_readme_versions.py --check`、`python -X utf8 scripts/test_readme_sync.py`
 
 ## iOS / iPadOS 原生客户端独立目录规则（强制）
@@ -57,6 +57,6 @@
    - 工程与脚本回归：`python -X utf8 -m unittest discover -s ios -p "test_*.py"`（或 `python -X utf8 ios/test_ios_project.py`）
    - 核心单测（macOS）：`python -X utf8 ios/prepare_ios.py --light-simulator` 后在 `ios/` 下运行 `swift test`
    - 模拟器验证（macOS）：`python -X utf8 ios/run_ios_simulator_verify.py`
-   - 成品验包：`python -X utf8 ios/patch_ios_ipa.py <MarcoMovieIOS.app> --min-ios <15.0|14.0> --expected-version <ver> --expected-build <build> --ipa <out.ipa>`
+   - 成品验包：`python -X utf8 ios/patch_ios_ipa.py <NovaBoxIOS.app> --min-ios <15.0|14.0> --expected-version <ver> --expected-build <build> --ipa <out.ipa>`
    - 通用守卫：`python -X utf8 scripts/check_public_content.py`、`python -X utf8 scripts/sync_readme_versions.py --check`、`python -X utf8 scripts/test_readme_sync.py`
 

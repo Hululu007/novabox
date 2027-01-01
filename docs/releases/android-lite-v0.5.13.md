@@ -1,4 +1,4 @@
-# Marco Movie Android Lite 0.5.13
+# NovaBox Android Lite 0.5.13
 
 发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。
 

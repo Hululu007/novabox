@@ -34,10 +34,10 @@ import org.json.JSONObject;
  * {@link Api30ExitReasonHelper}.
  */
 final class CrashReportStore {
-    static final String GITHUB_REPO = "Pilipala9919/MarcoMovie";
+    static final String GITHUB_REPO = "Pilipala9919/NovaBox";
     static final String RELAY_ENDPOINT = "https://marcotv.wlj9919.top/movie/api/crash-report";
     static final String GITHUB_ISSUES_NEW_URL =
-            "https://github.com/Pilipala9919/MarcoMovie/issues/new";
+            "https://github.com/Pilipala9919/NovaBox/issues/new";
 
     static final String DIR_NAME = "crash_reports";
     static final int MAX_REPORTS = 5;
@@ -484,7 +484,7 @@ final class CrashReportStore {
     static final int IMPORTANCE_NON_PERCEPTIBLE_THRESHOLD = 300;
 
     /**
-     * Returns {@code true} only when an {@code ApplicationExitInfo} belongs to Marco Movie's own
+     * Returns {@code true} only when an {@code ApplicationExitInfo} belongs to NovaBox's own
      * single-process runtime rather than an Android System WebView isolated renderer child service
      * (e.g. {@code *:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:*}).
      */
@@ -1482,7 +1482,7 @@ final class CrashReportStore {
 
     static String formatIssueTitle(List<CrashReport> reports) {
         if (reports == null || reports.isEmpty()) {
-            return "[Crash] MarcoMovie 异常反馈";
+            return "[Crash] NovaBox 异常反馈";
         }
         CrashReport first = reports.get(0);
         String ed = "android-mobile".equals(first.edition) ? "Mobile" : "TV";
@@ -1555,7 +1555,7 @@ final class CrashReportStore {
                         .append("\n```\n</details>\n\n");
             }
         }
-        sb.append("_由 Marco Movie 客户端脱敏生成（不含片源链接、网盘凭证与个人隐私数据）。_\n");
+        sb.append("_由 NovaBox 客户端脱敏生成（不含片源链接、网盘凭证与个人隐私数据）。_\n");
         return sb.toString();
     }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Unified cross-platform (Android Mobile / iOS / Windows) RFC 8032 Ed25519 passcode CLI
-and password-encrypted mobile HTML keygen exporter for Marco Movie AI Lab.
+and password-encrypted mobile HTML keygen exporter for NovaBox AI Lab.
 
 Canonical token format (shared with scripts/sign_manifest.py & flutter/lib/core/ai_lab_passcode.dart):
   MMAILAB1.<payload_b64url>.<sig_b64url>

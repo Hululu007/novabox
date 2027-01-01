@@ -735,7 +735,7 @@ public final class CastSearchAndPickerChecks {
 
             String html = rawHttp(port, "GET " + path + " HTTP/1.1\r\nHost: " + host + "\r\n\r\n");
             check(
-                    html.startsWith("HTTP/1.1 200 ") && html.contains("Marco Movie"),
+                    html.startsWith("HTTP/1.1 200 ") && html.contains("NovaBox"),
                     "WallpaperUploadServer serves mobile upload page for valid token");
 
             String wrongTok =

@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.8.12（构建号 119）
+# NovaBox iOS / iPadOS 0.8.12（构建号 119）
 
 发布日期：2026-12-14。
 
@@ -21,17 +21,17 @@
 
 ## 下载
 
-- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa`。
-- iOS 14 选择 `MarcoMovie-0.8.12-ios14-unsigned.ipa`。
+- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `NovaBox-0.8.12-ios-iphone-ipad-unsigned.ipa`。
+- iOS 14 选择 `NovaBox-0.8.12-ios14-unsigned.ipa`。
 
 ## 验证范围
 
-构建提交为 [d8edd796](https://github.com/Pilipala9919/MarcoMovie/commit/d8edd79632a7cd333d7be325dc705e37ef1304ad)。离线守卫与 37 项 Python 回归测试、全部 `MarcoIOSCore` Swift 单元测试、iPhone / iPad 竖屏 / iPad 横屏模拟器 QA、Xcode 27 Duo 姿态与旋转测试以及主包 / iOS 26 / iOS 14 兼容包 Mach-O 验包均已通过。[CI 记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49238604445)
+构建提交为 [d8edd796](https://github.com/Pilipala9919/NovaBox/commit/d8edd79632a7cd333d7be325dc705e37ef1304ad)。离线守卫与 37 项 Python 回归测试、全部 `MarcoIOSCore` Swift 单元测试、iPhone / iPad 竖屏 / iPad 横屏模拟器 QA、Xcode 27 Duo 姿态与旋转测试以及主包 / iOS 26 / iOS 14 兼容包 Mach-O 验包均已通过。[CI 记录](https://github.com/Pilipala9919/NovaBox/actions/runs/49238604445)
 
 ## 安装包 SHA-256
 
 | 文件 | SHA-256 |
 |---|---|
-| `MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa` | `335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e` |
-| `MarcoMovie-0.8.12-ios-unsigned.ipa` | `335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e` |
-| `MarcoMovie-0.8.12-ios14-unsigned.ipa` | `7fed4e67a287766d8e55fa79433ba2517f2c3ddb7d413c826cdc1b835b795697` |
+| `NovaBox-0.8.12-ios-iphone-ipad-unsigned.ipa` | `335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e` |
+| `NovaBox-0.8.12-ios-unsigned.ipa` | `335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e` |
+| `NovaBox-0.8.12-ios14-unsigned.ipa` | `7fed4e67a287766d8e55fa79433ba2517f2c3ddb7d413c826cdc1b835b795697` |

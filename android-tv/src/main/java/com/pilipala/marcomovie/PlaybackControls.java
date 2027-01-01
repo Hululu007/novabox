@@ -7117,7 +7117,7 @@ final class PlaybackControls {
                         ? video.title.trim()
                         : (resolved != null && resolved.name != null
                                 ? resolved.name.trim()
-                                : "Marco Movie");
+                                : "NovaBox");
         if (a.activeEpisode != null
                 && a.activeEpisode.name != null
                 && !a.activeEpisode.name.trim().isEmpty()

@@ -351,7 +351,7 @@ public class MoviePlayer {
                                                 if (ua == null
                                                         || ua.isEmpty()
                                                         || ua.startsWith("okhttp/")
-                                                        || ua.startsWith("MarcoMovie/")) {
+                                                        || ua.startsWith("NovaBox/")) {
                                                     resp.close();
                                                     okhttp3.Request retry =
                                                             req.newBuilder()
@@ -405,7 +405,7 @@ public class MoviePlayer {
         if (version == null || version.isEmpty() || "未知".equals(version)) {
             version = "0.5.22";
         }
-        sDefaultUserAgent = "MarcoMovie/" + version;
+        sDefaultUserAgent = "NovaBox/" + version;
         return sDefaultUserAgent;
     }
 
@@ -2139,7 +2139,7 @@ public class MoviePlayer {
     static boolean isGenericAppUserAgent(String ua) {
         if (ua == null || ua.trim().isEmpty()) return true;
         String t = ua.trim();
-        return t.startsWith("MarcoMovie/")
+        return t.startsWith("NovaBox/")
                 || t.startsWith("okhttp/")
                 || t.startsWith("Lavf/")
                 || t.startsWith("ExoPlayer");
@@ -3137,7 +3137,7 @@ public class MoviePlayer {
 
     /**
      * Returns {@code true} ONLY when the text track at {@code trackIndex} is the actual subtitle
-     * track mounted by Marco Movie's own AI translator (matched strictly by engine track identity,
+     * track mounted by NovaBox's own AI translator (matched strictly by engine track identity,
      * never by display label prefix or title string).
      */
     public boolean isAppGeneratedAiSubtitleTrack(int trackIndex) {

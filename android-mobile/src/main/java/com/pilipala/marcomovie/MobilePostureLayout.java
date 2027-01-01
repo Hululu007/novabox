@@ -6,7 +6,7 @@ import com.pilipala.marcomovie.MobileWindowState.RectPx;
 import com.pilipala.marcomovie.MobileWindowState.WindowSnapshot;
 
 /**
- * Pure-JVM responsive posture classifier and layout geometry calculator for Marco Movie Android
+ * Pure-JVM responsive posture classifier and layout geometry calculator for NovaBox Android
  * Mobile across phones, wide/narrow foldable cover screens, unfolded inner screens, Book/Tabletop
  * hinged postures, tablets, and multi-window split-screen.
  *

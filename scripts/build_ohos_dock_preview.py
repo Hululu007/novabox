@@ -44,7 +44,7 @@ def build(workspace, tools, component_snapshots=False, plain=False):
         "versionCode": 1, "versionName": "1.0.0", "icon": "$media:icon", "label": "$string:app_name",
     }})
     write_json(workspace / "AppScope/resources/base/element/string.json", {
-        "string": [{"name": "app_name", "value": "Marco Movie Dock Preview"}],
+        "string": [{"name": "app_name", "value": "NovaBox Dock Preview"}],
     })
     copy(ROOT / "docs/images/app-icon-512.png", workspace / "AppScope/resources/base/media/icon.png")
     production_module = json.loads((PRODUCTION / MODULE / "module.json5").read_text(encoding="utf-8"))["module"]

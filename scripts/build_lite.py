@@ -119,7 +119,7 @@ def build():
  run(exe(SDK,'zipalign'),'-c','4',apk)
  sha=hashlib.sha256(apk.read_bytes()).hexdigest()
  apk.with_suffix('.apk.sha256').write_text(sha+'  '+apk.name+'\n')
- legacy_alpha=DIST/'MarcoMovie-Lite-0.1.1-alpha.apk'
+ legacy_alpha=DIST/'NovaBox-Lite-0.1.1-alpha.apk'
  shutil.copy2(apk,legacy_alpha)
  if not candidate:
   release_apk=ROOT/'dist'/package_name(version, 'lite')

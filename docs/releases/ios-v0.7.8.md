@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.7.8
+# NovaBox iOS / iPadOS 0.7.8
 
 发布日期：2026-11-26。应用版本 `0.7.8`（构建号 `101`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次为纯 iOS / iPadOS 专项修复，重点解决底部 Dock 长按误选整条与气泡偏移、资源库排版与图标统一性、片库筛选空/裸序号按钮，以及 iPad Pro 2020（iPadOS 15.4）异常发热问题。
 
@@ -15,12 +15,12 @@
 
 ## 包信息与构建记录
 
-- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa`（`69100959` B，兼容别名 `MarcoMovie-0.7.8-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79`。
-- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.8-ios14-unsigned.ipa`（`69100517` B），SHA-256：`3c5790b3ef537b9288c8ca43ee1da53883480afe81d13aea7316c5847385abbb`。
-- **对应源码包**：`MarcoMovie-ios-v0.7.8-source.zip`（`21705365` B），SHA-256：`852d7a10592b8e71d9c360dbf604f2420da5a66348ab5a3181eb45f0c85080dd`。
-- **构建提交与 CI 记录**：`4b38952f249e01bff9de2bf8c9c70931b2bdd0ea`（已快进合入 `main`）。[iOS 15.0+ 主包构建（Job 139834064798 · Run 45797469001）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45797469001/job/139834064798) / [iOS 14.0+ 兼容包构建（Job 139834064780 · Run 45797469001）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45797469001/job/139834064780) / [公开守卫与离线校验（Job 139831711183）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45797469001/job/139831711183)。
+- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.8-ios-iphone-ipad-unsigned.ipa`（`69100959` B，兼容别名 `NovaBox-0.7.8-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79`。
+- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.8-ios14-unsigned.ipa`（`69100517` B），SHA-256：`3c5790b3ef537b9288c8ca43ee1da53883480afe81d13aea7316c5847385abbb`。
+- **对应源码包**：`NovaBox-ios-v0.7.8-source.zip`（`21705365` B），SHA-256：`852d7a10592b8e71d9c360dbf604f2420da5a66348ab5a3181eb45f0c85080dd`。
+- **构建提交与 CI 记录**：`4b38952f249e01bff9de2bf8c9c70931b2bdd0ea`（已快进合入 `main`）。[iOS 15.0+ 主包构建（Job 139834064798 · Run 45797469001）](https://github.com/Pilipala9919/NovaBox/actions/runs/45797469001/job/139834064798) / [iOS 14.0+ 兼容包构建（Job 139834064780 · Run 45797469001）](https://github.com/Pilipala9919/NovaBox/actions/runs/45797469001/job/139834064780) / [公开守卫与离线校验（Job 139831711183）](https://github.com/Pilipala9919/NovaBox/actions/runs/45797469001/job/139831711183)。
 
 ## 验证范围与已知限制
 
 - **自动化与云端构建校验**：在提交 `4b38952f249e01bff9de2bf8c9c70931b2bdd0ea` 上通过了 `Build Multiplatform` 双 IPA 工作流（Run `45797469001`：`Public Guardrails & Offline Java Checks` 含 `2739` 个追踪文件公开合规与 `README.md` 对齐校验 + `macos-26` / Xcode `26.6` / `iphoneos26.5` `MinimumOSVersion = 15.0` 主包与全量 `1574` 项 `flutter test` 通过、`15` 项非 iOS 跳过 + `macos-15` / Xcode `16.4` / `iphoneos18.5` `MinimumOSVersion = 14.0` 兼容包），并核对双包 `Info.plist` 版本 `0.7.8 (101)`、`MinimumOSVersion`（`15.0` / `14.0`）与全部资产 SHA-256 一致；新增 `flutter/test/ios_077_feedback_regressions_test.dart` 与 `flutter/test_ios_package.py` 回归测试覆盖本次 4 项修复。本轮尚未在物理 iPhone（iOS 26+）与 iPad Pro 2020（iPadOS 15.4）实机上完成覆盖升级与连续静置/播放测温验收。
-- **已知限制**：未签名 `.ipa` 需通过 TrollStore（巨魔）或个人自签工具安装；`MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa` 与 `MarcoMovie-0.7.8-ios-unsigned.ipa` 为同一份 iOS 15.0+ 主包（后者为旧版应用内更新兼容别名），手动安装任选其一即可；iOS 14.x 设备请使用 `ios14-unsigned.ipa` 兼容包（应用内检查更新会自动匹配）；第三方直播源、网盘与片源可用性取决于用户自行导入的上游服务及网络环境。
+- **已知限制**：未签名 `.ipa` 需通过 TrollStore（巨魔）或个人自签工具安装；`NovaBox-0.7.8-ios-iphone-ipad-unsigned.ipa` 与 `NovaBox-0.7.8-ios-unsigned.ipa` 为同一份 iOS 15.0+ 主包（后者为旧版应用内更新兼容别名），手动安装任选其一即可；iOS 14.x 设备请使用 `ios14-unsigned.ipa` 兼容包（应用内检查更新会自动匹配）；第三方直播源、网盘与片源可用性取决于用户自行导入的上游服务及网络环境。

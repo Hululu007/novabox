@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.22
+# NovaBox Android 电视 / 盒子 0.5.22
 
 发布日期：2026-11-12。版本代码：`81`。本次更新重点优化电视端单部影片独立片头片尾记录、播放页常显时间、首页自动翻页与默认收起筛选，并修复播完返回首页时观影历史未即时刷新的问题。
 
@@ -21,10 +21,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（32 位电视 / 盒子专版）**：`MarcoMovie-0.5.22-android-tv.apk`（更新兼容别名 `MarcoMovie-0.5.22-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（32 位电视 / 盒子专版）**：`NovaBox-0.5.22-android-tv.apk`（更新兼容别名 `NovaBox-0.5.22-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`2e2b21a8bd917894e172f122f6c6e5d5ae8f2b3b86307a21e0703e356e8d6805`。
-- **对应源码包**：`MarcoMovie-android-tv-v0.5.22-source.zip`，SHA-256：`9202a106441188a6b57e280f87a09af0f2c7d783213befd75f13958604199190`。
-- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43184837950)。
+- **对应源码包**：`NovaBox-android-tv-v0.5.22-source.zip`，SHA-256：`9202a106441188a6b57e280f87a09af0f2c7d783213befd75f13958604199190`。
+- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/Pilipala9919/NovaBox/actions/runs/43184837950)。
 
 ## 验证范围与已知限制
 

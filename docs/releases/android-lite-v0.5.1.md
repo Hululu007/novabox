@@ -3,7 +3,7 @@
 - 发布平台：Android 4.0+ 轻量版（`android-lite`，目标 API 14+ 老旧电视 / 盒子）
 - 版本：`0.5.1`（`versionCode 51`）
 - 发布日期：2026-11-09
-- 安装包：`MarcoMovie-0.5.1-android-lite.apk`（兼容旧名：`MarcoMovie-0.5.1-lite.apk`）
+- 安装包：`NovaBox-0.5.1-android-lite.apk`（兼容旧名：`NovaBox-0.5.1-lite.apk`）
 
 ## 本次新增与改进
 

@@ -9,7 +9,7 @@ SHA-256 is `ac6beefa350743bde9e171ffcb1c4b3726e90a72bdb0f1d76c096da5bb1f2c76`.
 Independent package inspection verified ZIP integrity, 19 pinned DRPY assets,
 the exact shared JS/Python host assets, 37 device ARM64 binaries with deployment
 targets no newer than iOS 14, and the exported native execution-deadline symbol.
-[Native runtime run 42404468117](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42404468117)
+[Native runtime run 42404468117](https://github.com/Pilipala9919/NovaBox/actions/runs/42404468117)
 at `f2af2ae` passed 188 unique checks on each of ARM64/iOS 26.2 and Intel/iOS 18.5;
 all 29 production and 11 fixture input hashes matched that commit. The prior
 Intel proxy check exhausted a previous operation's test budget; the follow-up
@@ -85,7 +85,7 @@ working playback.
 
 ## November 7 runtime and protocol evidence
 
-[Native runtime run 42378486540](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42378486540),
+[Native runtime run 42378486540](https://github.com/Pilipala9919/NovaBox/actions/runs/42378486540),
 at commit `6134540`, passed 24 checks on both ARM64/iOS 26.2 and Intel/iOS 18.5
 simulators. In addition to Node/CatPaw/DRPY, it exercised production QuickJS and
 Python cookie iteration and binary-body bridging. Python socket transport is
@@ -93,10 +93,10 @@ tested separately with local HTTP fixtures; its native probe response is
 synthetic. Neither result establishes physical-iPhone video decoding.
 
 The T4 follow-up at `19f993f` passed [28 native checks on both simulator
-architectures](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42380192628),
+architectures](https://github.com/Pilipala9919/NovaBox/actions/runs/42380192628),
 including the generated adapter's catalogue, pagination, opaque detail ID and
 local HLS-manifest request. [Full iOS build
-42380195025](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42380195025)
+42380195025](https://github.com/Pilipala9919/NovaBox/actions/runs/42380195025)
 also passed 172 Flutter tests and produced a validation IPA. The first attempt
 was blocked by a CRLF/LF asset hash mismatch; asset generation now normalizes
 the bytes and CI checks the manifest before building. No official iPhone
@@ -132,7 +132,7 @@ earlier `19f993f` checks do not cover it. FY still needs its actual parser/modul
 and verification flow, so this lifecycle repair does not enable that route or
 establish arbitrary Python-source compatibility.
 
-[Runtime run 42384846761](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42384846761)
+[Runtime run 42384846761](https://github.com/Pilipala9919/NovaBox/actions/runs/42384846761)
 at `f4c2aae` passed 30 checks on both ARM64/iOS 26.2 and Intel/iOS 18.5,
 including renewed native and Python operation clocks. The earlier `53bad49`
 full-build test exposed Python's clock counting idle time between calls; an
@@ -141,7 +141,7 @@ Intel run at `37fcab4` timed out during simulator installation, before app tests
 the successful new run retains separate evidence rather than counting that
 setup failure as a pass.
 
-[Full iOS build 42384849189](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42384849189)
+[Full iOS build 42384849189](https://github.com/Pilipala9919/NovaBox/actions/runs/42384849189)
 at `f4c2aae` passed 179 Flutter tests and produced a validation IPA. Independent
 inspection verified its checksum/ZIP integrity, 17 pinned DRPY assets and the
 shared host/Python assets, 37 arm64 iOS binaries with deployment targets no newer
@@ -178,7 +178,7 @@ Native iOS/Android coverage for this change remains pending until its workflow
 results are recorded. FY's files, remaining modules, verification flow and plugin
 dispatch are still incomplete; this does not increase the accepted route count.
 
-The preceding lifecycle-only [iOS build 42386308316](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42386308316)
+The preceding lifecycle-only [iOS build 42386308316](https://github.com/Pilipala9919/NovaBox/actions/runs/42386308316)
 at `3c9c449` succeeded. Its validation IPA is 35,172,252 bytes with SHA-256
 `09ce8f1fd499869fd8d5b9511288cb39d6851c62e8a3d14a239b7628aed9314a`.
 ZIP integrity, all 17 manifest assets, source-host bytes against that exact
@@ -187,10 +187,10 @@ passed inspection. It includes the exit-listener cleanup but predates the HTML
 adapter. It remains unpublished and is not physical-iPhone acceptance.
 
 The HTML adapter at `0b78d7d` passed all 50 checks on Intel/iOS 18.5 in
-[runtime run 42387422689](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42387422689).
+[runtime run 42387422689](https://github.com/Pilipala9919/NovaBox/actions/runs/42387422689).
 Its production and fixture hashes match that commit. ARM64 timed out while
 launching the simulator app, before any check result; it is not counted as a
-pass. [Android 6 run 42387422660](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42387422660)
+pass. [Android 6 run 42387422660](https://github.com/Pilipala9919/NovaBox/actions/runs/42387422660)
 found the packaged HTML library exceeded the Java host's one-MiB asset-read
 limit. The follow-up allows two MiB only for that exact bundled dependency;
 remote script/response limits remain unchanged.
@@ -204,13 +204,13 @@ not execute the original module's file imports, initialization, verification or
 live requests, and do not establish that FY is usable end to end.
 
 The follow-up at `3589662` passed all 51 native checks on both ARM64/iOS 26.2
-and Intel/iOS 18.5 in [runtime run 42388317399](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42388317399).
+and Intel/iOS 18.5 in [runtime run 42388317399](https://github.com/Pilipala9919/NovaBox/actions/runs/42388317399).
 All production and fixture hashes were verified against that exact commit.
-[Android 6 run 42388317453](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42388317453)
+[Android 6 run 42388317453](https://github.com/Pilipala9919/NovaBox/actions/runs/42388317453)
 passed the subtitle/home probes and all 23 source-host checks. This confirms the
 bundled dependency read-limit repair on API 23, not ARM media decoding.
 
-[iOS build 42388319104](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42388319104)
+[iOS build 42388319104](https://github.com/Pilipala9919/NovaBox/actions/runs/42388319104)
 also succeeded at `3589662`. Its unpublished validation IPA is 35,176,777 bytes,
 SHA-256 `a6b90a47f0d228a37976a172d7c0cd10267c01554a304b1c44c260f979f85545`.
 ZIP integrity, all 17 pinned assets, exact host/Python bytes, 37 device ARM64
@@ -226,7 +226,7 @@ is executed. Seven data-contract tests and nine production-host tests pass
 under Node 18 without JIT, including catalogue/detail/play, persistent scoped
 cookies, parser fallback, manual image-verification actions and redirect limits.
 The same synthetic protocol fixture passed in the iOS native probe at
-`39e6adf`: [run 42390812235](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42390812235)
+`39e6adf`: [run 42390812235](https://github.com/Pilipala9919/NovaBox/actions/runs/42390812235)
 passed all 60 checks on ARM64/iOS 26.2 and Intel/iOS 18.5, with every recorded
 production/fixture hash checked against the exact commit. Its nine FY checks
 cover image verification, retained cookies, catalogue/detail and parser/HLS

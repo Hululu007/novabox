@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.7.6
+# NovaBox Android 手机 / 平板 0.7.6
 
 发布日期：2026-11-28。应用版本 `0.7.6`（版本代码 `106`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + `arm64-v8a`）。
 

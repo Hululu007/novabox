@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.24
+# NovaBox iOS / iPadOS 0.5.24
 
 发布日期：2026-11-12。应用版本：`0.5.24`（构建号 `74`），最低系统要求：iOS / iPadOS 14.0。本次更新正式上线全平台互通的 **`marco-movie-sync` v2 多端网络同步**（支持用户自配 WebDAV 自动云同步与局域网点对点免云盘直连同步），支持跨设备同步观看历史进度、我的收藏及可选的公开订阅源配置，同时严格隔离隐私空间与网盘登录凭据。
 
@@ -19,9 +19,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.24-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.24-ios-unsigned.ipa`），SHA-256：`f3ae5696a626bd6b2d17dc6f6f09e20950a0df87111ec3edd511b8a5de2d0be1`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.24-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43147174023)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.24-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.24-ios-unsigned.ipa`），SHA-256：`f3ae5696a626bd6b2d17dc6f6f09e20950a0df87111ec3edd511b8a5de2d0be1`。
+- **对应源码包**：`NovaBox-ios-v0.5.24-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
 
 ## 验证范围与已知限制
 

@@ -20,7 +20,7 @@ python -X utf8 scripts/build_lite.py            # 仅构建独立 Android Lite �
 
 依赖来自各模块目录内的 JSON 清单，每项固定版本与 SHA-256。首次构建需要联网获取软件依赖，缓存位于 `tools/`。电视端仅编打 ARM 32 位（`armeabi-v7a`），手机端编打 `armeabi-v7a` + `arm64-v8a`，再对齐、签名和校验。
 
-输出：`dist/MarcoMovie-<version>-android-tv.apk`、`dist/MarcoMovie-<version>-android-mobile.apk` 及 `.sha256`；构建记录分别位于 `android-tv/build/build-validation.json` 与 `android-mobile/build/build-validation.json`。生成记录中的“设备测试”字段不会因编译成功而自动改为通过。
+输出：`dist/NovaBox-<version>-android-tv.apk`、`dist/NovaBox-<version>-android-mobile.apk` 及 `.sha256`；构建记录分别位于 `android-tv/build/build-validation.json` 与 `android-mobile/build/build-validation.json`。生成记录中的“设备测试”字段不会因编译成功而自动改为通过。
 
 ## 构建 Windows / macOS / iOS 跨平台客户端
 
@@ -46,8 +46,8 @@ flutter build windows --release   # Windows x64
   ```sh
   python3 tvos/prepare_tvos.py
   (cd tvos && swift test)
-  xcodebuild -project tvos/RunnerProject/MarcoMovieTV.xcodeproj -scheme MarcoMovieTV -sdk appletvos -configuration Release CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
-  python3 tvos/patch_tvos_ipa.py tvos/DerivedData/Build/Products/Release-appletvos/MarcoMovieTV.app --ipa dist/MarcoMovie-0.1.0-appletv-unsigned.ipa
+  xcodebuild -project tvos/RunnerProject/NovaBoxTV.xcodeproj -scheme NovaBoxTV -sdk appletvos -configuration Release CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
+  python3 tvos/patch_tvos_ipa.py tvos/DerivedData/Build/Products/Release-appletvos/NovaBoxTV.app --ipa dist/NovaBox-0.1.0-appletv-unsigned.ipa
   ```
 - **HarmonyOS NEXT (`flutter/ohos/`)**：基于 OpenHarmony 版 Flutter SDK 与 HarmonyOS Command Line Tools（API 12+），单包自适应手机、平板/2in1 与鸿蒙智慧屏（含大屏遥控器焦点 UI）：
   ```sh

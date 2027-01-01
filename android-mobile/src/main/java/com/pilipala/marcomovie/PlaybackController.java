@@ -950,7 +950,7 @@ final class PlaybackController {
         String body =
                 "分享未提供直接播放地址。可转存至"
                         + label
-                        + "根目录下的新 MarcoMovie 文件夹。"
+                        + "根目录下的新 NovaBox 文件夹。"
                         + "\n\n"
                         + name.replace("&#39;", "'")
                         + "\n"
@@ -6717,7 +6717,7 @@ final class PlaybackController {
                     MediaContentProbe.probe(
                             new java.net.URL(effectiveUrl.trim()),
                             probeHeaders,
-                            "MarcoMovie",
+                            "NovaBox",
                             null);
             if (MediaContentProbe.DASH.equals(probed) || MediaContentProbe.HLS.equals(probed)) {
                 media.put("mimeType", probed);

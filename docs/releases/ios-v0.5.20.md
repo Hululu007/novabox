@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.20
+# NovaBox iOS / iPadOS 0.5.20
 
 发布日期：2026-11-11。应用版本：`0.5.20`（构建号 `70`），最低系统要求：iOS / iPadOS 14.0。本次更新集中修复 iOS 实机反馈的五大问题：四大网盘（夸克、UC、百度网盘、阿里云盘）本机直接跳转 App 授权与扫码登录、百度带提取码分享播放失败、选集详情页失效备用分享提示刷屏与夸克目录误报、全站并发搜索多线路读取失败，以及设置页底部 Dock 上层高遮罩遮挡问题。
 
@@ -24,11 +24,11 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.20-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.20-ios-unsigned.ipa`），SHA-256：`dc74c75793438807d1e4959e277d8e3f195c5266fa0d04f12851d48cf51969a9`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.20-source.zip`，SHA-256：`a0cc28dddde75b554d332dd96ed6799279dbafaf79e7aeb6db468350469a17de`。
-- **构建提交**：`ba5e9a0240af0d2b8dd4a770e65430e4ac861a4a`。[多端构建与门禁检查记录（42967305556）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42967305556)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.20-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.20-ios-unsigned.ipa`），SHA-256：`dc74c75793438807d1e4959e277d8e3f195c5266fa0d04f12851d48cf51969a9`。
+- **对应源码包**：`NovaBox-ios-v0.5.20-source.zip`，SHA-256：`a0cc28dddde75b554d332dd96ed6799279dbafaf79e7aeb6db468350469a17de`。
+- **构建提交**：`ba5e9a0240af0d2b8dd4a770e65430e4ac861a4a`。[多端构建与门禁检查记录（42967305556）](https://github.com/Pilipala9919/NovaBox/actions/runs/42967305556)。
 
 ## 验证范围与已知限制
 
 - 通过公共内容守卫检查、Python / JS / CatPaw 运行时检查、iOS 原生壳层注入幂等测试及全部 `658` 项 Flutter 自动化测试（覆盖阿里 GBK `bizExt` 解码、百度与阿里本机跳转会话交换、夸克/UC 手机与平板协议路由及设置页视口布局）。
-- 未签名 IPA（`MarcoMovie-0.5.20-ios-unsigned.ipa` 及兼容别名 `MarcoMovie-0.5.20-ios-iphone-ipad-unsigned.ipa`）支持巨魔（TrollStore）覆盖安装或自签工具签名安装；自动化测试不代表已使用用户私人真实账号对全部第三方网盘客户端完成实机验收。
+- 未签名 IPA（`NovaBox-0.5.20-ios-unsigned.ipa` 及兼容别名 `NovaBox-0.5.20-ios-iphone-ipad-unsigned.ipa`）支持巨魔（TrollStore）覆盖安装或自签工具签名安装；自动化测试不代表已使用用户私人真实账号对全部第三方网盘客户端完成实机验收。

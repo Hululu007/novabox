@@ -417,14 +417,14 @@ final class NetdiskConfigWebServer implements Closeable {
                                 + escapeHtml(note)
                                 + "</p>";
         return "<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-                + "<title>Marco Movie 网盘配置中心</title>"
+                + "<title>NovaBox 网盘配置中心</title>"
                 + "<style>body{margin:0;background:#101216;color:#f5f5f7;font:15px system-ui;padding:22px}"
                 + "main{max-width:560px;margin:0 auto}h1{font-size:24px;margin:0 0 8px}p.sub{color:#9aa3b2;margin:0 0 16px}"
                 + "label{display:block;font-weight:600;margin:14px 0 6px}span.st{font-weight:400;font-size:12px;color:#5ac8fa;margin-left:6px}"
                 + "textarea,input{box-sizing:border-box;width:100%;border:1px solid #2a303c;border-radius:12px;background:#1a1e26;color:#fff;padding:11px;font:inherit}"
                 + "textarea{min-height:68px;resize:vertical}button{margin-top:18px;width:100%;border:0;border-radius:14px;padding:14px;background:#34c759;color:#0a120c;font-weight:700;font-size:16px}"
                 + ".note{padding:11px 13px;border-radius:12px;margin:12px 0}.note.ok{background:#123821;color:#8ff0a4}.note.err{background:#3d1619;color:#ff9b9b}</style>"
-                + "<main><h1>Marco Movie 网盘配置中心</h1>"
+                + "<main><h1>NovaBox 网盘配置中心</h1>"
                 + "<p class=sub>提交后将同步至本机「我的云盘」与已识别订阅配置中心；留空项不会覆盖已有有效账号。</p>"
                 + noteHtml
                 + "<form method=post action='"

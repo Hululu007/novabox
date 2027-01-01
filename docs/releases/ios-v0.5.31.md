@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.31
+# NovaBox iOS / iPadOS 0.5.31
 
 发布日期：2026-11-15。应用版本：`0.5.31`（构建号 `81`），最低系统要求：iOS / iPadOS 14.0。本次更新围绕 4K 网盘原画播放、玩偶系 / 四盘聚合源检索与前后台挂起恢复进行深度架构升级，带来 6 路并发分片回环代理、同站死链自动回捞与 CatPaw / DRPY 本机引擎自愈能力。
 
@@ -11,9 +11,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.31-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.31-ios-unsigned.ipa`），SHA-256：`41b5c56167b64a672c965d19ede77837378a70cbbf51c06642f887e9fa154156`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.31-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
-- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43729927928)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.31-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.31-ios-unsigned.ipa`），SHA-256：`41b5c56167b64a672c965d19ede77837378a70cbbf51c06642f887e9fa154156`。
+- **对应源码包**：`NovaBox-ios-v0.5.31-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
+- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/NovaBox/actions/runs/43729927928)。
 
 ## 验证范围与已知限制
 

@@ -1,7 +1,7 @@
 # Android Node runtime packaging
 
 The default Android download in `scripts/prepare_catpaw_runtime.py` is the
-[reviewed API 23 / 16 KB runtime r1](https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-node-v18.20.4-api23-16kb-r1).
+[reviewed API 23 / 16 KB runtime r1](https://github.com/Pilipala9919/NovaBox/releases/tag/android-node-v18.20.4-api23-16kb-r1).
 Its SHA-256 is `e259f5ad4f31291ee5207bd7f90f9cb7e7519e4b31fac34ea6c31d55dabf69cc`.
 The release contains the immutable runtime, build recipe, provenance and license
 notices. It is a developer dependency, not an app installer or app version update.
@@ -84,11 +84,11 @@ After candidate verification, publish the immutable runtime ZIP and SHA sidecar
 as a runtime asset and set the fixed Android URL and digest in the existing
 `ASSETS` table. This is separate from application versioning and app publication.
 
-At commit `800383c`, [candidate run 42438558410](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42438558410)
+At commit `800383c`, [candidate run 42438558410](https://github.com/Pilipala9919/NovaBox/actions/runs/42438558410)
 passed independent verification of the runtime ZIP, both full APKs and their
 legacy-name aliases. Every 64-bit library in the phone APK passed ELF and ZIP
 alignment. The TV APK is ARMv7-only and makes no 64-bit capability claim.
-[Source execution run 42438585956](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42438585956),
+[Source execution run 42438585956](https://github.com/Pilipala9919/NovaBox/actions/runs/42438585956),
 at `ffbbfaf`, passed 48 checked assertions across the four emulator configurations
 above. It exercised real Node/JNI, DRPY and CatPaw import/worker/reopen behavior;
 it did not download media or establish physical-device playback.
@@ -111,7 +111,7 @@ download and verify its actual published default, after which the same independe
 APK checks compare the result with the original reviewed libraries. Keep that run
 separate from candidate-mode evidence when recording a default-pin promotion.
 
-At `b9b5444`, [pinned-default run 42440520903](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42440520903)
+At `b9b5444`, [pinned-default run 42440520903](https://github.com/Pilipala9919/NovaBox/actions/runs/42440520903)
 passed using `runtime_source=pinned`. The downloaded Actions archive was checked
 against its published digest, and local APK verification reproduced the CI report.
 The runtime archive matches the published `e259f5ad...f69cc` pin. Every 64-bit

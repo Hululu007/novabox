@@ -20,9 +20,9 @@ class MirrorTests(unittest.TestCase):
         self.data = {}
         source = io.BytesIO()
         with zipfile.ZipFile(source, 'w') as z:
-            z.writestr('MarcoMovie-0.4.12/LICENSE', 'GPL-3.0-only')
-            z.writestr('MarcoMovie-0.4.12/NOTICE', 'Pilipala')
-        for name, body in [('MarcoMovie-0.4.12-preview.apk', b'apk fixture'), ('MarcoMovie-0.4.12-source.zip', source.getvalue())]:
+            z.writestr('NovaBox-0.4.12/LICENSE', 'GPL-3.0-only')
+            z.writestr('NovaBox-0.4.12/NOTICE', 'Pilipala')
+        for name, body in [('NovaBox-0.4.12-preview.apk', b'apk fixture'), ('NovaBox-0.4.12-source.zip', source.getvalue())]:
             url = f'https://github.com/{m.REPO}/releases/download/v0.4.12-preview/{name}'
             sha = hashlib.sha256(body).hexdigest()
             for suffix, payload in [('', body), ('.sha256', (sha + '  ' + name).encode())]:
@@ -52,7 +52,7 @@ class MirrorTests(unittest.TestCase):
         unrelated.write_text('Marco TV')
         feed = self.sync()
         self.assertEqual(feed['versionCode'], 25)
-        self.assertEqual(feed['url'], m.BASE+'MarcoMovie-0.4.12-preview.apk')
+        self.assertEqual(feed['url'], m.BASE+'NovaBox-0.4.12-preview.apk')
         self.assertEqual(json.loads((self.out/'updates/preview.json').read_text(encoding='utf-8')), feed)
         self.assertIn('&lt;script&gt;', (self.out/'index.html').read_text(encoding='utf-8'))
         self.assertEqual(unrelated.read_text(), 'Marco TV')
@@ -61,7 +61,7 @@ class MirrorTests(unittest.TestCase):
     def test_wrong_release_checksum_leaves_feed_unchanged(self):
         self.sync()
         before = (self.out/'updates/preview.json').read_bytes()
-        name='MarcoMovie-0.4.12-preview.apk'
+        name='NovaBox-0.4.12-preview.apk'
         (self.out/name).write_bytes(b'bad')
         with self.assertRaises(ValueError): self.sync()
         self.assertEqual((self.out/'updates/preview.json').read_bytes(), before)
@@ -92,7 +92,7 @@ class MirrorTests(unittest.TestCase):
         with self.assertRaises(ValueError): m.apk_identity(source.getvalue())
 
     def test_large_tv_package_is_verified_and_linked_from_both_download_and_feed(self):
-        name='MarcoMovie-0.4.12-preview.apk'
+        name='NovaBox-0.4.12-preview.apk'
         self.release['assets']=[a for a in self.release['assets'] if a['name'] not in (name,name+'.sha256')]
         self.add_asset(name,b'large apk fixture' * (m.LIMIT//17+2))
         feed=self.sync()
@@ -108,7 +108,7 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(json.loads((self.out/'updates/stable.json').read_text(encoding='utf8')),feed)
 
     def test_large_mobile_hero_link_matches_update_feed(self):
-        name='MarcoMovie-0.4.12-mobile.apk';self.add_asset(name,b'mobile fixture')
+        name='NovaBox-0.4.12-mobile.apk';self.add_asset(name,b'mobile fixture')
         next(a for a in self.release['assets'] if a['name']==name)['size']=m.LIMIT+1
         feed=self.sync()
         page=(self.out/'index.html').read_text(encoding='utf8')
@@ -125,29 +125,29 @@ class MirrorTests(unittest.TestCase):
             self.data[url+suffix] = payload
 
     def test_platform_packages_mirrored_when_published(self):
-        self.add_asset('MarcoMovie-0.4.12-windows-x64.zip', b'windows fixture')
-        self.add_asset('MarcoMovie-0.4.12-ios-unsigned.ipa', b'ios fixture')
+        self.add_asset('NovaBox-0.4.12-windows-x64.zip', b'windows fixture')
+        self.add_asset('NovaBox-0.4.12-ios-unsigned.ipa', b'ios fixture')
         self.sync()
-        self.assertEqual((self.out/'MarcoMovie-0.4.12-windows-x64.zip').read_bytes(), b'windows fixture')
-        self.assertTrue((self.out/'MarcoMovie-0.4.12-ios-unsigned.ipa.sha256').exists())
-        self.assertFalse((self.out/'MarcoMovie-0.4.12-macos.zip').exists())
+        self.assertEqual((self.out/'NovaBox-0.4.12-windows-x64.zip').read_bytes(), b'windows fixture')
+        self.assertTrue((self.out/'NovaBox-0.4.12-ios-unsigned.ipa.sha256').exists())
+        self.assertFalse((self.out/'NovaBox-0.4.12-macos.zip').exists())
         page = (self.out/'index.html').read_text(encoding='utf-8')
-        self.assertIn('MarcoMovie-0.4.12-windows-x64.zip', page)
+        self.assertIn('NovaBox-0.4.12-windows-x64.zip', page)
         self.assertIn('其他平台', page)
 
     def test_platform_package_without_checksum_rejected(self):
-        self.add_asset('MarcoMovie-0.4.12-macos.zip', b'mac fixture', checksum=False)
+        self.add_asset('NovaBox-0.4.12-macos.zip', b'mac fixture', checksum=False)
         with self.assertRaises(ValueError): self.sync()
         self.assertFalse(self.out.exists())
 
     def test_large_platform_package_links_github_not_copied(self):
-        self.add_asset('MarcoMovie-0.4.12-windows-x64.zip', b'windows fixture')
-        big = [a for a in self.release['assets'] if a['name'] == 'MarcoMovie-0.4.12-windows-x64.zip'][0]
+        self.add_asset('NovaBox-0.4.12-windows-x64.zip', b'windows fixture')
+        big = [a for a in self.release['assets'] if a['name'] == 'NovaBox-0.4.12-windows-x64.zip'][0]
         big['size'] = m.LIMIT + 1
         self.sync()
-        self.assertFalse((self.out/'MarcoMovie-0.4.12-windows-x64.zip').exists())
+        self.assertFalse((self.out/'NovaBox-0.4.12-windows-x64.zip').exists())
         page = (self.out/'index.html').read_text(encoding='utf-8')
-        self.assertIn(f'https://github.com/{m.REPO}/releases/download/v0.4.12-preview/MarcoMovie-0.4.12-windows-x64.zip', page)
+        self.assertIn(f'https://github.com/{m.REPO}/releases/download/v0.4.12-preview/NovaBox-0.4.12-windows-x64.zip', page)
 
     def test_without_platform_packages_links_release_page(self):
         self.sync()

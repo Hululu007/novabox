@@ -221,7 +221,7 @@ final class CastService implements Closeable {
         this.deviceUuid = normalizeUuid(uuid);
         this.friendlyName =
                 friendlyName == null || friendlyName.trim().isEmpty()
-                        ? "Marco Movie 电视投屏"
+                        ? "NovaBox 电视投屏"
                         : friendlyName.trim();
         this.lanIp = lanIp == null ? "" : lanIp.trim();
         this.bridge = bridge;
@@ -447,7 +447,7 @@ final class CastService implements Closeable {
                             + "LOCATION: "
                             + location
                             + "\r\n"
-                            + "SERVER: Android/12 UPnP/1.0 MarcoMovie/1.0\r\n"
+                            + "SERVER: Android/12 UPnP/1.0 NovaBox/1.0\r\n"
                             + "ST: "
                             + pair[0]
                             + "\r\n"
@@ -522,7 +522,7 @@ final class CastService implements Closeable {
                         + "NTS: "
                         + nts
                         + "\r\n"
-                        + "SERVER: Android/12 UPnP/1.0 MarcoMovie/1.0\r\n"
+                        + "SERVER: Android/12 UPnP/1.0 NovaBox/1.0\r\n"
                         + "USN: "
                         + usn
                         + "\r\n"
@@ -1447,9 +1447,9 @@ final class CastService implements Closeable {
                 + "<friendlyName>"
                 + escName
                 + "</friendlyName>"
-                + "<manufacturer>Marco Movie</manufacturer>"
-                + "<modelDescription>Marco Movie Wireless Cast Renderer</modelDescription>"
-                + "<modelName>Marco Movie TV</modelName>"
+                + "<manufacturer>NovaBox</manufacturer>"
+                + "<modelDescription>NovaBox Wireless Cast Renderer</modelDescription>"
+                + "<modelName>NovaBox TV</modelName>"
                 + "<modelNumber>1.0</modelNumber>"
                 + "<UDN>uuid:"
                 + escUuid
@@ -1797,7 +1797,7 @@ final class CastService implements Closeable {
         head.append("Content-Length: ").append(bytes.length).append("\r\n");
         head.append("Cache-Control: no-store\r\n");
         head.append("X-Content-Type-Options: nosniff\r\n");
-        head.append("Server: Android/12 UPnP/1.0 MarcoMovie/1.0\r\n");
+        head.append("Server: Android/12 UPnP/1.0 NovaBox/1.0\r\n");
         if (extraHeaders != null) {
             for (Map.Entry<String, String> e : extraHeaders.entrySet()) {
                 head.append(e.getKey()).append(": ").append(e.getValue()).append("\r\n");
@@ -1886,7 +1886,7 @@ final class CastService implements Closeable {
             uuid = UUID.randomUUID().toString();
             a.prefs.edit().putString(Prefs.CAST_DEVICE_UUID, uuid).apply();
         }
-        String defaultName = "Marco Movie 电视端";
+        String defaultName = "NovaBox 电视端";
         String name = a.prefs.getString(Prefs.CAST_DEVICE_NAME, defaultName);
         if (name == null || name.trim().isEmpty()) name = defaultName;
 

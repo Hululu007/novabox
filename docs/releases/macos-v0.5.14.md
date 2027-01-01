@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.5.14
+# NovaBox macOS 0.5.14
 
 发布日期：2026-11-12。应用版本：`0.5.14`（构建号 `64`）。本次更新正式上线全平台互通的 **`marco-movie-sync` v2 多端网络同步**（支持用户自配 WebDAV 自动云同步与局域网点对点双向直连同步），并包含此前合入的 21 套 `Guard` 纯数据插件适配、`XBPQ` / `XYQ` / `XPath` 规则引擎、选集页秒开提速及真实豆瓣 / 烂番茄评分胶囊恢复。
 
@@ -10,9 +10,9 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包（Apple Silicon / Intel）**：`MarcoMovie-0.5.14-macos-desktop.zip`（更新兼容别名 `MarcoMovie-0.5.14-macos.zip`），SHA-256：`f74b08e03c28eea74abbf885ebd32feb93705bda5e9e4e49f80bac199f6d9364`。
-- **对应源码包**：`MarcoMovie-macos-v0.5.14-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43147174023)。
+- **macOS 桌面应用包（Apple Silicon / Intel）**：`NovaBox-0.5.14-macos-desktop.zip`（更新兼容别名 `NovaBox-0.5.14-macos.zip`），SHA-256：`f74b08e03c28eea74abbf885ebd32feb93705bda5e9e4e49f80bac199f6d9364`。
+- **对应源码包**：`NovaBox-macos-v0.5.14-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
 
 ## 验证范围与已知限制
 

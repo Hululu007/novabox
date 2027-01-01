@@ -3,7 +3,7 @@
 - 发布平台：Android 手机 / 平板（`android-mobile`）
 - 版本：`0.5.13`（`versionCode 63`）
 - 发布日期：2026-11-09
-- 安装包：`MarcoMovie-0.5.13-android-mobile.apk`（兼容旧名：`MarcoMovie-0.5.13-mobile.apk`）
+- 安装包：`NovaBox-0.5.13-android-mobile.apk`（兼容旧名：`NovaBox-0.5.13-mobile.apk`）
 
 ## 本次优化与修复
 

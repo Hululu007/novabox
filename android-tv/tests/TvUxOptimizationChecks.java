@@ -1374,7 +1374,7 @@ public final class TvUxOptimizationChecks {
                                     "<!-- crash-fingerprint: " + loaded.get(0).fingerprint + " -->")
                             && md.contains("MiTV_TEST")
                             && ghUrl.startsWith(
-                                    "https://github.com/Pilipala9919/MarcoMovie/issues/new?labels="),
+                                    "https://github.com/Pilipala9919/NovaBox/issues/new?labels="),
                     "CrashReportStore generates fingerprinted GitHub Issue Markdown and pre-filled"
                             + " URL");
 
@@ -1387,7 +1387,7 @@ public final class TvUxOptimizationChecks {
                                     new CrashReportUploader.Response(
                                             200,
                                             "{\"ok\":true,\"issue_number\":128,"
-                                                    + "\"issue_url\":\"https://github.com/Pilipala9919/MarcoMovie/issues/128\"}"));
+                                                    + "\"issue_url\":\"https://github.com/Pilipala9919/NovaBox/issues/128\"}"));
             check(
                     okRes.ok && okRes.issueNumber == 128 && okRes.issueUrl.endsWith("/issues/128"),
                     "CrashReportUploader parses GitHub Issue relay success with issue number &"
@@ -1423,10 +1423,10 @@ public final class TvUxOptimizationChecks {
                 check(
                         htmlResp.startsWith("HTTP/1.1 200")
                                 && htmlResp.contains(
-                                        "github.com/Pilipala9919/MarcoMovie/issues/new")
+                                        "github.com/Pilipala9919/NovaBox/issues/new")
                                 && htmlResp.contains("复制完整日志")
                                 && txtResp.startsWith("HTTP/1.1 200")
-                                && txtResp.contains("MarcoMovie-crash-report.txt")
+                                && txtResp.contains("NovaBox-crash-report.txt")
                                 && txtResp.contains(loaded.get(0).fingerprint)
                                 && badHost.startsWith("HTTP/1.1 403"),
                         "CrashReportShareServer serves token-scoped HTML & .txt download and"
@@ -2124,11 +2124,11 @@ public final class TvUxOptimizationChecks {
 
         // 3. Exported APK filename sanitization for local Download fallback
         check(
-                "MarcoMovie-0.6.0-android-tv.apk"
+                "NovaBox-0.6.0-android-tv.apk"
                                 .equals(UpdateScreen.exportApkFileName("0.6.0", true))
-                        && "MarcoMovie-0.5.27-android-mobile.apk"
+                        && "NovaBox-0.5.27-android-mobile.apk"
                                 .equals(UpdateScreen.exportApkFileName("0.5.27", false))
-                        && "MarcoMovie-0.6.0-android-tv.apk"
+                        && "NovaBox-0.6.0-android-tv.apk"
                                 .equals(UpdateScreen.exportApkFileName("../0.6.0", true)),
                 "UpdateScreen sanitizes exported APK filename cleanly for Download directory"
                         + " fallback");

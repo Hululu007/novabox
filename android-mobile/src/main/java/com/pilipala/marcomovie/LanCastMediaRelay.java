@@ -388,7 +388,7 @@ final class LanCastMediaRelay implements Closeable {
                 return true;
             }
             if ("user-agent".equals(k)) {
-                if (!v.startsWith("MarcoMovie") && !v.startsWith("Dalvik/")) {
+                if (!v.startsWith("NovaBox") && !v.startsWith("Dalvik/")) {
                     return true;
                 }
                 continue;

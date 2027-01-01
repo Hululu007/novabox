@@ -1112,7 +1112,7 @@ final class TvEpisodeMetadata {
                             + "?type="
                             + type
                             + "&responseGroup=small&max_results=6";
-            String body = fetchJsonText(url, "MarcoMovie-AndroidTV/1.0 (episode metadata)");
+            String body = fetchJsonText(url, "NovaBox-AndroidTV/1.0 (episode metadata)");
             if (body == null || !body.trim().startsWith("{")) continue;
             JSONObject root = new JSONObject(body);
             JSONArray list = root.optJSONArray("list");
@@ -1159,7 +1159,7 @@ final class TvEpisodeMetadata {
                 "https://api.bgm.tv/v0/episodes?subject_id="
                         + URLEncoder.encode(subjectId, "UTF-8")
                         + "&type=0&limit=100";
-        String body = fetchJsonText(url, "MarcoMovie-AndroidTV/1.0 (episode metadata)");
+        String body = fetchJsonText(url, "NovaBox-AndroidTV/1.0 (episode metadata)");
         if (body == null || !body.trim().startsWith("{")) return null;
         JSONObject root = new JSONObject(body);
         JSONArray data = root.optJSONArray("data");

@@ -1,4 +1,4 @@
-# Marco Movie 三端统一 AI 内测口令协议（Windows / iOS / Android 移动端）
+# NovaBox 三端统一 AI 内测口令协议（Windows / iOS / Android 移动端）
 
 ## 1. 统一标准与唯一密钥
 

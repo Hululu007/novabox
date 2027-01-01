@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.21
+# NovaBox Android 手机 / 平板 0.5.21
 
 发布日期：2026-11-12。版本代码：`80`。本次更新为 Android 手机与平板端正式接入全平台互通的 **`marco-movie-sync` v2 多端网络同步**，与 Android 电视、Android Lite、iOS / iPadOS、Windows 及 macOS 无缝互通观看进度、收藏列表与可选公开订阅源配置。
 
@@ -10,10 +10,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（ARM64 + ARMv7 双架构）**：`MarcoMovie-0.5.21-android-mobile.apk`（更新兼容别名 `MarcoMovie-0.5.21-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.21-android-mobile.apk`（更新兼容别名 `NovaBox-0.5.21-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`d52ec57cce6ae6874264c8f35575501ec26542aa3db49c032ca148ac402aa164`。
-- **对应源码包**：`MarcoMovie-android-mobile-v0.5.21-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43147174023)。
+- **对应源码包**：`NovaBox-android-mobile-v0.5.21-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
 
 ## 验证范围与限制
 

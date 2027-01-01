@@ -65,7 +65,7 @@ def windows_installer_script(version, setup_base, isl_rel_path=r'installer\Chine
     """Render the single installer template used by packaging and its preflight."""
     if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?', version):
         raise ValueError('Invalid package version')
-    if setup_base != f'MarcoMovie-{version}-windows-setup':
+    if setup_base != f'NovaBox-{version}-windows-setup':
         raise ValueError('Installer filename must match its version')
     template = Path(__file__).with_name('windows_installer.iss').read_text(encoding='utf-8')
     values = {
@@ -111,7 +111,7 @@ def rebuild_windows_setup_if_runner_present(folder, version, iscc_path=None):
     isl_build = flutter_dir / 'installer' / 'ChineseSimplified.build.isl'
     isl_build.write_text(filtered_isl, encoding='utf-8-sig')
 
-    setup_base = f'MarcoMovie-{version}-windows-setup'
+    setup_base = f'NovaBox-{version}-windows-setup'
     setup_path = folder / f'{setup_base}.exe'
     iss_path = flutter_dir / 'installer.iss'
     iss_path.write_text(windows_installer_script(version, setup_base), encoding='utf-8-sig')
@@ -125,7 +125,7 @@ def rebuild_windows_setup_if_runner_present(folder, version, iscc_path=None):
         f'{digest}  {setup_path.name}\n',
         encoding='ascii',
     )
-    alias_path = folder / f'MarcoMovie-{version}-{ALIASES["windows-setup.exe"]}'
+    alias_path = folder / f'NovaBox-{version}-{ALIASES["windows-setup.exe"]}'
     if alias_path.exists():
         alias_path.unlink()
     return True
@@ -139,11 +139,11 @@ def clear_names(folder, version, platform):
     folder = Path(folder)
     planned = []
     for old in PLATFORMS[platform]:
-        source = folder / f'MarcoMovie-{version}-{old}'
+        source = folder / f'NovaBox-{version}-{old}'
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         if source.stat().st_size == 0 or source.with_name(source.name + '.sha256').read_text().split()[0] != digest:
             raise ValueError('Original package checksum mismatch')
-        target = folder / f'MarcoMovie-{version}-{ALIASES[old]}'
+        target = folder / f'NovaBox-{version}-{ALIASES[old]}'
         if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
             raise ValueError('Refusing to overwrite a different named package')
         planned.append((source, target, digest))

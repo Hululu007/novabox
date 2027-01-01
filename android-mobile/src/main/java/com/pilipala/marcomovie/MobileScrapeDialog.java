@@ -322,7 +322,7 @@ final class MobileScrapeDialog {
         Request.Builder request =
                 new Request.Builder()
                         .url(url)
-                        .header("User-Agent", douban ? Cms.USER_AGENT : "MarcoMovie/Android");
+                        .header("User-Agent", douban ? Cms.USER_AGENT : "NovaBox/Android");
         if (douban) request.header("Referer", "https://m.douban.com/");
         try (Response response = HTTP.newCall(request.build()).execute()) {
             if (response.isSuccessful() && response.body() != null)
@@ -683,7 +683,7 @@ final class MobileScrapeDialog {
         Request.Builder request =
                 new Request.Builder()
                         .url(url)
-                        .header("User-Agent", douban ? Cms.USER_AGENT : "MarcoMovie/Android");
+                        .header("User-Agent", douban ? Cms.USER_AGENT : "NovaBox/Android");
         if (douban) request.header("Referer", "https://m.douban.com/");
         okhttp3.Call call = HTTP.newCall(request.build());
         final Runnable cancelHook = call::cancel;

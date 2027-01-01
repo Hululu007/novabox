@@ -1,4 +1,4 @@
-# Marco Movie Android Lite 0.5.4
+# NovaBox Android Lite 0.5.4
 
 发布日期：2026-11-12。应用版本：`0.5.4`（versionCode `54`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存），本次更新同步接入全平台互通的 **`marco-movie-sync` v2 多端网络同步**。
 
@@ -14,10 +14,10 @@
 
 ## 包信息与构建记录
 
-- **安装包**：`MarcoMovie-0.5.4-android-lite.apk`（更新兼容别名 `MarcoMovie-0.5.4-lite.apk`），官方正式签名。
+- **安装包**：`NovaBox-0.5.4-android-lite.apk`（更新兼容别名 `NovaBox-0.5.4-lite.apk`），官方正式签名。
 - **SHA-256**：`a83807940add47514e3a9cef2d51648588dd5cb4fae72fc16b0fb2e7f4aae8ae`。
-- **对应源码包**：`MarcoMovie-android-lite-v0.5.4-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43147174023)。
+- **对应源码包**：`NovaBox-android-lite-v0.5.4-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
 
 ## 验证范围与限制
 

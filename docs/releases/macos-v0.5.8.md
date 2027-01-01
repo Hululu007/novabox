@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.5.8
+# NovaBox macOS 0.5.8
 
 发布日期：2026-11-10。各平台独立推进版本。
 
@@ -22,4 +22,4 @@ macOS 原生 Release 构建通过；包内主程序架构为 `x86_64, arm64`，�
 
 构建提交：`f888769f7e24f2015414bcb17346181465b7c286`。
 
-[构建与检查记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42800286093)。
+[构建与检查记录](https://github.com/Pilipala9919/NovaBox/actions/runs/42800286093)。

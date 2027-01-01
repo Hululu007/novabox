@@ -1,7 +1,7 @@
-Marco Movie - Media playback dependency licenses and notices
+NovaBox - Media playback dependency licenses and notices
 
 Pinned Media3 runtime dependencies, generated 2026-10-26.
-These libraries are distributed unmodified; the Marco Movie adapter is independent.
+These libraries are distributed unmodified; the NovaBox adapter is independent.
 
 Attribution:
 AndroidX / Media3: The Android Open Source Project and respective source contributors.

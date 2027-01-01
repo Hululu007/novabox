@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.5.24
+# NovaBox Windows 0.5.24
 
 发布日期：2026-11-17。应用版本：`0.5.24`（构建号 `74`）。本次更新延续柔光背景桌面界面与完整本地用户数据兼容，集中修复中文输入法搜索回车误触、播放器鼠标微小抖动频繁唤醒控制栏及网盘伪装 `.mp3` 视频黑屏问题，并新增 WebDAV 仅同步订阅源模式与 JSON 备份文件直接读写能力。
 
@@ -11,10 +11,10 @@
 
 ## 包信息与构建记录
 
-- **Windows 64 位安装版**：`MarcoMovie-0.5.24-windows-x64-setup.exe`（更新兼容别名 `MarcoMovie-0.5.24-windows-setup.exe`），SHA-256：`bc402a2617c931a1677572df1df08586e7b7b8bce8d9b1a7bbcd50b837176e08`。
-- **Windows 64 位绿色便携版**：`MarcoMovie-0.5.24-windows-x64-portable.zip`（兼容别名 `MarcoMovie-0.5.24-windows-x64.zip`），SHA-256：`5b680ca3247d18560b128ab8bc87055b4b514285261b01eabf5fb32c7f45859e`。
-- **对应源码包**：`MarcoMovie-windows-v0.5.24-source.zip`，SHA-256：`780e4e526e697ca0f5f69fb39a51620a53fa9a4ad6eda220f6f7ff151acfc965`。
-- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44020396179)。
+- **Windows 64 位安装版**：`NovaBox-0.5.24-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.24-windows-setup.exe`），SHA-256：`bc402a2617c931a1677572df1df08586e7b7b8bce8d9b1a7bbcd50b837176e08`。
+- **Windows 64 位绿色便携版**：`NovaBox-0.5.24-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.24-windows-x64.zip`），SHA-256：`5b680ca3247d18560b128ab8bc87055b4b514285261b01eabf5fb32c7f45859e`。
+- **对应源码包**：`NovaBox-windows-v0.5.24-source.zip`，SHA-256：`780e4e526e697ca0f5f69fb39a51620a53fa9a4ad6eda220f6f7ff151acfc965`。
+- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/Pilipala9919/NovaBox/actions/runs/44020396179)。
 
 ## 验证范围与已知限制
 

@@ -9,7 +9,7 @@
 // IPT-PQ-C2 -> LMS_PQ -> linear LMS -> linear BT.2020, and re-encodes with SMPTE ST 2084 PQ
 // OETF so downstream mpv performs native single-pass PQ -> BT.2390 -> BT.709 sRGB tone-mapping.
 
-//!DESC MarcoMovie-DolbyVision-P5-ForceIPT-PQ
+//!DESC NovaBox-DolbyVision-P5-ForceIPT-PQ
 //!HOOK MAIN
 //!BIND HOOKED
 

@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.7.21
+# NovaBox Android 手机 / 平板 0.7.21
 
 适用于 Android 6 及以上，版本代码 121。本次更新仅面向 Android 手机和平板；不更改电视端或其他平台。
 

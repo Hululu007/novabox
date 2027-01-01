@@ -297,7 +297,7 @@ final class PhoneConfigDialog {
                             if (cm != null) {
                                 cm.setPrimaryClip(
                                         android.content.ClipData.newPlainText(
-                                                "Marco Movie 局域网同步", address));
+                                                "NovaBox 局域网同步", address));
                                 a.toast("已复制局域网同步地址");
                             }
                         });

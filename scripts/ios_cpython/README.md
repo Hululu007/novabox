@@ -1,7 +1,7 @@
 # Experimental iOS CPython probe
 
 This directory is an independent, disposable native test application. It does not
-change Marco Movie's existing runtime, application package, source routing or UI.
+change NovaBox's existing runtime, application package, source routing or UI.
 It contains no real subscription, account, external media or imported plugin code.
 
 ## Locked inputs
@@ -67,7 +67,7 @@ make a device app installable. In the existing `ios-runtime.yml` workflow, manua
 select `experiment: cpython` to run the independent experimental job. The default
 `native` selection preserves the existing engine validation. Push events never run
 the CPython job; the two experiment modes have separate concurrency groups. No
-Marco Movie application is built or released by this experimental job.
+NovaBox application is built or released by this experimental job.
 The `probe_arch` choice defaults to `both`; `arm64` or `x86_64` runs only the
 selected experimental architecture when investigating a failure. Final acceptance
 still requires both architectures, and the native-engine job ignores this choice.

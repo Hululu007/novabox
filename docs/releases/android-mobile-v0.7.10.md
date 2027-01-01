@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.7.10
+# NovaBox Android 手机 / 平板 0.7.10
 
 适用于 Android 6 及以上的手机和平板，版本代码为 110。已安装 0.7.9 的用户可直接覆盖升级。
 

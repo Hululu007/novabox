@@ -12,7 +12,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Automatic GitHub Issue crash-report submitter via the official Marco Movie HTTPS relay endpoint.
+ * Automatic GitHub Issue crash-report submitter via the official NovaBox HTTPS relay endpoint.
  *
  * <p>No GitHub token is ever bundled inside the APK. When the relay endpoint succeeds, it creates
  * or comments on a GitHub Issue in {@link CrashReportStore#GITHUB_REPO} and returns the issue
@@ -159,7 +159,7 @@ final class CrashReportUploader {
             conn.setInstanceFollowRedirects(false);
             conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             conn.setRequestProperty("Accept", "application/json");
-            conn.setRequestProperty("User-Agent", "MarcoMovie-CrashReporter/1.0");
+            conn.setRequestProperty("User-Agent", "NovaBox-CrashReporter/1.0");
             conn.setFixedLengthStreamingMode(jsonBody.length);
             try (OutputStream out = conn.getOutputStream()) {
                 out.write(jsonBody);

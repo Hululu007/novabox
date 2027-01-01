@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.7.6
+# NovaBox Android 电视 / 盒子 0.7.6
 
 版本代码 118，已有电视版用户可覆盖升级。
 

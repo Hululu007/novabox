@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.9.4（构建号 132）
+# NovaBox iOS / iPadOS 0.9.4（构建号 132）
 
 发布日期：2026-12-27。
 
@@ -28,11 +28,11 @@
 
 | 文件 | 适用范围 | SHA-256 |
 |---|---|---|
-| `MarcoMovie-0.9.4-ios-iphone-ipad-unsigned.ipa` | iOS 15 及以上，iPhone 和 iPad 推荐 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |
-| `MarcoMovie-0.9.4-ios-unsigned.ipa` | 同一主包的兼容文件名 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |
-| `MarcoMovie-0.9.4-ios14-unsigned.ipa` | iOS 14 兼容包 | `fe3d59bb51c0b868c5bc7d8f837d76f548e2d55841b521acf6bef381a8a10773` |
-| `MarcoMovie-ios-v0.9.4-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
+| `NovaBox-0.9.4-ios-iphone-ipad-unsigned.ipa` | iOS 15 及以上，iPhone 和 iPad 推荐 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |
+| `NovaBox-0.9.4-ios-unsigned.ipa` | 同一主包的兼容文件名 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |
+| `NovaBox-0.9.4-ios14-unsigned.ipa` | iOS 14 兼容包 | `fe3d59bb51c0b868c5bc7d8f837d76f548e2d55841b521acf6bef381a8a10773` |
+| `NovaBox-ios-v0.9.4-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
 
 ## 验证范围
 
-[构建提交 9829fb35](https://github.com/Pilipala9919/MarcoMovie/commit/9829fb3594913c2c6ea3c425a7916cf8d7c30d16) 的 [GitHub Actions 检查](https://github.com/Pilipala9919/MarcoMovie/actions/runs/52118340643) 覆盖工程与打包测试、Swift 核心测试、iPhone 和 iPad 横竖屏模拟器回归、两种 IPA 构建和验包。模拟器无法完整验证真机硬解色彩、滚动帧率和重力感应效果。
+[构建提交 9829fb35](https://github.com/Pilipala9919/NovaBox/commit/9829fb3594913c2c6ea3c425a7916cf8d7c30d16) 的 [GitHub Actions 检查](https://github.com/Pilipala9919/NovaBox/actions/runs/52118340643) 覆盖工程与打包测试、Swift 核心测试、iPhone 和 iPad 横竖屏模拟器回归、两种 IPA 构建和验包。模拟器无法完整验证真机硬解色彩、滚动帧率和重力感应效果。

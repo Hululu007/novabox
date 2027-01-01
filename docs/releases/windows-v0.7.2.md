@@ -1,4 +1,4 @@
-# Marco Movie Windows 0.7.2
+# NovaBox Windows 0.7.2
 
 发布日期：2026-11-26。应用版本 `0.7.2`（构建号 `79`）。本次 Windows x64 专项稳定性与桌面体验升级重点根治正常关闭时的原生访问冲突崩溃（`0xc0000005`）、MPV 开启人声增强后无声、MDK 换集延迟释放纹理跨过窗口销毁边界等核心问题，并同步交付首次启动官方渠道声明、应用内双形态自动更新、窗口位置记忆、跨线路同集保进度与离线下载非阻塞冷启动等多项桌面端优化。
 
@@ -20,10 +20,10 @@
 
 ## 包信息与构建记录
 
-- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.2-windows-x64-setup.exe`（`72209363` B，兼容别名 `MarcoMovie-0.7.2-windows-setup.exe`），SHA-256：`d5e0fdd42556e7594542cc1b00351e486c17a66e76fc495e687ace4e00a76e98`。
-- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.2-windows-x64-portable.zip`（`103492098` B，兼容别名 `MarcoMovie-0.7.2-windows-x64.zip`），SHA-256：`0f8284f262cae12ee2e5d66ee22a809e33d61c65591d04b70c36e19e5a996d2e`。
-- **对应源码包**：`MarcoMovie-windows-v0.7.2-source.zip`（`21901506` B），SHA-256：`5634501ea9af0ba5a2d867850dad51937d3edabf50603e92676af01294e6d88b`。
-- **构建提交与 CI 记录**：主分支发布提交 `e196d53b08a4df0e59028a059a168943df976479`（与云端验证构建提交 `7716fe42fe6201bcd1c57fb2481e73096885c67b` 的 `flutter/`、`shared/`、`scripts/` 与 `README.md` 字节级一致）。[Windows x64 原生构建与全量校验（Job 139966489463 · Run 45835704452）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139966489463) / [公开守卫与跨端离线校验（Job 139963875072）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139963875072)。
+- **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.2-windows-x64-setup.exe`（`72209363` B，兼容别名 `NovaBox-0.7.2-windows-setup.exe`），SHA-256：`d5e0fdd42556e7594542cc1b00351e486c17a66e76fc495e687ace4e00a76e98`。
+- **Windows 64 位绿色便携版**：`NovaBox-0.7.2-windows-x64-portable.zip`（`103492098` B，兼容别名 `NovaBox-0.7.2-windows-x64.zip`），SHA-256：`0f8284f262cae12ee2e5d66ee22a809e33d61c65591d04b70c36e19e5a996d2e`。
+- **对应源码包**：`NovaBox-windows-v0.7.2-source.zip`（`21901506` B），SHA-256：`5634501ea9af0ba5a2d867850dad51937d3edabf50603e92676af01294e6d88b`。
+- **构建提交与 CI 记录**：主分支发布提交 `e196d53b08a4df0e59028a059a168943df976479`（与云端验证构建提交 `7716fe42fe6201bcd1c57fb2481e73096885c67b` 的 `flutter/`、`shared/`、`scripts/` 与 `README.md` 字节级一致）。[Windows x64 原生构建与全量校验（Job 139966489463 · Run 45835704452）](https://github.com/Pilipala9919/NovaBox/actions/runs/45835704452/job/139966489463) / [公开守卫与跨端离线校验（Job 139963875072）](https://github.com/Pilipala9919/NovaBox/actions/runs/45835704452/job/139963875072)。
 
 ## 验证范围与已知限制
 

@@ -207,7 +207,7 @@ final class TvEpisodeMaze {
         conn.setConnectTimeout(2200);
         conn.setReadTimeout(2800);
         conn.setInstanceFollowRedirects(false);
-        conn.setRequestProperty("User-Agent", "MarcoMovie-AndroidTV/1.0 (episode metadata)");
+        conn.setRequestProperty("User-Agent", "NovaBox-AndroidTV/1.0 (episode metadata)");
         conn.setRequestProperty("Accept", "application/json");
         try {
             int status = conn.getResponseCode();

@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.9.3（构建号 131）
+# NovaBox iOS / iPadOS 0.9.3（构建号 131）
 
 发布日期：2026-12-25。
 
@@ -22,21 +22,21 @@
 
 ## 包信息与下载
 
-- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.9.3-ios-iphone-ipad-unsigned.ipa`。
-- iOS 14 选择 `MarcoMovie-0.9.3-ios14-unsigned.ipa`。
+- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `NovaBox-0.9.3-ios-iphone-ipad-unsigned.ipa`。
+- iOS 14 选择 `NovaBox-0.9.3-ios14-unsigned.ipa`。
 
 ## 验证范围
 
 <!-- publish-after: 2026-12-28T17:20:00Z -->
 
-- CI 构建提交：[`a8c10df5`](https://github.com/Pilipala9919/MarcoMovie/commit/a8c10df56c541e93d16463277f99e7ffa2cbffce)
-- CI 全量验证记录：[Run #51815679898](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51815679898)（4/4 全部通过：离线护栏与 50 项 iOS Python 工程及打包测试、429 项 `MarcoIOSCore` Swift 单测 + iPhone / iPad 横竖屏三形态模拟器 38/38 全量实测、Xcode 27 主包构建与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
+- CI 构建提交：[`a8c10df5`](https://github.com/Pilipala9919/NovaBox/commit/a8c10df56c541e93d16463277f99e7ffa2cbffce)
+- CI 全量验证记录：[Run #51815679898](https://github.com/Pilipala9919/NovaBox/actions/runs/51815679898)（4/4 全部通过：离线护栏与 50 项 iOS Python 工程及打包测试、429 项 `MarcoIOSCore` Swift 单测 + iPhone / iPad 横竖屏三形态模拟器 38/38 全量实测、Xcode 27 主包构建与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
 
 ## 文件校验（SHA-256）
 
 | 文件 | 大小 / 说明 | SHA-256 |
 |---|---|---|
-| `MarcoMovie-0.9.3-ios-iphone-ipad-unsigned.ipa` | 68079101（iOS 15.0+ 主包，推荐） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |
-| `MarcoMovie-0.9.3-ios-unsigned.ipa` | 68079101（iOS 15.0+ 主包，同字节兼容文件名） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |
-| `MarcoMovie-0.9.3-ios14-unsigned.ipa` | 70647694（iOS 14.0+ 兼容包） | `bf9578a5d15e29250cd545ac677bbd224c97649527ed2c056af5ff3b76b2a8c9` |
-| `MarcoMovie-ios-v0.9.3-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |
+| `NovaBox-0.9.3-ios-iphone-ipad-unsigned.ipa` | 68079101（iOS 15.0+ 主包，推荐） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |
+| `NovaBox-0.9.3-ios-unsigned.ipa` | 68079101（iOS 15.0+ 主包，同字节兼容文件名） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |
+| `NovaBox-0.9.3-ios14-unsigned.ipa` | 70647694（iOS 14.0+ 兼容包） | `bf9578a5d15e29250cd545ac677bbd224c97649527ed2c056af5ff3b76b2a8c9` |
+| `NovaBox-ios-v0.9.3-source.zip` | 见 Release 页 | 对应主线提交完整源码包（精确字节与 SHA-256 见对应 GitHub Release 发布页） |

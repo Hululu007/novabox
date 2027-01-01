@@ -409,7 +409,7 @@ public final class MobileEightFeaturesChecks {
 
     private static void testCloudBackupAndRestore(Path mobileSrc) throws Exception {
         String backupDir =
-                CloudSync.resolveWebdavBackupDirUrl("https://dav.jianguoyun.com/dav/MarcoMovie");
+                CloudSync.resolveWebdavBackupDirUrl("https://dav.jianguoyun.com/dav/NovaBox");
         check(
                 backupDir.endsWith("/backups/"),
                 "#5 CloudSync.resolveWebdavBackupDirUrl appends backups/ cleanly ("
@@ -419,20 +419,20 @@ public final class MobileEightFeaturesChecks {
         String propfindXml =
                 "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
                         + "<d:multistatus xmlns:d=\"DAV:\">"
-                        + "<d:response><d:href>/dav/MarcoMovie/backups/</d:href>"
+                        + "<d:response><d:href>/dav/NovaBox/backups/</d:href>"
                         + "<d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop></d:propstat></d:response>"
-                        + "<d:response><d:href>/dav/MarcoMovie/backups/marco-movie-sync.json</d:href>"
+                        + "<d:response><d:href>/dav/NovaBox/backups/marco-movie-sync.json</d:href>"
                         + "<d:propstat><d:prop><d:getcontentlength>123</d:getcontentlength></d:prop></d:propstat></d:response>"
-                        + "<d:response><d:href>/dav/MarcoMovie/backups/MarcoMovie-mobile-backup-20261219-140000.json</d:href>"
+                        + "<d:response><d:href>/dav/NovaBox/backups/NovaBox-mobile-backup-20261219-140000.json</d:href>"
                         + "<d:propstat><d:prop><d:getcontentlength>18432</d:getcontentlength>"
                         + "<d:getlastmodified>Sat, 19 Dec 2026 06:00:00 GMT</d:getlastmodified></d:prop></d:propstat></d:response>"
-                        + "<d:response><d:href>/dav/MarcoMovie/backups/MarcoMovie-mobile-backup-20261219-150000.json</d:href>"
+                        + "<d:response><d:href>/dav/NovaBox/backups/NovaBox-mobile-backup-20261219-150000.json</d:href>"
                         + "<d:propstat><d:prop><d:getcontentlength>20480</d:getcontentlength>"
                         + "<d:getlastmodified>Sat, 19 Dec 2026 07:00:00 GMT</d:getlastmodified></d:prop></d:propstat></d:response>"
                         + "</d:multistatus>";
         List<CloudSync.RemoteBackupFile> listed =
                 CloudSync.parseWebdavPropfindBackups(
-                        "https://dav.jianguoyun.com/dav/MarcoMovie/backups/", propfindXml);
+                        "https://dav.jianguoyun.com/dav/NovaBox/backups/", propfindXml);
         check(
                 listed.size() == 2
                         && listed.get(0).name.contains("150000")
@@ -441,13 +441,13 @@ public final class MobileEightFeaturesChecks {
 
         String fname = BackupManager.defaultBackupFileName(false, 1_766_120_000_000L);
         check(
-                fname.startsWith("MarcoMovie-mobile-backup-") && fname.endsWith(".json"),
+                fname.startsWith("NovaBox-mobile-backup-") && fname.endsWith(".json"),
                 "#5 BackupManager.defaultBackupFileName produces timestamped mobile backup filename");
 
         String sampleBackupJson =
                 "// comment allowed\n"
                         + "{\n"
-                        + "  \"format\": \"MarcoMovie-1\",\n"
+                        + "  \"format\": \"NovaBox-1\",\n"
                         + "  \"schema\": \"marco-movie-backup\",\n"
                         + "  \"version\": 2,\n"
                         + "  \"deviceScope\": \"mobile\",\n"

@@ -31,7 +31,7 @@ class AndroidUpdates(unittest.TestCase):
         self.assertNotIn('updates/android-tv.json', files)
         feed = json.loads(files['updates/android-mobile.json'])
         self.assertEqual(feed['versionCode'], 52)
-        self.assertTrue(feed['githubUrl'].endswith('/android-mobile-v0.5.2/MarcoMovie-0.5.2-android-mobile.apk'))
+        self.assertTrue(feed['githubUrl'].endswith('/android-mobile-v0.5.2/NovaBox-0.5.2-android-mobile.apk'))
         self.assertEqual(files['updates/android-mobile-preview.json'], files['updates/android-mobile.json'])
         self.assertEqual(list(self.out.iterdir()), [], 'planning never mutates mirror')
     def test_preview_does_not_replace_stable(self):
@@ -66,18 +66,18 @@ class AndroidUpdates(unittest.TestCase):
     def test_new_names_and_legacy_alias_bytes(self):
         for edition, suffix in (('mobile', 'mobile'), ('tv', 'preview'), ('lite', 'lite')):
             name = package_name('0.5.2', edition)
-            self.assertEqual(name, f'MarcoMovie-0.5.2-android-{edition}.apk')
+            self.assertEqual(name, f'NovaBox-0.5.2-android-{edition}.apk')
             path = self.out / name; path.write_bytes(b'signed-package-' + edition.encode())
             alias = compatibility_alias(path, '0.5.2', edition)
-            self.assertEqual(alias.name, f'MarcoMovie-0.5.2-{suffix}.apk')
+            self.assertEqual(alias.name, f'NovaBox-0.5.2-{suffix}.apk')
             self.assertEqual(alias.read_bytes(), path.read_bytes())
             self.assertEqual(alias.with_name(alias.name + '.sha256').read_text(),
                              hashlib.sha256(path.read_bytes()).hexdigest() + '  ' + alias.name + '\n')
     def test_existing_card_changes_links_without_restyling(self):
         for platform, old in (('android-mobile', 'mobile'), ('android-tv', 'preview')):
-            name = f'MarcoMovie-0.5.0-{old}.apk'
+            name = f'NovaBox-0.5.0-{old}.apk'
             page = f'<style>untouched</style><div class="dl" data-platform="{platform}"><a href="{name}">下载</a><a href="{name}.sha256">校验</a><code>SHA-256：{"a"*64}</code><span>12.0 MB</span></div>'
-            package = dict(url=m.BASE + f'MarcoMovie-0.5.2-{platform}.apk', size=100, sha256='b'*64)
+            package = dict(url=m.BASE + f'NovaBox-0.5.2-{platform}.apk', size=100, sha256='b'*64)
             result = patch_card(page, platform + '.apk', package)
             self.assertIn('<style>untouched</style>', result)
             self.assertIn('href="' + package['url'] + '"', result)

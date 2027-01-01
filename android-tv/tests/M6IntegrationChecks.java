@@ -524,7 +524,7 @@ final class M6IntegrationChecks {
                         && setSrc.contains("brandFoot.setTag(\"tv-settings-brand-foot\");")
                         && setSrc.indexOf("navigation.addView(railScroll,")
                                 < setSrc.indexOf("navigation.addView(brandFoot,"),
-                "SettingsScreen wraps 6-category rail in weight=1f TvScrollView above pinned Marco Movie footer");
+                "SettingsScreen wraps 6-category rail in weight=1f TvScrollView above pinned NovaBox footer");
 
         System.out.println("ALL M6 INTEGRATION CHECKS PASSED (" + passed + " checks)");
     }

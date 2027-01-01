@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.7.19
+# NovaBox Android 电视 / 盒子 0.7.19
 
 版本代码 131，适用于 Android 6.0 及以上的 32 位 ARM 电视和盒子。可覆盖升级并保留本地配置与观影记录。
 

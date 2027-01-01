@@ -114,7 +114,7 @@
 
 1. **入口与平台分流（`flutter/lib/main.dart`、`ohos_runtime.dart`、`ios_liquid_glass.dart`）**
    - 启动时新增 `await OhosRuntime.ensureInitialized()` 与 `await IosLiquidGlassBridge.ensureInitialized()`；非鸿蒙平台仍正常初始化 `MediaKit.ensureInitialized()`。
-   - `MarcoMovieApp.home` 改为通过 `ValueListenableBuilder(OhosRuntime.uiModeRevision)` 判断 `OhosRuntime.shouldUseTvUi(storage.tvUiMode)`；Windows/macOS 默认 `tvUiMode` 为 `'auto'` 且 `isSmartScreenHardware == false`，正常进入 `AdaptiveShell`。
+   - `NovaBoxApp.home` 改为通过 `ValueListenableBuilder(OhosRuntime.uiModeRevision)` 判断 `OhosRuntime.shouldUseTvUi(storage.tvUiMode)`；Windows/macOS 默认 `tvUiMode` 为 `'auto'` 且 `isSmartScreenHardware == false`，正常进入 `AdaptiveShell`。
    - `IosLiquidGlassBridge.isAvailable` 在非 iOS 平台（含 Windows/macOS）固定返回 `false`，所有 `IosNativeGlass*` / `showAppleNative*` 调用自动回退到 Flutter 实现（但需注意 `apple_theme.dart`、`adaptive_shell.dart`、`ios_settings.dart` 中与 fallback 相关的结构变化已一并合入）。
 2. **外观、路由与搜索/设置/扩展能力**
    - `apple_theme.dart` 引入 `WindowsSmoothPageTransitionsBuilder` 与 `buildApplePageRoute`（Windows 使用 185ms 单层 `RepaintBoundary` + 淡入位移，规避 ANGLE/D3D11 下 `CupertinoPageRoute` 500ms 双层视差开销；macOS/iOS 仍用 `CupertinoPageRoute`）。

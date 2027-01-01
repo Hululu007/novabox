@@ -1,4 +1,4 @@
-# Marco Movie Android Lite 0.5.14
+# NovaBox Android Lite 0.5.14
 
 版本代码 `64` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的独立轻量版。包名不变，不内置任何影视资源。
 

@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.3
+# NovaBox Android 电视 / 盒子 0.5.3
 
 发布日期：2026-11-08。适用于 Android 6.0 及以上的 ARM 电视和盒子。
 

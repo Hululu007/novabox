@@ -65,7 +65,7 @@ public final class UpdateIsolationProbe extends Instrumentation {
         String[] parts = UpdateManager.installedVersion(c).split("\\.");
         String version = parts[0] + "." + parts[1] + "." + (Integer.parseInt(parts[2]) + 1);
         String platform = UpdatePolicy.platform(mobile);
-        String name = "MarcoMovie-" + version + "-" + platform + ".apk";
+        String name = "NovaBox-" + version + "-" + platform + ".apk";
         return new JSONObject()
                 .put("schema", 1)
                 .put("platform", platform)
@@ -77,7 +77,7 @@ public final class UpdateIsolationProbe extends Instrumentation {
                 .put("url", UpdatePolicy.MIRROR + name)
                 .put(
                         "githubUrl",
-                        "https://github.com/Pilipala9919/MarcoMovie/releases/download/"
+                        "https://github.com/Pilipala9919/NovaBox/releases/download/"
                                 + platform
                                 + "-v"
                                 + version

@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.6.1
+# NovaBox macOS 0.6.1
 
 发布日期：2026-11-25。应用版本 `0.6.1`（构建号 `73`），架构支持 Apple Silicon（`arm64`）与 Intel（`x86_64`）通用桌面应用。本次更新为 macOS 端专属新增安装/升级后首次启动官方渠道与安全防伪提示弹窗，以及设置页「联系与反馈作者」与「官网交流群链接」入口，完整保留 `0.6.0` 本地订阅、收藏、观看进度与设置数据无损覆盖升级。
 
@@ -9,9 +9,9 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包（Apple Silicon / Intel 通用）**：`MarcoMovie-0.6.1-macos-desktop.zip`（`136878750` B，更新兼容别名 `MarcoMovie-0.6.1-macos.zip`），SHA-256：`238707648e4e12ab6f3ae3d5bfd9ced43e8773c0688bd21c7a0c11849f8dbfb7`。
-- **对应源码包**：`MarcoMovie-macos-v0.6.1-source.zip`（`17286699` B），SHA-256：`1c3935f1a0cdc1dc1975923e8ea9534da2957a1365a946361c48eca574afb511`。
-- **构建提交与 CI 记录**：`b310bef6370d9d6824f1149907edc19f368b952c`（已合入 `main`）。[macOS 正式构建与全量校验（Job 139299061113 · Run 45640259558）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45640259558/job/139299061113) / [公开守卫与离线校验（Job 139296632865）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45640259558/job/139296632865)。
+- **macOS 桌面应用包（Apple Silicon / Intel 通用）**：`NovaBox-0.6.1-macos-desktop.zip`（`136878750` B，更新兼容别名 `NovaBox-0.6.1-macos.zip`），SHA-256：`238707648e4e12ab6f3ae3d5bfd9ced43e8773c0688bd21c7a0c11849f8dbfb7`。
+- **对应源码包**：`NovaBox-macos-v0.6.1-source.zip`（`17286699` B），SHA-256：`1c3935f1a0cdc1dc1975923e8ea9534da2957a1365a946361c48eca574afb511`。
+- **构建提交与 CI 记录**：`b310bef6370d9d6824f1149907edc19f368b952c`（已合入 `main`）。[macOS 正式构建与全量校验（Job 139299061113 · Run 45640259558）](https://github.com/Pilipala9919/NovaBox/actions/runs/45640259558/job/139299061113) / [公开守卫与离线校验（Job 139296632865）](https://github.com/Pilipala9919/NovaBox/actions/runs/45640259558/job/139296632865)。
 
 ## 验证范围与已知限制
 

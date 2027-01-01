@@ -3,7 +3,7 @@
 - 发布平台：Android 电视 / 盒子（`android-tv`）
 - 版本：`0.5.10`（`versionCode 60`）
 - 发布日期：2026-11-09
-- 安装包：`MarcoMovie-0.5.10-android-tv.apk`（兼容旧名：`MarcoMovie-0.5.10-preview.apk`）
+- 安装包：`NovaBox-0.5.10-android-tv.apk`（兼容旧名：`NovaBox-0.5.10-preview.apk`）
 
 ## 本次修复与改进
 

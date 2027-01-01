@@ -1,4 +1,4 @@
-# Marco Movie macOS 0.5.18
+# NovaBox macOS 0.5.18
 
 发布日期：2026-11-15。应用版本：`0.5.18`（构建号 `68`）。本次更新同步上线 4K 网盘 6 路并发分片回环代理、玩偶系 / 四盘聚合源同站死链自动回捞、百度/夸克/UC 网盘子目录解析加固以及本机回环引擎探活自愈与并发 DoH 防污染能力。
 
@@ -10,9 +10,9 @@
 
 ## 包信息与构建记录
 
-- **macOS 桌面应用包（Apple Silicon / Intel）**：`MarcoMovie-0.5.18-macos-desktop.zip`（更新兼容别名 `MarcoMovie-0.5.18-macos.zip`），SHA-256：`ad0aa53af8ee15021fb41443f4d9665c356d50f4460eee851a68ec33558e704a`。
-- **对应源码包**：`MarcoMovie-macos-v0.5.18-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
-- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43729927928)。
+- **macOS 桌面应用包（Apple Silicon / Intel）**：`NovaBox-0.5.18-macos-desktop.zip`（更新兼容别名 `NovaBox-0.5.18-macos.zip`），SHA-256：`ad0aa53af8ee15021fb41443f4d9665c356d50f4460eee851a68ec33558e704a`。
+- **对应源码包**：`NovaBox-macos-v0.5.18-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
+- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/NovaBox/actions/runs/43729927928)。
 
 ## 验证范围与已知限制
 

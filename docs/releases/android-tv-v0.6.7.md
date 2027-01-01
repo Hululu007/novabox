@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.6.7
+# NovaBox Android 电视 / 盒子 0.6.7
 
 发布日期：2026-11-28。应用版本 `0.6.7`（版本代码 `104`）；最低 Android 6 / API 23（`armeabi-v7a`）。
 
@@ -28,9 +28,9 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.6.7-preview.apk`）。
-- **TV APK SHA-256**：`MarcoMovie-0.6.7-android-tv.apk`（`56944838` B）— `4432c5e0d709f88fcbd37c54797bce904126b61382fb238e560ef8dd451518e2`。
-- **APK v4 签名文件**：`MarcoMovie-0.6.7-android-tv.apk.idsig`（`452006` B）— `db4fb68fbcc0840bac4a760f7e02e6aeb156e2e1f33aad4c01210c0ca846a489`。
-- **对应源码包 SHA-256**：`MarcoMovie-android-tv-v0.6.7-source.zip`（`23570514` B）— `b98b5ba4907f6d948eb93f20461aa28b5bed1bf285e8ce2ef3421ce22bf68680`。
+- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `NovaBox-0.6.7-preview.apk`）。
+- **TV APK SHA-256**：`NovaBox-0.6.7-android-tv.apk`（`56944838` B）— `4432c5e0d709f88fcbd37c54797bce904126b61382fb238e560ef8dd451518e2`。
+- **APK v4 签名文件**：`NovaBox-0.6.7-android-tv.apk.idsig`（`452006` B）— `db4fb68fbcc0840bac4a760f7e02e6aeb156e2e1f33aad4c01210c0ca846a489`。
+- **对应源码包 SHA-256**：`NovaBox-android-tv-v0.6.7-source.zip`（`23570514` B）— `b98b5ba4907f6d948eb93f20461aa28b5bed1bf285e8ce2ef3421ce22bf68680`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。
 - **精确构建提交与校验**：`1da4725fcdf1f641be0152ec857651e6ccdf58e0`（`git_dirty: false`，`armeabi-v7a` 与 CPython `3.11.17-0` `stamp=465dcbd59564bbd4`）。已通过 `check_public_content.py`（`2911` 文件）、`format_java --check`（`649` 文件）、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`949` 应用类）、`run_local_proxy_checks.py`（`42` 项）、`run_hq_upgrade_checks.py`（`65` 项）、`run_cloud_sync_checks.py`（`108` 项）、`run_tv_playback_and_ratings_checks.py`（`36` 项）、`run_tv_ux_optimization_checks.py`（`491` 项）、`run_decoder_checks.py`、`run_global_search_checks.py`、`run_compat_checks.py`、`run_update_checks.py`、`run_review_fix_checks.py`、`run_cast_search_picker_checks.py`（`44` 项）、`run_checks.py`（`108+47+165/165+191+336+965+114+397+57`）、`run_conformance_checks.py`（`20/20`）、`run_guard_checks.py`（`170` 项）与 `test_lite_conformance.py`（`20/20`）。实体电视覆盖安装、API 23 老电视真机详情页、海信 9655 蓝光回放、手机扫局域网配置二维码及真实坚果云联调待实机验收后补齐。

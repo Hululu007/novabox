@@ -203,7 +203,7 @@ flutter:
   s.name = 'cpython_fixture'
   s.version = '0.0.1'
   s.summary = 'Disposable owned-fixture CPython experiment.'
-  s.homepage = 'https://github.com/Pilipala9919/MarcoMovie'
+  s.homepage = 'https://github.com/Pilipala9919/NovaBox'
   s.license = { :type => 'GPL-3.0-only', :file => '../LICENSE' }
   s.author = { 'Pilipala' => '' }
   s.source = { :path => '.' }

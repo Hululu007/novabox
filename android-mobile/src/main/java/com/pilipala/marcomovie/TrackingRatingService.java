@@ -683,7 +683,7 @@ final class TrackingRatingService {
     private static final String TRAKT_REDIRECT_OOB = "urn:ietf:wg:oauth:2.0:oob";
     private static final String TRAKT_USER_AGENT =
             "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36"
-                    + " (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 MarcoMovie/0.7";
+                    + " (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 NovaBox/0.7";
     private static volatile okhttp3.OkHttpClient sTraktHttpClient;
 
     static final class TraktDeviceCodeResult {
@@ -1287,7 +1287,7 @@ final class TrackingRatingService {
                                         "https://api.bgm.tv/calendar",
                                         Collections.singletonMap(
                                                 "User-Agent",
-                                                "Pilipala9919/MarcoMovie (https://github.com/Pilipala9919/MarcoMovie)"));
+                                                "Pilipala9919/NovaBox (https://github.com/Pilipala9919/NovaBox)"));
                         if (raw != null && raw.startsWith("[")) {
                             JSONArray days = new JSONArray(raw);
                             for (int d = 0; d < days.length(); d++) {

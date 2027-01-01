@@ -524,7 +524,7 @@ final class UpdateManager {
     }
 
     private void workerCancel(HttpURLConnection active) {
-        new Thread(active::disconnect, "MarcoMovie-cancel-update").start();
+        new Thread(active::disconnect, "NovaBox-cancel-update").start();
     }
 
     void downloadFile(Release r) throws Exception {
@@ -783,7 +783,7 @@ final class UpdateManager {
             if (offset == 0 && address.endsWith(".json")) {
                 c.setRequestProperty("Cache-Control", "no-cache");
             }
-            c.setRequestProperty("User-Agent", "MarcoMovie-Updater");
+            c.setRequestProperty("User-Agent", "NovaBox-Updater");
             c.setRequestProperty("Accept-Encoding", "identity");
             c.setUseCaches(false);
             int status;

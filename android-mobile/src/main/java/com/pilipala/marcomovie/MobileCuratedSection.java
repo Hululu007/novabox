@@ -22,7 +22,7 @@ import java.util.Locale;
 
 /**
  * Native Android 1:1 port of iOS {@code CuratedDiscoverySection} ({@code
- * flutter/lib/ui/curated_discovery_section.dart}) delivering all 6 signature Marco Movie editorial
+ * flutter/lib/ui/curated_discovery_section.dart}) delivering all 6 signature NovaBox editorial
  * discovery modules fixed directly on the Home screen (always displayed regardless of whether the
  * user has added subscription sources):
  *

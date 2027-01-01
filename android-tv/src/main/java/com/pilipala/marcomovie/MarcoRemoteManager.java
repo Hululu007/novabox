@@ -32,7 +32,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Android TV lifecycle owner for Marco Application Remote Protocol v1.0 in {@code MarcoMovie}.
+ * Android TV lifecycle owner for Marco Application Remote Protocol v1.0 in {@code NovaBox}.
  *
  * <p>Storage isolation: stores all pairing state exclusively in {@link #PREFS_FILE}
  * ({@code "marco_remote_v1"}) and TLS identity in AndroidKeyStore (with {@code no_backup} PKCS12
@@ -357,7 +357,7 @@ final class MarcoRemoteManager {
     }
 
     private MarcoRemoteCert.Identity loadOrCreateIdentity(String deviceId) throws Exception {
-        String cn = "MarcoMovie-" + deviceId.substring(0, 8);
+        String cn = "NovaBox-" + deviceId.substring(0, 8);
         try {
             MarcoRemoteCert.Identity ksId = loadOrCreateAndroidKeyStoreIdentity(cn);
             if (ksId != null) return ksId;
@@ -431,14 +431,14 @@ final class MarcoRemoteManager {
                     (NsdManager) a.getApplicationContext().getSystemService(Context.NSD_SERVICE);
             if (mgr == null) return;
             NsdServiceInfo info = new NsdServiceInfo();
-            info.setServiceName("MarcoMovie-" + s.getDeviceId().substring(0, 8));
+            info.setServiceName("NovaBox-" + s.getDeviceId().substring(0, 8));
             info.setServiceType(MDNS_SERVICE_TYPE);
             info.setPort(s.getPort());
             if (Build.VERSION.SDK_INT >= 21) {
                 info.setAttribute("v", "1");
                 info.setAttribute("app", "marcomovie");
                 info.setAttribute("deviceId", s.getDeviceId());
-                info.setAttribute("name", "Marco Movie");
+                info.setAttribute("name", "NovaBox");
             }
             NsdManager.RegistrationListener regListener =
                     new NsdManager.RegistrationListener() {

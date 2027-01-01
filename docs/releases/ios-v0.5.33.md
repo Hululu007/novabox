@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.5.33
+# NovaBox iOS / iPadOS 0.5.33
 
 发布日期：2026-11-19。应用版本：`0.5.33`（构建号 `83`），最低系统要求：iOS / iPadOS 14.0。本次更新围绕用户反馈修复 iPad 全屏播放顶栏与底部 Home Indicator 自动隐藏、升级 iOS 设置页卡片呼吸感与排版、实现首页秒开快照缓存、收敛全站搜索片源提示日志为 3 行滚动框，并全面增强王二小（WEX）/ 饭太硬（FTY）片源在移动网络下的 DoH 连通率及详情页标题与海报准确性。
 
@@ -13,9 +13,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.5.33-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `MarcoMovie-0.5.33-ios-unsigned.ipa`），SHA-256：`baebfe4409b78f15390d22ba717b78828809a16537dbbda4b9e316619cd66a09`。
-- **对应源码包**：`MarcoMovie-ios-v0.5.33-source.zip`，SHA-256：`ce8b50ca5ee6e6789f09747b6fdc229f436c1234fa3b6c2f1f173b21525ad9b1`。
-- **构建提交**：`1342e4c9f731db6621f4b286d9ae3f3563766bda`。[iOS / iPadOS 原生构建与全量校验记录（44349281542）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44349281542)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.33-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.33-ios-unsigned.ipa`），SHA-256：`baebfe4409b78f15390d22ba717b78828809a16537dbbda4b9e316619cd66a09`。
+- **对应源码包**：`NovaBox-ios-v0.5.33-source.zip`，SHA-256：`ce8b50ca5ee6e6789f09747b6fdc229f436c1234fa3b6c2f1f173b21525ad9b1`。
+- **构建提交**：`1342e4c9f731db6621f4b286d9ae3f3563766bda`。[iOS / iPadOS 原生构建与全量校验记录（44349281542）](https://github.com/Pilipala9919/NovaBox/actions/runs/44349281542)。
 
 ## 验证范围与已知限制
 

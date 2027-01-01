@@ -1,4 +1,4 @@
-# Marco Movie iOS / iPadOS 0.6.0
+# NovaBox iOS / iPadOS 0.6.0
 
 发布日期：2026-11-22。应用版本 `0.6.0`（构建号 `86`），基于 Xcode `26.6` / iOS `26` SDK 编译，并继续兼容 iOS / iPadOS `14.0+`（iOS 14–18 与开启「降低透明度」时自动平滑回退高保真毛玻璃组件）。本次大版本更新围绕 iPhone / iPad 端开展系统级沉浸式体验重构：重做无割裂感全幅沉浸海报首页与下拉弹性放大刷新、推出原创 Marco 发现页（含 3 套物理海报墙动效与自定义板块排序开关）、落地零拖影 iOS 18 原生弹簧卡片展开/坍缩转场、升级无框沉浸专题页、上线全能签/巨魔双模无线投屏与半屏电视遥控器、竖屏伴看模式与真实演职员头像、系统浅色/深色自动跟随与液态玻璃强度实时调节，以及随机款式收藏明信片与灵动岛反馈。
 
@@ -17,7 +17,7 @@
   - 点击首页、片库或专题墙中的任意海报卡时，通过 `PosterExpandRegistry` 与 `PosterExpandSourceCard` 在飞出期间隐去原位静止卡片并复用单一 `RepaintBoundary` 缓存层 1:1 锁定展开，彻底消除中途双层叠影拖影；
   - 引入基于真实 `SpringSimulation` 的 Apple iOS 18 `.zoom` 弹簧动力学曲线，支持左边缘跟手右滑返回并在松手瞬间无跳变衔接弹簧回弹，精准坍缩回原海报卡片位置。
 - **全能签 / 巨魔双模无线投屏与半屏电视遥控器**：
-  - 新增纯 Dart 局域网 DLNA / UPnP 发现（SSDP 多播 + 局域网活跃子网探测 + 手动 IP 探测）与 Marco Movie 电视端 Bonjour 发现双模协同，同时兼容 TrollStore（巨魔）与全能签等个人自签工具，支持直连推流与本机局域网中继（适配需 Referer / Cookie / UA 鉴权的片源）；
+  - 新增纯 Dart 局域网 DLNA / UPnP 发现（SSDP 多播 + 局域网活跃子网探测 + 手动 IP 探测）与 NovaBox 电视端 Bonjour 发现双模协同，同时兼容 TrollStore（巨魔）与全能签等个人自签工具，支持直连推流与本机局域网中继（适配需 Referer / Cookie / UA 鉴权的片源）；
   - 投屏成功后播放页自动切换至半屏遥控器舞台，支持一键暂停/继续、快进/快退 `15s`、音量调节、拖动进度条、倍速切换、换集与更换/退出设备。
 - **iOS 播放页 Liquid Glass 精雕、竖屏伴看模式与演职员头像**：
   - 优化横屏播放页：精简贴合型规格徽章、进度条与低位主工具栏融合为紧凑底部胶囊坞、锁屏键独立居左中线、顶栏右侧精简为「投屏 / 收藏 / 下载」并支持锚定气泡弹层与平滑 HUD 显隐动画；
@@ -29,9 +29,9 @@
 
 ## 包信息与构建记录
 
-- **未签名 IPA（iPhone / iPad 通用）**：`MarcoMovie-0.6.0-ios-iphone-ipad-unsigned.ipa`（`63233471` B，更新兼容别名 `MarcoMovie-0.6.0-ios-unsigned.ipa`），SHA-256：`9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e`。
-- **对应源码包**：`MarcoMovie-ios-v0.6.0-source.zip`（`10614440` B），SHA-256：`1f801d5ca4063720073f8277058c119548326b423aea4e73616000a6dc6c6b7f`。
-- **构建提交与 CI 记录**：`26fc68e39483220bc3a290536e9c14e074bdd832`。[iOS / iPadOS 原生构建与全量测试（Job 136914731478 · Run 44926472921）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44926472921/job/136914731478) / [公开守卫与离线校验（Job 136913550751）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44926472921/job/136913550751) / [Public content checks（44926472866）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44926472866) / [跨端源回归（44926472855）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44926472855)。
+- **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.6.0-ios-iphone-ipad-unsigned.ipa`（`63233471` B，更新兼容别名 `NovaBox-0.6.0-ios-unsigned.ipa`），SHA-256：`9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e`。
+- **对应源码包**：`NovaBox-ios-v0.6.0-source.zip`（`10614440` B），SHA-256：`1f801d5ca4063720073f8277058c119548326b423aea4e73616000a6dc6c6b7f`。
+- **构建提交与 CI 记录**：`26fc68e39483220bc3a290536e9c14e074bdd832`。[iOS / iPadOS 原生构建与全量测试（Job 136914731478 · Run 44926472921）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472921/job/136914731478) / [公开守卫与离线校验（Job 136913550751）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472921/job/136913550751) / [Public content checks（44926472866）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472866) / [跨端源回归（44926472855）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472855)。
 
 ## 验证范围与已知限制
 

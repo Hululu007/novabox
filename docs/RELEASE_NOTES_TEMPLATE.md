@@ -1,4 +1,4 @@
-# Marco Movie 发版说明模板
+# NovaBox 发版说明模板
 
 每次发布 GitHub Release 时，说明首行固定放下面这句，再接版本内容。目的是把国内下载导回官网（夸克 / 百度网盘），GitHub 只作源码、版本记录与校验文件核对。
 
@@ -9,7 +9,7 @@
 ```markdown
 > 国内下载请去官网 https://marco.pilipala9919.com/movie/ （夸克 / 百度网盘，完全免费；收费的都是二开冒充，请勿付费）。GitHub 只放源码与校验文件。
 
-## Marco Movie <平台> <版本号>
+## NovaBox <平台> <版本号>
 
 ### 更新内容
 - <逐条写本版变更>

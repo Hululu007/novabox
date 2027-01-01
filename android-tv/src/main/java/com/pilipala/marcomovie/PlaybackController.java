@@ -3094,7 +3094,7 @@ final class PlaybackController {
             }
             if (!hasUa) {
                 String cloudUa = TvCloudShareResolver.defaultMediaUaForUrl(currentUrl);
-                rb.header("User-Agent", cloudUa.isEmpty() ? "MarcoMovie/1.0" : cloudUa);
+                rb.header("User-Agent", cloudUa.isEmpty() ? "NovaBox/1.0" : cloudUa);
             }
             okhttp3.Call call = getLoopbackWarmClient().newCall(rb.build());
             call.timeout().timeout(callBudgetMs, java.util.concurrent.TimeUnit.MILLISECONDS);
@@ -9007,7 +9007,7 @@ final class PlaybackController {
                     MediaContentProbe.probe(
                             new java.net.URL(effectiveUrl.trim()),
                             probeHeaders,
-                            "MarcoMovie",
+                            "NovaBox",
                             null);
             if (MediaContentProbe.DASH.equals(probed) || MediaContentProbe.HLS.equals(probed)) {
                 media.put("mimeType", probed);

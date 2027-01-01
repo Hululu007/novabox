@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.7.3
+# NovaBox Android 手机 / 平板 0.7.3
 
 发布日期：2026-11-28。应用版本 `0.7.3`（版本代码 `103`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机 / 平板端综合功能升级与 17 轮独立复审稳定性加固版本。
 
@@ -32,10 +32,10 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；提供同字节兼容别名 `MarcoMovie-0.7.3-mobile.apk`）。
-- **Mobile APK SHA-256**：`MarcoMovie-0.7.3-android-mobile.apk`（`100979156` B）— `f0e06d02f87e566ca908c75dfc75517f914ee300de3fbf9f4269a62efdca7bb2`。
-- **APK v4 签名文件**：`MarcoMovie-0.7.3-android-mobile.apk.idsig`（`804262` B）— `5b06df7658ab8afec35646a493ff58c0904ab294f3e3c93517b1055e5db860b5`。
-- **对应源码包 SHA-256**：`MarcoMovie-android-mobile-v0.7.3-source.zip`（`23147534` B）— `912f51b9536ec114ebce7faa3e9a45e9641674a1d02926c0a3bc476c2bf8e71c`。
+- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；提供同字节兼容别名 `NovaBox-0.7.3-mobile.apk`）。
+- **Mobile APK SHA-256**：`NovaBox-0.7.3-android-mobile.apk`（`100979156` B）— `f0e06d02f87e566ca908c75dfc75517f914ee300de3fbf9f4269a62efdca7bb2`。
+- **APK v4 签名文件**：`NovaBox-0.7.3-android-mobile.apk.idsig`（`804262` B）— `5b06df7658ab8afec35646a493ff58c0904ab294f3e3c93517b1055e5db860b5`。
+- **对应源码包 SHA-256**：`NovaBox-android-mobile-v0.7.3-source.zip`（`23147534` B）— `912f51b9536ec114ebce7faa3e9a45e9641674a1d02926c0a3bc476c2bf8e71c`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（`v1/v2/v3/v4 = true`，与既有正式版一致，覆盖安装保留本地配置、收藏与观看记录）。
 - **精确构建提交**：`5abee50a7815b42c29291eb7fb3d1928b4556ff7`。
 - **跨端隔离**：本次仅独立发布 Android 手机 / 平板（`android-mobile-v0.7.3`），其余平台版本保持各自独立节奏不变。

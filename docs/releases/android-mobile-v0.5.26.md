@@ -1,4 +1,4 @@
-# Marco Movie Android 手机 / 平板 0.5.26
+# NovaBox Android 手机 / 平板 0.5.26
 
 发布日期：2026-11-17。版本代码：`89`。本次更新围绕 Android 手机与平板端的多源搜索滑动流畅度、网盘伪装 `.mp3` 视频播放、浏览器扩展弹幕推送、Android 6 HTTPS 证书兼容及 WebDAV 仅同步订阅源模式进行集中升级。
 
@@ -11,10 +11,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（ARM64 + ARMv7 双架构）**：`MarcoMovie-0.5.26-android-mobile.apk`（更新兼容别名 `MarcoMovie-0.5.26-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.26-android-mobile.apk`（更新兼容别名 `NovaBox-0.5.26-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`8842ecec24f61283479ba6a2ace92ed4786ca43a7193546a5bdd2b3c1a4d93a9`。
-- **对应源码包**：`MarcoMovie-android-mobile-v0.5.26-source.zip`，SHA-256：`4084d3dca2987826bc7e6c7d0e9ceabefe6106bb22f8066f292217f984d46bf3`。
-- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44020396179)。
+- **对应源码包**：`NovaBox-android-mobile-v0.5.26-source.zip`，SHA-256：`4084d3dca2987826bc7e6c7d0e9ceabefe6106bb22f8066f292217f984d46bf3`。
+- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/Pilipala9919/NovaBox/actions/runs/44020396179)。
 
 ## 验证范围与已知限制
 

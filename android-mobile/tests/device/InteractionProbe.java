@@ -334,7 +334,7 @@ public final class InteractionProbe extends Instrumentation {
             site.api = "https://fixture.test/api";
             Cms.Video video = new Cms.Video();
             video.id = "sample";
-            video.title = "Marco Movie · 测试画面";
+            video.title = "NovaBox · 测试画面";
             video.poster = "https://fixture.test/poster.png";
             video.remarks = "本地合成样本";
             Bitmap poster = Bitmap.createBitmap(376, 564, Bitmap.Config.ARGB_8888);

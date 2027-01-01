@@ -34,9 +34,9 @@ New Android build outputs use:
 
 | Device | Main package name |
 |---|---|
-| Phone / tablet | `MarcoMovie-X.Y.Z-android-mobile.apk` |
-| TV / box | `MarcoMovie-X.Y.Z-android-tv.apk` |
-| Lite edition | `MarcoMovie-X.Y.Z-android-lite.apk` |
+| Phone / tablet | `NovaBox-X.Y.Z-android-mobile.apk` |
+| TV / box | `NovaBox-X.Y.Z-android-tv.apk` |
+| Lite edition | `NovaBox-X.Y.Z-android-lite.apk` |
 
 The build also produces byte-identical old-name aliases (`-mobile.apk`,
 `-preview.apk`, `-lite.apk`) and corresponding checksum files. They are migration
@@ -70,7 +70,7 @@ media libraries, so results cannot establish decoder, source or physical-device
 acceptance. Inspect the workflow result before claiming those runtime checks pass.
 
 At commit `800383c6ad9a6630ed67fd2ec580c4a605cd2fd9`,
-[run 42438513734](https://github.com/Pilipala9919/MarcoMovie/actions/runs/42438513734)
+[run 42438513734](https://github.com/Pilipala9919/NovaBox/actions/runs/42438513734)
 passed 72 independently checked assertions: 18 per installed edition on each
 API level. This includes the production download path, two failed mirror
 attempts, fallback to the exact same-edition GitHub release, and verification of

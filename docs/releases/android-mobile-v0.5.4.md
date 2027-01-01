@@ -25,7 +25,7 @@
 
 - 通过 `check_public_content.py` 公开仓库合规检查与 Java 源码格式化检查。
 - 通过离线单元测试（`PrefsTest`、`PlaybackTest`、`SubtitleTest`、`TvLayoutPolicyTest`、`CmsTest`）与设备真机探针回归。
-- 核对正式签名 APK（`MarcoMovie-v0.5.4-android-mobile.apk`）及 SHA-256 校验值。
+- 核对正式签名 APK（`NovaBox-v0.5.4-android-mobile.apk`）及 SHA-256 校验值。
 
 ## 已知限制
 

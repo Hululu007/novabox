@@ -64,6 +64,6 @@ def resolve_signing_key(module_dir: Path, fallback_dirs=(), auto_generate=True) 
             '-keyalg', 'RSA',
             '-keysize', '2048',
             '-validity', '10000',
-            '-dname', 'CN=Pilipala, OU=Marco Movie Preview',
+            '-dname', 'CN=Pilipala, OU=NovaBox Preview',
         )
     return key

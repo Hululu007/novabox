@@ -1,4 +1,4 @@
-# Marco Movie Android 电视 / 盒子 0.5.25
+# NovaBox Android 电视 / 盒子 0.5.25
 
 发布日期：2026-11-15。版本代码：`87`。本次更新全面升级电视与盒子端 4K 网盘原画并发分片代理、第三方 JAR / QuickJS 爬虫兼容层与并发 DoH 抗 DNS 污染能力，显著提升大屏播放高码率 4K / HDR 网盘原盘的起播速度、快进快退响应与源站连通率。
 
@@ -10,10 +10,10 @@
 
 ## 包信息与构建记录
 
-- **安装包（32 位电视 / 盒子专版）**：`MarcoMovie-0.5.25-android-tv.apk`（更新兼容别名 `MarcoMovie-0.5.25-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
+- **安装包（32 位电视 / 盒子专版）**：`NovaBox-0.5.25-android-tv.apk`（更新兼容别名 `NovaBox-0.5.25-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`a16e3b89143281212093520fda2db7951f70b8fbc81e85167b1e808b583df7aa`。
-- **对应源码包**：`MarcoMovie-android-tv-v0.5.25-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
-- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/43729927928)。
+- **对应源码包**：`NovaBox-android-tv-v0.5.25-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
+- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/NovaBox/actions/runs/43729927928)。
 
 ## 验证范围与已知限制
 

@@ -708,7 +708,7 @@ final class CrashReportDialog {
         }
 
         final String issueTargetUrl =
-                lanMode ? qrTargetUrl : "https://github.com/Pilipala9919/MarcoMovie/issues/new";
+                lanMode ? qrTargetUrl : "https://github.com/Pilipala9919/NovaBox/issues/new";
         TextView urlTv = a.text(issueTargetUrl, 11.5f, tv ? MainActivity.WHITE : p.accent);
         urlTv.setGravity(Gravity.CENTER);
         urlTv.setSingleLine(true);
@@ -744,7 +744,7 @@ final class CrashReportDialog {
                         if (cm != null) {
                             cm.setPrimaryClip(
                                     android.content.ClipData.newPlainText(
-                                            "Marco Movie Issue", copyUrl));
+                                            "NovaBox Issue", copyUrl));
                         }
                         try {
                             android.content.Intent viewIntent =

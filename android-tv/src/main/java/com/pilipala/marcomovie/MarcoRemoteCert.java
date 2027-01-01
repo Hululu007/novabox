@@ -212,7 +212,7 @@ final class MarcoRemoteCert {
             PublicKey publicKey, PrivateKey privateKey, String commonName) throws Exception {
         String cn =
                 (commonName == null || commonName.trim().isEmpty())
-                        ? "MarcoMovie-Remote"
+                        ? "NovaBox-Remote"
                         : commonName.trim();
         if (cn.length() > 64) {
             cn = cn.substring(0, 64);
