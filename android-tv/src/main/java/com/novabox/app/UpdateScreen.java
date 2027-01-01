@@ -67,6 +67,11 @@ final class UpdateScreen {
     private Button primaryBtn;
     private Button secondaryActionBtn;
     private TextView modeValueView;
+    private TextView sourceValueView;
+    private TextView mirrorBadgeView;
+    private TextView progTitleView;
+    private TextView footerView;
+    private TextView bottomSourceView;
     private String currentRawNotes = "";
 
     static final int TV_PREVIEW_MAX_ITEMS = 4;
@@ -173,7 +178,8 @@ final class UpdateScreen {
         heading.setTypeface(null, Typeface.BOLD);
         topNav.addView(heading, new LinearLayout.LayoutParams(0, -2, 1f));
 
-        TextView mirrorBadge = a.text("GitHub 官方源", 11.5f, 0xff5ac8fa);
+        TextView mirrorBadge = a.text("镜像站优先", 11.5f, 0xff34d399);
+        mirrorBadgeView = mirrorBadge;
         mirrorBadge.setTypeface(null, Typeface.BOLD);
         mirrorBadge.setPadding(a.dp(10), a.dp(4), a.dp(10), a.dp(4));
         mirrorBadge.setBackground(cardSurface(0x2630d158, 0x1a30d158, 999, 0x5534d399));
@@ -233,7 +239,8 @@ final class UpdateScreen {
         progContainer.setPadding(0, a.dp(16), 0, 0);
         LinearLayout progLabelRow = a.row();
         progLabelRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView progTitle = a.text("正在从 GitHub 传输安装包…", 12, MainActivity.MUTED);
+        TextView progTitle = a.text("正在优先从镜像站传输安装包…", 12, MainActivity.MUTED);
+        progTitleView = progTitle;
         progLabelRow.addView(progTitle, new LinearLayout.LayoutParams(0, -2, 1f));
         progressPercentView = a.text("0%", 12, 0xff5ac8fa);
         progressPercentView.setTypeface(null, Typeface.BOLD);
@@ -473,11 +480,15 @@ final class UpdateScreen {
         LinearLayout sourceRow = a.row();
         sourceRow.setGravity(Gravity.CENTER_VERTICAL);
         sourceRow.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(16));
-        TextView sourceTitle = a.text("更新来源", 15f, MainActivity.WHITE);
+        TextView sourceTitle = a.text("下载线路优先级", 15f, MainActivity.WHITE);
         sourceTitle.setTypeface(null, Typeface.BOLD);
         sourceRow.addView(sourceTitle, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView sourceVal = a.text("GitHub Releases（本仓库）", 13f, 0xff5ac8fa);
+        TextView sourceVal = a.text("镜像站优先 · GitHub 备用", 13f, 0xff34d399);
+        sourceValueView = sourceVal;
         sourceRow.addView(sourceVal, new LinearLayout.LayoutParams(-2, -2));
+        sourceRow.setClickable(true);
+        sourceRow.setFocusable(true);
+        sourceRow.setOnClickListener(v -> pickDownloadSourcePriority());
         groupCard.addView(sourceRow, new LinearLayout.LayoutParams(-1, -2));
 
         a.body.addView(groupCard, new LinearLayout.LayoutParams(-1, -2));
@@ -485,9 +496,10 @@ final class UpdateScreen {
         a.gap(a.body, 14);
         TextView footer =
                 a.text(
-                        "各平台版本独立推进。检查更新与下载安装包均直连本仓库 GitHub Releases（github.com/YangG93/novabox），安装前自动核验 SHA-256 摘要与开发者签名。",
+                        "各平台版本独立推进。检查更新与下载安装包均优先经镜像加速通道访问本仓库 GitHub Releases（github.com/YangG93/novabox），不可用时自动回退官方源。安装前自动核验 SHA-256 摘要与开发者签名。",
                         12f,
                         MainActivity.MUTED);
+        footerView = footer;
         footer.setPadding(a.dp(6), 0, a.dp(6), a.dp(16));
         footer.setLineSpacing(a.dp(3), 1f);
         a.body.addView(footer, new LinearLayout.LayoutParams(-1, -2));
@@ -841,7 +853,8 @@ final class UpdateScreen {
         installRow.setOnClickListener(v -> install());
         bottomStrip.addView(installRow, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView sourceVal = a.text("线路：GitHub 官方源 · 自动校验签名", 12f, 0xff5ac8fa);
+        TextView sourceVal = a.text("线路：镜像站优先 · GitHub 备用 · 自动校验签名", 12f, 0xff34d399);
+        bottomSourceView = sourceVal;
         sourceVal.setPadding(a.dp(10), 0, a.dp(10), 0);
         bottomStrip.addView(sourceVal, new LinearLayout.LayoutParams(-2, -2));
 
@@ -873,7 +886,7 @@ final class UpdateScreen {
         CharSequence fullNotes =
                 (currentRawNotes != null && !currentRawNotes.trim().isEmpty())
                         ? buildStyledNotes(currentRawNotes)
-                        : ("• GitHub Releases 直连：检查更新与下载 APK 均从本仓库 GitHub Releases 获取\n"
+                        : ("• 镜像站优先加速：检查更新与下载 APK 均优先走本仓库 GitHub Releases 加速通道，失败自动回退官方源\n"
                                 + "• 平台独立演进：手机端与电视端按各自平台节奏独立发布版本号\n"
                                 + "• 完整性与签名保护：安装前严格校验 SHA-256 与应用签名，覆盖升级保留全部片源配置与历史记录");
         TextView body = a.text("", 14f, 0xffe5e7eb);
@@ -888,6 +901,25 @@ final class UpdateScreen {
                 .setWide(true)
                 .setReadingView(body)
                 .setPositiveButton("关闭", null)
+                .show();
+    }
+
+    private void pickDownloadSourcePriority() {
+        boolean preferGh = updates.preferGithub();
+        String[] labels = {
+            "镜像站优先 · GitHub 备用（国内推荐）", "GitHub 优先 · 镜像站备用（海外 / 代理推荐）"
+        };
+        new AppDialog.Builder(a)
+                .setTitle("下载线路优先级")
+                .setSingleChoiceItems(
+                        labels,
+                        preferGh ? 1 : 0,
+                        (d, idx) -> {
+                            d.dismiss();
+                            updates.setPreferGithub(idx == 1);
+                            refresh();
+                        })
+                .setNegativeButton("取消", null)
                 .show();
     }
 
@@ -980,7 +1012,7 @@ final class UpdateScreen {
                     notesCountBadge.setVisibility(View.GONE);
                 }
                 notesBody.setText(
-                        "• GitHub Releases 直连：检查更新与下载 APK 均从本仓库 GitHub Releases 获取\n"
+                        "• 镜像站优先加速：检查更新与下载 APK 均优先走本仓库 GitHub Releases 加速通道，失败自动回退官方源\n"
                                 + "• 平台独立演进：手机端与电视端按各自平台节奏独立发布版本号\n"
                                 + "• 完整性与签名保护：安装前严格校验 SHA-256 与应用签名，覆盖升级保留全部片源配置与历史记录");
                 if (viewAllNotesBtn != null) {
@@ -1011,6 +1043,37 @@ final class UpdateScreen {
 
         if (modeValueView != null) {
             modeValueView.setText(modeName(updates.mode()) + "  ›");
+        }
+        boolean preferGh = updates.preferGithub();
+        String srcLabel = preferGh ? "GitHub 优先 · 镜像站备用" : "镜像站优先 · GitHub 备用";
+        int srcColor = preferGh ? 0xff5ac8fa : 0xff34d399;
+        if (sourceValueView != null) {
+            sourceValueView.setText(srcLabel + "  ›");
+            sourceValueView.setTextColor(srcColor);
+        }
+        if (mirrorBadgeView != null) {
+            mirrorBadgeView.setText(
+                    preferGh ? "GitHub 优先 · 自动校验签名" : "镜像站优先 · 自动校验签名");
+            mirrorBadgeView.setTextColor(srcColor);
+        }
+        if (progTitleView != null) {
+            boolean activeGh =
+                    updates.busy && updates.message != null && updates.message.contains("GitHub")
+                            || preferGh;
+            progTitleView.setText(activeGh ? "正在优先从 GitHub 传输安装包…" : "正在优先从镜像站传输安装包…");
+        }
+        if (footerView != null) {
+            footerView.setText(
+                    preferGh
+                            ? "各平台版本独立推进。检查更新与下载安装包均优先连接本仓库 GitHub Releases（github.com/YangG93/novabox），不可用时自动回退镜像加速通道。安装前自动核验 SHA-256 摘要与开发者签名。"
+                            : "各平台版本独立推进。检查更新与下载安装包均优先经镜像加速通道访问本仓库 GitHub Releases（github.com/YangG93/novabox），不可用时自动回退官方源。安装前自动核验 SHA-256 摘要与开发者签名。");
+        }
+        if (bottomSourceView != null) {
+            bottomSourceView.setText(
+                    preferGh
+                            ? "线路：GitHub 优先 · 镜像站备用 · 自动校验签名"
+                            : "线路：镜像站优先 · GitHub 备用 · 自动校验签名");
+            bottomSourceView.setTextColor(srcColor);
         }
     }
 

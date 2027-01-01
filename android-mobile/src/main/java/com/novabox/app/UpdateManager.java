@@ -567,12 +567,16 @@ final class UpdateManager {
 
             if (!valid) {
                 ensureSpaceForResume(dir, r.size, part.isFile() ? part.length() : 0L);
-                String[] sources = r.downloads;
+                String[] sources = UpdatePolicy.reorderDownloads(r.downloads, preferGithub());
                 for (int source = 0; source < sources.length && !valid; source++) {
                     for (int attempt = 0; attempt < 2 && part.length() < r.size; attempt++) {
                         if (cancel) throw new InterruptedIOException();
                         ensureSpaceForResume(dir, r.size, part.isFile() ? part.length() : 0L);
-                        message = "正在从 GitHub 下载 " + r.version;
+                        message =
+                                (sources[source].startsWith(UpdatePolicy.MIRROR)
+                                                ? "正在从镜像站下载 "
+                                                : "正在从 GitHub 下载 ")
+                                        + r.version;
                         changed();
                         try {
                             transfer(r, part, sources[source]);

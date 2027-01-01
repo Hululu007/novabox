@@ -4,9 +4,9 @@
   "versionName": "1.1.01",
   "versionCode": 10101,
   "minSdk": 23,
-  "size": 59862872,
-  "sha256": "1bdc1a940f9dbef488a872fa0db9d150bb8430502856bbab845f50d873f268b6",
+  "size": 59866968,
+  "sha256": "fc6d5c7bebc3417f978f236703e4608d2c4fb60d3883ba9f6662c8c171d6fae4",
   "url": "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-android-tv.apk",
   "prerelease": false,
-  "notes": "1.1.01 更新内容\n• 更新检查与下载改为直连本仓库 GitHub Releases（YangG93/novabox），不再依赖第三方镜像站\n• 手机端与 TV 端版本号统一为 1.1.01（构建 10101），包名统一为 com.novabox.app\n• 全新 NovaBox 品牌视觉：极光渐变圆角方框与四芒星图标、品牌字标与 TV 启动画面\n• 支持在「手机扫码配置」在线时接收手机推送的 TV 安装包"
+  "notes": "1.1.01 更新内容\n• 恢复镜像站优先 / GitHub 优先下载线路切换（镜像仅加速本仓库 Releases，自动回退官方源）\n• 手机端与 TV 端版本号统一为 1.1.01（构建 10101），包名统一为 com.novabox.app\n• 全新 NovaBox 品牌视觉：极光渐变圆角方框与四芒星图标、品牌字标与 TV 启动画面\n• 支持在「手机扫码配置」在线时接收手机推送的 TV 安装包"
 }

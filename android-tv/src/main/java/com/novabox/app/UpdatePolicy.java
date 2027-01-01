@@ -7,17 +7,34 @@ import java.net.URI;
 /** Public update metadata policy, also tested without Android. */
 final class UpdatePolicy {
     static final long MAX_APK = 128L * 1024 * 1024;
+    static final long SPACE_RESERVE_BYTES = 16L * 1024 * 1024;
     /** Update metadata is self-hosted in this repository's {@code updates/} directory. */
     static final String FEED =
             "https://raw.githubusercontent.com/YangG93/novabox/main/updates/";
-    /** Every APK is downloaded directly from this repository's GitHub Releases. */
+    /** Every APK is downloaded from this repository's GitHub Releases. */
     static final String RELEASES =
             "https://github.com/YangG93/novabox/releases/download/";
+    /** Public accelerator that only proxies this repository's official URLs. */
+    static final String MIRROR = "https://gh-proxy.com/";
+
+    static String mirrorUrl(String official) {
+        return MIRROR + official;
+    }
+
+    static boolean isMirrorUrl(String url) {
+        return url != null && url.startsWith(MIRROR);
+    }
+
+    /** Strip the accelerator prefix so every URL is validated against the official source. */
+    static String officialUrl(String url) {
+        return isMirrorUrl(url) ? url.substring(MIRROR.length()) : url;
+    }
 
     static String[] feeds(String channel) {
         if (!"stable".equals(channel) && !"preview".equals(channel))
             throw new IllegalArgumentException("channel");
-        return new String[] {FEED + channel + ".json"};
+        String official = FEED + channel + ".json";
+        return new String[] {mirrorUrl(official), official};
     }
 
     static String platform(boolean mobile) {
@@ -31,17 +48,33 @@ final class UpdatePolicy {
     }
 
     static String[] feeds(String channel, boolean mobile) {
+        return feeds(channel, mobile, false);
+    }
+
+    static String[] feeds(String channel, boolean mobile, boolean preferGithub) {
         if (!"stable".equals(channel) && !"preview".equals(channel))
             throw new IllegalArgumentException("channel");
-        String name = platform(mobile) + "-ota";
-        if ("preview".equals(channel)) {
-            return new String[] {FEED + name + "-preview.json", FEED + name + ".json"};
+        String name = platform(mobile) + "-ota" + ("preview".equals(channel) ? "-preview" : "");
+        String official = FEED + name + ".json";
+        String mirror = mirrorUrl(official);
+        return preferGithub ? new String[] {official, mirror} : new String[] {mirror, official};
+    }
+
+    /** Order the two channels (mirror + official) according to the user's route preference. */
+    static String[] reorderDownloads(String[] downloads, boolean preferGithub) {
+        if (downloads == null || downloads.length < 2) return downloads;
+        String mirror = null, official = null;
+        for (String url : downloads) {
+            if (isMirrorUrl(url)) mirror = url;
+            else official = url;
         }
-        return new String[] {FEED + name + ".json"};
+        if (mirror == null || official == null) return downloads;
+        return preferGithub ? new String[] {official, mirror} : new String[] {mirror, official};
     }
 
     static boolean editionUrl(String url, String version, boolean mobile) {
         if (!apkUrl(url) || version == null) return false;
+        String official = officialUrl(url);
         String platform = platform(mobile);
         String named = "NovaBox-" + version + "-" + platform + ".apk";
         String legacy = "NovaBox-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
@@ -53,19 +86,23 @@ final class UpdatePolicy {
                         platform + "-v" + version,
                         platform + "-v" + version + "-preview"
                     }) {
-                if (url.equals(RELEASES + tag + "/" + file)) return true;
+                if (official.equals(RELEASES + tag + "/" + file)) return true;
             }
         }
         return false;
     }
 
-    /** Accepts only this repository's release URL; never swaps editions while retrying. */
+    /** Keep the release's actual tag; never swap editions while retrying a download. */
     static String[] downloads(String version, boolean mobile, String primary, String github) {
-        if (primary == null || !editionUrl(primary, version, mobile))
+        if (!editionUrl(primary, version, mobile))
             throw new IllegalArgumentException("APK edition");
-        if (github != null && !github.isEmpty() && !github.equals(primary))
-            throw new IllegalArgumentException("Invalid release download URL");
-        return new String[] {primary};
+        String official = officialUrl(primary);
+        if (github != null && !github.isEmpty()) {
+            if (!editionUrl(github, version, mobile)
+                    || !officialUrl(github).equals(official))
+                throw new IllegalArgumentException("Invalid release download URL");
+        }
+        return new String[] {mirrorUrl(official), official};
     }
 
     static String[] downloads(String version) {
@@ -76,14 +113,21 @@ final class UpdatePolicy {
         if (version == null
                 || !version.matches("[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.]+)?")
                 || version.length() > 48) throw new IllegalArgumentException("version");
-        return new String[] {
-            RELEASES + "v" + version + "/NovaBox-" + version + "-" + platform(mobile) + ".apk"
-        };
+        String official =
+                RELEASES
+                        + "v"
+                        + version
+                        + "/NovaBox-"
+                        + version
+                        + "-"
+                        + platform(mobile)
+                        + ".apk";
+        return new String[] {mirrorUrl(official), official};
     }
 
     static boolean apkUrl(String value) {
         try {
-            URI u = new URI(value);
+            URI u = new URI(officialUrl(value));
             return "https".equals(u.getScheme())
                     && u.getUserInfo() == null
                     && u.getPort() == -1
@@ -100,12 +144,14 @@ final class UpdatePolicy {
     }
 
     static boolean transferUrl(String value) {
+        boolean proxied = isMirrorUrl(value);
         try {
-            URI u = new URI(value);
+            URI u = new URI(officialUrl(value));
             String h = u.getHost();
             return "https".equals(u.getScheme())
                     && u.getUserInfo() == null
                     && u.getPort() == -1
+                    && (!proxied || (u.getQuery() == null && u.getFragment() == null))
                     && ("raw.githubusercontent.com".equals(h)
                             || "github.com".equals(h)
                             || "release-assets.githubusercontent.com".equals(h)

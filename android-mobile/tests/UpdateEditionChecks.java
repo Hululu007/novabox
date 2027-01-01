@@ -47,27 +47,32 @@ public final class UpdateEditionChecks {
                 String[] feeds = UpdatePolicy.feeds(channel, mobile);
                 String expectedSuffix =
                         platform + "-ota" + ("preview".equals(channel) ? "-preview" : "") + ".json";
-                check(feeds[0].startsWith(UpdatePolicy.FEED), "own repo raw feed");
-                check(feeds[0].endsWith("/" + expectedSuffix), "own OTA feed path");
-                if ("preview".equals(channel)) {
-                    check(
-                            feeds.length == 2
-                                    && feeds[1].endsWith("/" + platform + "-ota.json"),
-                            "preview falls back to stable feed");
-                } else {
-                    check(feeds.length == 1, "stable reads own OTA feed");
-                }
+                check(
+                        feeds.length == 2
+                                && feeds[0].equals(
+                                        UpdatePolicy.MIRROR + UpdatePolicy.FEED + expectedSuffix)
+                                && feeds[1].equals(UpdatePolicy.FEED + expectedSuffix),
+                        "own OTA feed with mirror first and official fallback");
+                check(
+                        UpdatePolicy.feeds(channel, mobile, true)[0].equals(
+                                UpdatePolicy.FEED + expectedSuffix),
+                        "GitHub preference puts official feed first");
             }
             JSONObject own = feed(mobile, "1.1.01", 10101);
             UpdateRelease release = new UpdateRelease(own, "stable", mobile);
             check(release.code == 10101 && release.version.equals("1.1.01"), "own version");
+            String official =
+                    "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-"
+                            + platform
+                            + ".apk";
             check(
-                    release.downloads.length == 1
-                            && release.downloads[0].equals(
-                                    "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-"
-                                            + platform
-                                            + ".apk"),
-                    "downloads only from this repository GitHub Releases");
+                    release.downloads.length == 2
+                            && release.downloads[0].equals(UpdatePolicy.MIRROR + official)
+                            && release.downloads[1].equals(official),
+                    "downloads only from this repository (mirror + GitHub)");
+            check(
+                    UpdatePolicy.reorderDownloads(release.downloads, true)[0].equals(official),
+                    "GitHub preference reorders downloads");
             rejects("opposite edition metadata", () -> new UpdateRelease(own, "stable", !mobile));
             JSONObject mislabeled = feed(!mobile, "1.1.01", 10101).put("platform", platform);
             rejects(

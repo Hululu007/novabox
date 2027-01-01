@@ -1661,18 +1661,20 @@ public final class MobilePlaybackBugfixChecks {
                         + " results for pagination on return");
         MobileSearchPage.invalidateSession();
 
-        // 7. UpdatePolicy serves all feeds and APK downloads from this repository only
+        // 7. UpdatePolicy serves mirror + GitHub routes for this repository only
         String[] mirrorFeeds = UpdatePolicy.feeds("preview", true, false);
         String[] ghFeeds = UpdatePolicy.feeds("preview", true, true);
         String[] baseDl = UpdatePolicy.downloads("0.7.12", true);
         check(
                 mirrorFeeds.length == 2
                         && ghFeeds.length == 2
-                        && mirrorFeeds[0].startsWith(UpdatePolicy.FEED)
+                        && mirrorFeeds[0].equals(UpdatePolicy.MIRROR + mirrorFeeds[1])
                         && ghFeeds[0].startsWith(UpdatePolicy.FEED)
-                        && baseDl.length == 1
-                        && baseDl[0].startsWith("https://github.com/YangG93/novabox/releases/download/"),
-                "Bug8 (#214): UpdatePolicy resolves feeds and downloads from local repository");
+                        && ghFeeds[1].equals(mirrorFeeds[0])
+                        && baseDl.length == 2
+                        && baseDl[0].equals(UpdatePolicy.MIRROR + baseDl[1])
+                        && baseDl[1].startsWith("https://github.com/YangG93/novabox/releases/download/"),
+                "Bug8 (#214): UpdatePolicy honors mirror-first vs GitHub-first routes for own repository");
 
         // 8. UI & Wiring checks for iOS capsule switches, battery/progress/auto-PiP toggles,
         // PiP adaptive scaling, softened fullscreen clock, #246/#224/#214

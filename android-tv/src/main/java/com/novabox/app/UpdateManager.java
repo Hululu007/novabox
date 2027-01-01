@@ -139,6 +139,16 @@ final class UpdateManager {
         return prefs.getString("channel", "preview");
     }
 
+    boolean preferGithub() {
+        return prefs.getBoolean("prefer_github", false);
+    }
+
+    synchronized void setPreferGithub(boolean prefer) {
+        if (prefer == preferGithub()) return;
+        prefs.edit().putBoolean("prefer_github", prefer).apply();
+        changed();
+    }
+
     String mode() {
         return prefs.getString("mode", "notify");
     }
@@ -362,12 +372,16 @@ final class UpdateManager {
         try {
             Exception failure = null;
             boolean valid = false;
-            String[] sources = r.downloads;
+            String[] sources = UpdatePolicy.reorderDownloads(r.downloads, preferGithub());
             for (int source = 0; source < sources.length && !valid; source++) {
                 for (int attempt = 0; attempt < 2 && part.length() < r.size; attempt++) {
                     if (cancel) throw new InterruptedIOException();
                     long beforeLen = part.length();
-                    message = "正在从 GitHub 下载 " + r.version;
+                    message =
+                            (sources[source].startsWith(UpdatePolicy.MIRROR)
+                                            ? "正在从镜像站下载 "
+                                            : "正在从 GitHub 下载 ")
+                                    + r.version;
                     changed();
                     try {
                         transfer(r, part, sources[source]);
@@ -684,7 +698,7 @@ final class UpdateManager {
 
     private JSONObject readRelease(String channel) throws Exception {
         Exception failure = null;
-        for (String address : UpdatePolicy.feeds(channel, mobileEdition())) {
+        for (String address : UpdatePolicy.feeds(channel, mobileEdition(), preferGithub())) {
             if (cancel) throw new InterruptedIOException();
             try {
                 JSONObject data = new JSONObject(new String(readFeed(address), "UTF-8"));

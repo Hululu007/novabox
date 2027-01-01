@@ -14,12 +14,18 @@ public final class UpdateLayoutChecks {
 
     public static void main(String[] args) throws Exception {
         String hash = new String(new char[64]).replace('\0', 'a');
+        String officialTv =
+                "https://github.com/YangG93/novabox/releases/download/v0.4.12/NovaBox-0.4.12-android-tv.apk";
         String[] urls = UpdatePolicy.downloads("0.4.12");
         check(
-                urls.length == 1
-                        && urls[0].equals(
-                                "https://github.com/YangG93/novabox/releases/download/v0.4.12/NovaBox-0.4.12-android-tv.apk"),
-                "official tv release path");
+                urls.length == 2
+                        && urls[0].equals(UpdatePolicy.MIRROR + officialTv)
+                        && urls[1].equals(officialTv),
+                "mirror then official tv release path");
+        check(
+                UpdatePolicy.reorderDownloads(urls, false)[0].equals(urls[0])
+                        && UpdatePolicy.reorderDownloads(urls, true)[0].equals(urls[1]),
+                "download route preference swaps mirror and official");
         String[] mobileUrls = UpdatePolicy.downloads("0.4.12", true);
         for (String url : mobileUrls) {
             check(url.endsWith("-mobile.apk"), "mobile route stays mobile");
@@ -55,12 +61,29 @@ public final class UpdateLayoutChecks {
                     mobileUrls[0].replace("YangG93", "other"),
                     mobileUrls[0].replace("github.com", "name@github.com"),
                     mobileUrls[0].replace("github.com", "github.com:443"),
-                    "https://marcotv.wlj9919.top/movie/NovaBox-0.4.12-preview.apk"
+                    "https://marcotv.wlj9919.top/movie/NovaBox-0.4.12-preview.apk",
+                    UpdatePolicy.MIRROR + "https://evil.com/YangG93/novabox/releases/download/v0.4.12/NovaBox-0.4.12-android-tv.apk",
+                    "https://gh-proxy.com.evil.com/" + officialTv,
+                    urls[0] + "?q=1",
+                    urls[0] + "#fragment"
                 }) bad(url);
         check(
-                UpdatePolicy.feeds("preview")[0].equals(
-                        "https://raw.githubusercontent.com/YangG93/novabox/main/updates/preview.json"),
-                "feed points to this repository");
+                UpdatePolicy.feeds("preview").length == 2
+                        && UpdatePolicy.feeds("preview")[0].equals(
+                                UpdatePolicy.MIRROR
+                                        + "https://raw.githubusercontent.com/YangG93/novabox/main/updates/preview.json")
+                        && UpdatePolicy.feeds("preview")[1].equals(
+                                "https://raw.githubusercontent.com/YangG93/novabox/main/updates/preview.json"),
+                "feed points to this repository with mirror first");
+        check(
+                UpdatePolicy.feeds("stable", true, true)[0].equals(
+                        "https://raw.githubusercontent.com/YangG93/novabox/main/updates/android-mobile-ota.json"),
+                "GitHub preference puts official feed first");
+        check(
+                UpdatePolicy.transferUrl(urls[0])
+                        && UpdatePolicy.transferUrl(urls[1])
+                        && !UpdatePolicy.transferUrl(UpdatePolicy.MIRROR + "https://evil.com/x"),
+                "accelerator only proxies trusted hosts");
         check(
                 UpdatePolicy.transferUrl(
                         "https://release-assets.githubusercontent.com/test?token=sample"),
