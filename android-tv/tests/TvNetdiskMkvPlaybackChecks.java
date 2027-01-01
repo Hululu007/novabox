@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -646,7 +646,7 @@ public final class TvNetdiskMkvPlaybackChecks {
                 new String(
                         Files.readAllBytes(
                                 Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/"
+                                        "android-tv/src/main/java/com/novabox/app/"
                                                 + "TvRemoteConsoleHtml.java")),
                         StandardCharsets.UTF_8);
         check(
@@ -692,7 +692,7 @@ public final class TvNetdiskMkvPlaybackChecks {
                     "NetdiskCookieSync excludes internal TV pref from plugin observation: " + pref);
         }
         check(
-                !NetdiskCookieSync.isExcludedAppPrefName("com.pilipala.marcomovie_preferences.xml")
+                !NetdiskCookieSync.isExcludedAppPrefName("com.novabox.app_preferences.xml")
                         && !NetdiskCookieSync.isExcludedAppPrefName("NewWexFnw_preferences")
                         && !NetdiskCookieSync.isExcludedAppPrefName("AiWex_preferences")
                         && !NetdiskCookieSync.isExcludedAppPrefName("custom_spider_cookie_prefs"),
@@ -1239,14 +1239,14 @@ public final class TvNetdiskMkvPlaybackChecks {
                 new String(
                         Files.readAllBytes(
                                 Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/"
+                                        "android-tv/src/main/java/com/novabox/app/"
                                                 + "MpvPlayer.java")),
                         StandardCharsets.UTF_8);
         String pcSrc =
                 new String(
                         Files.readAllBytes(
                                 Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/"
+                                        "android-tv/src/main/java/com/novabox/app/"
                                                 + "PlaybackController.java")),
                         StandardCharsets.UTF_8);
         int audioFallbackPos = pcSrc.indexOf("audio_sw_fallback");

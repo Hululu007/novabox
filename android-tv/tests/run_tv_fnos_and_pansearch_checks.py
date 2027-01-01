@@ -127,7 +127,7 @@ with tempfile.TemporaryDirectory(prefix="tv-fnos-pansearch-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.TvFnosAndPanSearchChecks",
+            "com.novabox.app.TvFnosAndPanSearchChecks",
         ],
         cwd=ROOT,
         check=True,

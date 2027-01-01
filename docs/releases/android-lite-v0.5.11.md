@@ -1,6 +1,6 @@
 # NovaBox Android Lite 0.5.11
 
-发布日期：2026-11-28。应用版本 `0.5.11`（版本代码 `61`）；最低 Android 4.0 / API 14 单 DEX 超轻量独立版本（包名 `com.pilipala.marcomovie.lite`）。
+发布日期：2026-11-28。应用版本 `0.5.11`（版本代码 `61`）；最低 Android 4.0 / API 14 单 DEX 超轻量独立版本（包名 `com.novabox.app.lite`）。
 
 ## 本次更新
 

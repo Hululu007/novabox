@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import androidx.media3.common.C;
 import androidx.media3.common.ColorInfo;
@@ -52,7 +52,7 @@ public final class TvSixFeedbacksChecks {
     }
 
     private static String readTvSrc(String name) throws Exception {
-        File f = new File(repoRoot, "android-tv/src/main/java/com/pilipala/marcomovie/" + name);
+        File f = new File(repoRoot, "android-tv/src/main/java/com/novabox/app/" + name);
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)
                 .replace("\r\n", "\n");
     }

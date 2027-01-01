@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -486,30 +486,30 @@ public final class TvSeekPreviewFfmpegChecks {
         String ffJava =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvFfmpegFrameExtractor.java");
+                        "android-tv/src/main/java/com/novabox/app/TvFfmpegFrameExtractor.java");
         String anchorSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekPreviewAnchor.java");
+                        "android-tv/src/main/java/com/novabox/app/TvSeekPreviewAnchor.java");
         String buildPy = readSrc(root, "android-tv/build_media3_video_jni.py");
         String prevSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvSeekFramePreview.java");
         String hlsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvHlsFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvHlsFramePreview.java");
         String controlsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackControls.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackControls.java");
         String controllerSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackController.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackController.java");
         String mainActivitySrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
 
         check(
                 cSrc.contains("FF_THREAD_SLICE")

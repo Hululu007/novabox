@@ -10,7 +10,7 @@ JDK = Path(os.environ.get('MARCOMOVIE_JDK', os.environ.get('JAVA_HOME', 'missing
 PARSER = ROOT / 'android-mobile/tests/lib/json-20240303.jar'
 ANDROID = Path(os.environ.get('MARCOMOVIE_ANDROID_JAR', ROOT / 'tools/android-35/android.jar'))
 PRODUCTION = ROOT / 'android-mobile/build/classes.jar'
-SRC = ROOT / 'android-mobile/src/main/java/com/pilipala/marcomovie'
+SRC = ROOT / 'android-mobile/src/main/java/com/novabox/app'
 
 with tempfile.TemporaryDirectory(prefix='guard-native-check-') as folder:
     work = Path(folder)
@@ -21,7 +21,7 @@ private final java.util.Map<String,SharedPreferences> prefs=new java.util.concur
 public Context(java.io.File f,java.io.File a){files=f;assets=a;}
 public Context getApplicationContext(){return this;} public java.io.File getFilesDir(){return files;}
 public java.io.File getCacheDir(){return new java.io.File(files,"cache");}
-public String getPackageName(){return "com.pilipala.marcomovie";}
+public String getPackageName(){return "com.novabox.app";}
 public android.content.res.AssetManager getAssets(){return new android.content.res.AssetManager(assets);}
 public SharedPreferences getSharedPreferences(String name,int mode){return prefs.computeIfAbsent(name,k->new PlainPrefs());}
 private static final class PlainPrefs implements SharedPreferences {
@@ -74,4 +74,4 @@ public static void start(android.content.Context c,String a,String b,String d)th
                                                'Prefs.java', 'AppLog.java')),
                     ROOT / 'android-mobile/tests/GuardChecks.java'], check=True)
     subprocess.run([JDK / 'bin/java', '-Dfile.encoding=UTF-8', '-cp', str(classes) + os.pathsep + dependencies,
-                    'com.pilipala.marcomovie.GuardChecks', work], check=True)
+                    'com.novabox.app.GuardChecks', work], check=True)

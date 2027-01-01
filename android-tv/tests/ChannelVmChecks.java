@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.util.Arrays;
 import java.util.Collections;

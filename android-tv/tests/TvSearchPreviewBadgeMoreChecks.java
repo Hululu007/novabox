@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
@@ -273,7 +273,7 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String searchSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/GlobalSearchScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/GlobalSearchScreen.java");
         int cancelWorkStart = searchSrc.indexOf("void cancelWork() {");
         int cancelWorkEnd = searchSrc.indexOf("void clearCards() {", cancelWorkStart);
         check(
@@ -435,11 +435,11 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String hlsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvHlsFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvHlsFramePreview.java");
         String prevSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvSeekFramePreview.java");
         check(
                 hlsSrc.contains("TvSeekFramePreview.decodeStill(r, -1L)")
                         && hlsSrc.contains("TvSoftwareFrameExtractor.decodeFromDataSource"),
@@ -538,21 +538,21 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String badgeSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvMediaBadgePacks.java");
+                        "android-tv/src/main/java/com/novabox/app/TvMediaBadgePacks.java");
         String moreSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvPlayerMoreSheet.java");
+                        "android-tv/src/main/java/com/novabox/app/TvPlayerMoreSheet.java");
         String chromeSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/PlayerChrome.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/PlayerChrome.java");
         String controlsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackControls.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackControls.java");
         String settingsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/SettingsScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/SettingsScreen.java");
 
         check(
                 !badgeSrc.contains(".setShadowLayer(") && !moreSrc.contains(".setShadowLayer("),
@@ -772,25 +772,25 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String settingsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/SettingsScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/SettingsScreen.java");
         String moreSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvPlayerMoreSheet.java");
+                        "android-tv/src/main/java/com/novabox/app/TvPlayerMoreSheet.java");
         String movieSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MoviePlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MoviePlayer.java");
         String mpvSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MpvPlayer.java");
         String guardSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/GuardEngine.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/GuardEngine.java");
         String sourceSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                        "android-tv/src/main/java/com/novabox/app/SourceController.java");
         String seekSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvSeekFramePreview.java");
 
         check(
                 settingsSrc.contains("TvHardwareCapability.gateFor(a, key)")
@@ -915,17 +915,17 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String detSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvV17DetailScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/TvV17DetailScreen.java");
         String hostSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/TvDetailHost.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/TvDetailHost.java");
         String epCardSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvEpisodeFocusCard.java");
+                        "android-tv/src/main/java/com/novabox/app/TvEpisodeFocusCard.java");
         String drawerSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvDetailSourceDrawer.java");
+                        "android-tv/src/main/java/com/novabox/app/TvDetailSourceDrawer.java");
         check(
                 detSrc.contains("detail-source-drawer-trigger")
                         && detSrc.contains("detail-more-trigger")
@@ -942,11 +942,11 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String qrSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/NetdiskQrBubble.java");
+                        "android-tv/src/main/java/com/novabox/app/NetdiskQrBubble.java");
         String accSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/AccountPanel.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/AccountPanel.java");
         String mainSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
         check(
                 qrSrc.contains("anchor.getLocationOnScreen(loc)")
                         && qrSrc.contains("new TvRemoteDialog(a)")
@@ -1291,7 +1291,7 @@ public final class TvSearchPreviewBadgeMoreChecks {
                 "MpvPlayer.selectSafeTvVo starts unsafe 32-bit Mali/MTK TVs with vo=gpu while preserving DV5/Anime4K and non-Mali gpu-next");
 
         String mpvSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MpvPlayer.java");
         int attachIdx = mpvSrc.indexOf("private void applyNativeSurfaceAttach(");
         int detachIdx = mpvSrc.indexOf("private void applyNativeSurfaceDetach(");
         String attachBody =
@@ -1312,7 +1312,7 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String pbSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackController.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackController.java");
         int readySizeIdx = pbSrc.indexOf("ready.setSurfaceSize(");
         int readySurfIdx = pbSrc.indexOf("ready.setSurface(activeSurface[0]);");
         check(
@@ -1577,23 +1577,23 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String moreSheetSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvPlayerMoreSheet.java");
+                        "android-tv/src/main/java/com/novabox/app/TvPlayerMoreSheet.java");
         String controlsSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackControls.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackControls.java");
         String mpvSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MpvPlayer.java");
         String pbSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackController.java");
+                        "android-tv/src/main/java/com/novabox/app/PlaybackController.java");
         String seekSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekFramePreview.java");
+                        "android-tv/src/main/java/com/novabox/app/TvSeekFramePreview.java");
         String movieSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MoviePlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MoviePlayer.java");
 
         check(
                 !moreSheetSrc.contains("java.util.function.BiConsumer")
@@ -2000,11 +2000,11 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String subOverlaySrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/SubtitleOverlayView.java");
+                        "android-tv/src/main/java/com/novabox/app/SubtitleOverlayView.java");
         String privacySrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/PrivacySpace.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/PrivacySpace.java");
         String mainSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
         check(
                 subOverlaySrc.contains("UiCompat.safeShadowRadius(")
                         && privacySrc.contains("TvOnlineSuggest.clearCache()")
@@ -2160,21 +2160,21 @@ public final class TvSearchPreviewBadgeMoreChecks {
                 "Source netdisk enablement cards (启用网盘 / pankaiguan / per-drive enable switches) are never filtered out and are directly invokable");
 
         String accSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/AccountPanel.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/AccountPanel.java");
         String scSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                        "android-tv/src/main/java/com/novabox/app/SourceController.java");
         String mainSrc2 =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
         String centerSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvNetdiskCenterScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/TvNetdiskCenterScreen.java");
         String browserSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvNetdiskFileBrowserScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/TvNetdiskFileBrowserScreen.java");
         check(
                 accSrc.contains("TvNetdiskCenterScreen.open(a)")
                         && scSrc.contains("TvNetdiskDriveClient.ENGINE_PREFIX")
@@ -2200,7 +2200,7 @@ public final class TvSearchPreviewBadgeMoreChecks {
         String detSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvV17DetailScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/TvV17DetailScreen.java");
         check(
                 epDrawerLbl.contains("切源")
                         && epDrawerLbl.contains("3源")
@@ -2228,7 +2228,7 @@ public final class TvSearchPreviewBadgeMoreChecks {
                                         "setting-" + Prefs.TV_HOME_CARD_TITLE_WEIGHT)),
                 "Home card title size/weight helpers clamp safely, scale row height, and register in TvSettingsRegistry");
         String homeSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/HomeScreen.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/HomeScreen.java");
         check(
                 homeSrc.contains("Prefs.TV_HOME_CARD_TITLE_SIZE_SP")
                         && homeSrc.contains("Prefs.TV_HOME_CARD_TITLE_WEIGHT")
@@ -2429,15 +2429,15 @@ public final class TvSearchPreviewBadgeMoreChecks {
         // 8. Source contract: MpvPlayer and DecoderRenderersFactory share
         // TvHardwareCapability.probePassthrough
         String mpvSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MpvPlayer.java");
         String decSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/DecoderRenderersFactory.java");
+                        "android-tv/src/main/java/com/novabox/app/DecoderRenderersFactory.java");
         String hwSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/TvHardwareCapability.java");
+                        "android-tv/src/main/java/com/novabox/app/TvHardwareCapability.java");
         check(
                 mpvSrc.contains("TvHardwareCapability.probePassthrough(context, true)")
                         && !mpvSrc.contains("hdmiPassthroughFormats(audio)")

@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -39,7 +39,7 @@ public final class TvClickToPlayCrashHardeningChecks {
                 DecoderRenderersFactory.shouldForceAsyncMediaCodecQueueing(31)
                         && DecoderRenderersFactory.shouldForceAsyncMediaCodecQueueing(34),
                 "MediaCodec async queueing remains enabled on API 31+");
-        String src = readTvSource("com/pilipala/marcomovie/DecoderRenderersFactory.java");
+        String src = readTvSource("com/novabox/app/DecoderRenderersFactory.java");
         check(
                 src.contains("shouldForceAsyncMediaCodecQueueing(Build.VERSION.SDK_INT)")
                         && !src.contains(
@@ -85,7 +85,7 @@ public final class TvClickToPlayCrashHardeningChecks {
                         && probes.get() == 2,
                 "shouldUseMpvEngine probes MpvPlayer.isAvailable() when user selects MPV engine=3");
 
-        String ctrlSrc = readTvSource("com/pilipala/marcomovie/PlaybackController.java");
+        String ctrlSrc = readTvSource("com/novabox/app/PlaybackController.java");
         check(
                 ctrlSrc.contains("shouldSelectAutoMpv(")
                         && ctrlSrc.contains("shouldUseMpvEngine(")
@@ -108,7 +108,7 @@ public final class TvClickToPlayCrashHardeningChecks {
                 VideoOutput.shouldSkipEpisodePictureCapture(true, false, true, false)
                         && VideoOutput.shouldSkipEpisodePictureCapture(true, false, false, true),
                 "HDR and external native renderers skip SurfaceView PixelCopy");
-        String voSrc = readTvSource("com/pilipala/marcomovie/VideoOutput.java");
+        String voSrc = readTvSource("com/novabox/app/VideoOutput.java");
         check(
                 voSrc.contains("shouldSkipEpisodePictureCapture("),
                 "VideoOutput.readEpisodePicture enforces TV SurfaceView PixelCopy guard");
@@ -170,7 +170,7 @@ public final class TvClickToPlayCrashHardeningChecks {
                 audioIdx > 0 && codecIdx > audioIdx && availIdx > codecIdx,
                 "FfmpegAudioRenderer checks MimeTypes.isAudio and codec table before dlopen(libffmpegJNI.so) with exact return codes");
 
-        String transitionSrc = readTvSource("com/pilipala/marcomovie/PlayerTransitionHelper.java");
+        String transitionSrc = readTvSource("com/novabox/app/PlayerTransitionHelper.java");
         int restoreBeforeIdx =
                 transitionSrc.indexOf("if (detailLayer != null && promoteDetailLayer)");
         int completeIdx =
@@ -180,7 +180,7 @@ public final class TvClickToPlayCrashHardeningChecks {
                 restoreBeforeIdx > 0 && completeIdx > restoreBeforeIdx,
                 "PlayerTransitionHelper releases LAYER_TYPE_HARDWARE FBO before onComplete launches playerPage");
 
-        String guideSrc = readTvSource("com/pilipala/marcomovie/TvFirstPlayGuideOverlay.java");
+        String guideSrc = readTvSource("com/novabox/app/TvFirstPlayGuideOverlay.java");
         check(
                 guideSrc.contains("releaseHardwareLayer()")
                         && guideSrc.contains("setLayerType(LAYER_TYPE_NONE, null)"),
@@ -380,7 +380,7 @@ public final class TvClickToPlayCrashHardeningChecks {
     }
 
     private static void testNullGuardsAndThrowableContainment() throws Exception {
-        String controlsSrc = readTvSource("com/pilipala/marcomovie/PlaybackControls.java");
+        String controlsSrc = readTvSource("com/novabox/app/PlaybackControls.java");
         int preparedStart = controlsSrc.indexOf("void prepared() {");
         int nullGuard = controlsSrc.indexOf("if (a.player == null) return;", preparedStart);
         int seekListener = controlsSrc.indexOf("owner.setOnSeekPositionListener(", preparedStart);
@@ -388,17 +388,17 @@ public final class TvClickToPlayCrashHardeningChecks {
                 preparedStart > 0 && nullGuard > preparedStart && seekListener > nullGuard,
                 "PlaybackControls.prepared() checks a.player == null before dereferencing owner");
 
-        String liveSrc = readTvSource("com/pilipala/marcomovie/TvV17LiveScreen.java");
+        String liveSrc = readTvSource("com/novabox/app/TvV17LiveScreen.java");
         check(
                 liveSrc.contains(
                         "LiveCatalog.Source source = activeSource();\n        if (source == null) return;"),
                 "TvV17LiveScreen.play() guards null activeSource before rememberReturnFocus");
 
-        String ctrlSrc = readTvSource("com/pilipala/marcomovie/PlaybackController.java");
-        String mpSrc = readTvSource("com/pilipala/marcomovie/MoviePlayer.java");
-        String mainSrc = readTvSource("com/pilipala/marcomovie/MainActivity.java");
-        String chromeSrc = readTvSource("com/pilipala/marcomovie/PlayerChrome.java");
-        String crashSrc = readTvSource("com/pilipala/marcomovie/CrashReportStore.java");
+        String ctrlSrc = readTvSource("com/novabox/app/PlaybackController.java");
+        String mpSrc = readTvSource("com/novabox/app/MoviePlayer.java");
+        String mainSrc = readTvSource("com/novabox/app/MainActivity.java");
+        String chromeSrc = readTvSource("com/novabox/app/PlayerChrome.java");
+        String crashSrc = readTvSource("com/novabox/app/CrashReportStore.java");
         check(
                 ctrlSrc.contains("catch (Throwable attachErr)")
                         && mpSrc.contains("catch (Throwable error)")

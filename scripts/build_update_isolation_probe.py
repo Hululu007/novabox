@@ -145,11 +145,11 @@ def build_for_single_edition(edition: str, root: Path = ROOT) -> Path:
             metadata = (
                 ''
                 if cand_edition is None
-                else f'<meta-data android:name="com.pilipala.marcomovie.EDITION" android:value="{cand_edition}"/>'
+                else f'<meta-data android:name="com.novabox.app.EDITION" android:value="{cand_edition}"/>'
             )
             manifest = out / (name + '.xml')
             manifest.write_text(
-                f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie" android:versionCode="{code}" android:versionName="{version}">'
+                f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.novabox.app" android:versionCode="{code}" android:versionName="{version}">'
                 f'<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>'
                 f'<application android:label="Never install">{metadata}</application></manifest>',
                 encoding='utf-8',
@@ -172,9 +172,9 @@ def build_for_single_edition(edition: str, root: Path = ROOT) -> Path:
 
     manifest = out / 'AndroidManifest.xml'
     manifest.write_text(
-        '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie.test">'
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.novabox.app.test">'
         '<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>'
-        '<application/><instrumentation android:name="com.pilipala.marcomovie.UpdateIsolationProbe" android:targetPackage="com.pilipala.marcomovie"/></manifest>',
+        '<application/><instrumentation android:name="com.novabox.app.UpdateIsolationProbe" android:targetPackage="com.novabox.app"/></manifest>',
         encoding='utf-8',
     )
     run(

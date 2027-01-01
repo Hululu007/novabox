@@ -1,6 +1,6 @@
 # NovaBox Android Lite 0.5.12
 
-发布日期：2026-12-03。应用版本 `0.5.12`（版本代码 `62`）；专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存）。
+发布日期：2026-12-03。应用版本 `0.5.12`（版本代码 `62`）；专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.novabox.app.lite`，可与正式版共存）。
 
 ## 更新内容
 
@@ -14,7 +14,7 @@
 
 ## 包信息与构建记录
 
-- **安装包**：`NovaBox-0.5.12-android-lite.apk`（`1811616` B；兼容别名 `NovaBox-0.5.12-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX（`14334/65536`，占比 `21.9%`）。
+- **安装包**：`NovaBox-0.5.12-android-lite.apk`（`1811616` B；兼容别名 `NovaBox-0.5.12-lite.apk`），包名 `com.novabox.app.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX（`14334/65536`，占比 `21.9%`）。
 - **APK SHA-256**：`b4ee02d6a6d4aaa9753672ed5d0b5cfa43f7814ae66de0d243a4030f791d4a56`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（`v1/v2/v3` 签名，支持保留数据直接覆盖升级既有 Lite 版本）。
 - **验证范围**：已通过 API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、`298/298` 项 Lite JVM 回归、`8/8` 项 TLS 能力校验、`20/20` 项三端片源一致性测试、`2981` 文件公开合规守卫与 README 版本对齐校验，并完成小米电视 Android 9（`MiTV-ASTP0`）实机冷启动、片源加载、详情、双 HUD 播放、直播透明频道栏与返回聚焦零崩溃抽检；物理 Android 4.x 老旧电视/机顶盒硬解仍建议按设备实测反馈。

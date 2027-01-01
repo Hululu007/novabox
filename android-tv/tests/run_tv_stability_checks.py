@@ -27,7 +27,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 os.pathsep.join([str(classes_dir), *(str(p) for p in runtime_cp)]),
-                "com.pilipala.marcomovie.TvStabilityBehaviorChecks",
+                "com.novabox.app.TvStabilityBehaviorChecks",
             ],
             cwd=str(ROOT),
             text=True,

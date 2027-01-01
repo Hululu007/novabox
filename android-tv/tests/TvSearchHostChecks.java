@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;

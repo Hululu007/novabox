@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -272,7 +272,7 @@ public final class TvRound20Checks {
     }
 
     private static void testProductionSourceWiring() throws Exception {
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String homeSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("HomeScreen.java")),

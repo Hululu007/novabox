@@ -45,9 +45,9 @@ def main() -> int:
         (aosp_json_dir / "annotations").rglob("*.java")
     )
     app_sources = [
-        ROOT / "android-mobile/src/main/java/com/pilipala/marcomovie/UiCompat.java",
-        ROOT / "android-mobile/src/main/java/com/pilipala/marcomovie/OnboardingScreen.java",
-        ROOT / "android-mobile/src/main/java/com/pilipala/marcomovie/FirstPlayGestureHint.java",
+        ROOT / "android-mobile/src/main/java/com/novabox/app/UiCompat.java",
+        ROOT / "android-mobile/src/main/java/com/novabox/app/OnboardingScreen.java",
+        ROOT / "android-mobile/src/main/java/com/novabox/app/FirstPlayGestureHint.java",
         ROOT / "android-mobile/tests/OnboardingStateChecks.java",
     ]
 
@@ -95,7 +95,7 @@ def main() -> int:
             tool("java"),
             "-cp",
             f"{out}{os.pathsep}{android_jar}",
-            "com.pilipala.marcomovie.OnboardingStateChecks",
+            "com.novabox.app.OnboardingStateChecks",
             str(manifest),
         ],
         check=True,

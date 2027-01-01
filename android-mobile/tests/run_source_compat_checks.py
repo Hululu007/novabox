@@ -156,7 +156,7 @@ def main():
                 '-Dfile.encoding=UTF-8',
                 '-cp',
                 run_cp,
-                'com.pilipala.marcomovie.SourceCompatMultiRepoChecks',
+                'com.novabox.app.SourceCompatMultiRepoChecks',
                 str(ROOT),
             ],
             cwd=ROOT,

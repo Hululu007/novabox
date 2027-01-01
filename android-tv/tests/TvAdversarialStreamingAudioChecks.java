@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import androidx.media3.common.C;
 import androidx.media3.common.Format;

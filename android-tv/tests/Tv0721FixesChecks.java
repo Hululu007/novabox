@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +23,7 @@ public final class Tv0721FixesChecks {
     private static String readTvSource(String fileName) throws Exception {
         return new String(
                 Files.readAllBytes(
-                        Paths.get("android-tv/src/main/java/com/pilipala/marcomovie/" + fileName)),
+                        Paths.get("android-tv/src/main/java/com/novabox/app/" + fileName)),
                 StandardCharsets.UTF_8);
     }
 
@@ -1647,7 +1647,7 @@ public final class Tv0721FixesChecks {
                         && "0123456789abcdef0123456789abcdef"
                                 .equals(pgAli.optString("refresh_token"))
                         && !NetdiskCookieSync.isExcludedAppPrefName(
-                                "com.pilipala.marcomovie_preferences.xml"),
+                                "com.novabox.app_preferences.xml"),
                 "NetdiskCookieSync scrubs poisoned ciphertext, writes cloud-drive/wex/config_center JSONs and all PG caches, and allows default *_preferences");
 
         Object guardExtRewritten =
@@ -2506,7 +2506,7 @@ public final class Tv0721FixesChecks {
         check(
                 AccountPanel.shouldSkipPrefXmlForDiskScan("js-source-abc123.xml")
                         && AccountPanel.shouldSkipPrefXmlForDiskScan("wvjs-source-def456.xml")
-                        && AccountPanel.shouldSkipPrefXmlForDiskScan("com.pilipala.marcomovie.xml")
+                        && AccountPanel.shouldSkipPrefXmlForDiskScan("com.novabox.app.xml")
                         && AccountPanel.shouldSkipPrefXmlForDiskScan("spUtils.xml")
                         && !AccountPanel.shouldSkipPrefXmlForDiskScan("NewWexFnw_preferences.xml")
                         && !AccountPanel.shouldSkipPrefXmlForDiskScan("AiWex_preferences.xml"),

@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -33,7 +33,7 @@ public final class TvP0FluencyChecks {
     }
 
     static String readTvSrc(String fileName) throws Exception {
-        Path p = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie/" + fileName);
+        Path p = Paths.get("android-tv/src/main/java/com/novabox/app/" + fileName);
         return new String(Files.readAllBytes(p), StandardCharsets.UTF_8);
     }
 

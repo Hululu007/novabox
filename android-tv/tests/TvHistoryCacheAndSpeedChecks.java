@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -327,25 +327,25 @@ public final class TvHistoryCacheAndSpeedChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java")),
+                                        "android-tv/src/main/java/com/novabox/app/SourceController.java")),
                         StandardCharsets.UTF_8);
         String catSrc =
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/CatalogScreen.java")),
+                                        "android-tv/src/main/java/com/novabox/app/CatalogScreen.java")),
                         StandardCharsets.UTF_8);
         String hostSrc =
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/TvDetailHost.java")),
+                                        "android-tv/src/main/java/com/novabox/app/TvDetailHost.java")),
                         StandardCharsets.UTF_8);
         String detailUiSrc =
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/TvV17DetailScreen.java")),
+                                        "android-tv/src/main/java/com/novabox/app/TvV17DetailScreen.java")),
                         StandardCharsets.UTF_8);
 
         check(

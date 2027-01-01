@@ -67,10 +67,10 @@ for d in ('classes', 'dex'):
 
 manifest = out / 'AndroidManifest.xml'
 manifest.write_text(
-    '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pilipala.marcomovie.test">'
+    '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.novabox.app.test">'
     '<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>'
     '<application android:label="NovaBox local test"/>'
-    f'<instrumentation android:name="com.pilipala.marcomovie.{probe_name}" android:targetPackage="com.pilipala.marcomovie"/>'
+    f'<instrumentation android:name="com.novabox.app.{probe_name}" android:targetPackage="com.novabox.app"/>'
     '</manifest>',
     encoding='utf-8',
 )

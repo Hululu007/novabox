@@ -29,7 +29,7 @@ def main() -> None:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvSeekPreviewFfmpegChecks",
+                "com.novabox.app.TvSeekPreviewFfmpegChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

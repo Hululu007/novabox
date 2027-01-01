@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -533,7 +533,7 @@ public final class MobileFourFeedbacksChecks {
     }
 
     private static void verifyBug5WebViewIsolatedExitReportFiltering(Path srcDir) throws Exception {
-        String pkg = "com.pilipala.marcomovie";
+        String pkg = "com.novabox.app";
         check(
                 CrashReportStore.isOwnedAppProcessName(pkg, pkg)
                         && CrashReportStore.isOwnedAppProcessName(pkg, "")
@@ -542,7 +542,7 @@ public final class MobileFourFeedbacksChecks {
                                 "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0")
                         && !CrashReportStore.isOwnedAppProcessName(
                                 pkg,
-                                "com.pilipala.marcomovie:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0"),
+                                "com.novabox.app:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0"),
                 "CrashReportStore.isOwnedAppProcessName rejects WebView isolated sandboxed_process0 child services");
 
         check(
@@ -582,7 +582,7 @@ public final class MobileFourFeedbacksChecks {
         genuineFgOom.summary = "内存不足 (OOM/LMK) (status=0)";
         genuineFgOom.stackTrace =
                 "ProcessExitReason: 3\n"
-                        + "ProcessName: com.pilipala.marcomovie\n"
+                        + "ProcessName: com.novabox.app\n"
                         + "Importance: 100\n"
                         + "Status/Signal: 0\n"
                         + "PSS(KB): 620000 / RSS(KB): 780000";

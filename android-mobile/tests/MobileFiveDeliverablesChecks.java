@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
@@ -43,7 +43,7 @@ public final class MobileFiveDeliverablesChecks {
         Path mobileSrc =
                 args.length > 0
                         ? Paths.get(args[0])
-                        : Paths.get("android-mobile/src/main/java/com/pilipala/marcomovie");
+                        : Paths.get("android-mobile/src/main/java/com/novabox/app");
 
         // =========================================================================
         // 1. Mobile Module Management (MobileModuleManagerSheet)

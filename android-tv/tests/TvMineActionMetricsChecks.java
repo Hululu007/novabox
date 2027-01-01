@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 public final class TvMineActionMetricsChecks {
     public static void main(String[] args) {

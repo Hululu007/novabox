@@ -129,7 +129,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvNetdiskMkvPlaybackChecks",
+                "com.novabox.app.TvNetdiskMkvPlaybackChecks",
             ],
             cwd=ROOT,
             capture_output=True,

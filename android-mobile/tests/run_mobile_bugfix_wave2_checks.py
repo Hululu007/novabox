@@ -29,7 +29,7 @@ def main():
                 '-Dfile.encoding=UTF-8',
                 '-cp',
                 run_cp,
-                'com.pilipala.marcomovie.MobileBugfixWave2Checks',
+                'com.novabox.app.MobileBugfixWave2Checks',
                 str(ROOT),
             ],
             cwd=ROOT,

@@ -12,7 +12,7 @@ JDK = Path(os.environ.get('MARCOMOVIE_JDK', os.environ.get('JAVA_HOME', 'missing
 PARSER = ROOT / 'android-tv/tests/lib/json-20240303.jar'
 ANDROID = ensure_android_jar()
 PRODUCTION = ROOT / 'android-tv/build/classes.jar'
-SRC = ROOT / 'android-tv/src/main/java/com/pilipala/marcomovie'
+SRC = ROOT / 'android-tv/src/main/java/com/novabox/app'
 
 with tempfile.TemporaryDirectory(prefix='guard-native-check-') as folder:
     work = Path(folder)
@@ -76,4 +76,4 @@ public static void start(android.content.Context c,String a,String b,String d)th
                                                'Prefs.java', 'AppLog.java')),
                     ROOT / 'android-tv/tests/GuardChecks.java'], check=True)
     subprocess.run([JDK / 'bin/java', '-Dfile.encoding=UTF-8', '-cp', str(classes) + os.pathsep + dependencies,
-                    'com.pilipala.marcomovie.GuardChecks', work], check=True)
+                    'com.novabox.app.GuardChecks', work], check=True)

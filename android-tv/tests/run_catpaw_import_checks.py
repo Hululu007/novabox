@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory(prefix="tv-catpaw-import-") as tmp:
             "-Dfixture.files=" + str(work / "files"),
             "-cp",
             os.pathsep.join(map(str, cp)),
-            "com.pilipala.marcomovie.TvCatPawImportChecks",
+            "com.novabox.app.TvCatPawImportChecks",
         ],
         check=True,
         cwd=ROOT,

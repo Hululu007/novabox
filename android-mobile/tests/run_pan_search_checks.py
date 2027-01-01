@@ -117,7 +117,7 @@ with tempfile.TemporaryDirectory(prefix="mobile-pan-search-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.PanSearchAdversarialChecks",
+            "com.novabox.app.PanSearchAdversarialChecks",
         ],
         cwd=ROOT,
         check=True,

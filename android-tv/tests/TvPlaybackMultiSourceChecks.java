@@ -1,6 +1,6 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
-import com.pilipala.marcomovie.hud.FastForwardScrubCapsule;
+import com.novabox.app.hud.FastForwardScrubCapsule;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -1197,7 +1197,7 @@ public final class TvPlaybackMultiSourceChecks {
     }
 
     private static void testSourceCodeStructuralGuards() throws Exception {
-        Path tvSrc = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path tvSrc = Paths.get("android-tv/src/main/java/com/novabox/app");
         String loadingSrc =
                 new String(
                         Files.readAllBytes(tvSrc.resolve("PlaybackLoading.java")),

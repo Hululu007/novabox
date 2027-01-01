@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory(prefix="tv-decoder-checks-") as tmp:
             "-Xlint:-options",
             "-d",
             str(failure_out),
-            str(ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/PlaybackFailure.java"),
+            str(ROOT / "android-tv/src/main/java/com/novabox/app/PlaybackFailure.java"),
             str(ROOT / "android-tv/tests/PlaybackFailureChecks.java"),
         ],
         check=True,
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix="tv-decoder-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             str(failure_out),
-            "com.pilipala.marcomovie.PlaybackFailureChecks",
+            "com.novabox.app.PlaybackFailureChecks",
         ],
         check=True,
     )
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix="tv-decoder-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             os.pathsep.join(str(p) for p in runtime_cp),
-            "com.pilipala.marcomovie.DecoderAudioFallbackChecks",
+            "com.novabox.app.DecoderAudioFallbackChecks",
         ],
         check=True,
     )

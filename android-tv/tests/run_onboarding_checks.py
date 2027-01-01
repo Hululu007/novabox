@@ -37,7 +37,7 @@ def main() -> int:
     tv_lockup = ROOT / "android-tv/src/main/res/drawable-nodpi/tv_setup_brand_lockup.png"
     if tv_lockup.read_bytes() != brand_master.read_bytes():
         raise SystemExit("TV onboarding must use the unchanged dark-background brand lockup")
-    java = ROOT / "android-tv/src/main/java/com/pilipala/marcomovie"
+    java = ROOT / "android-tv/src/main/java/com/novabox/app"
     tv_text = (java / "TvCompactSetup.java").read_text(encoding="utf-8")
     demo_text = (java / "TvGuideDemoView.java").read_text(encoding="utf-8")
     activity = (java / "MainActivity.java").read_text(encoding="utf-8")
@@ -96,21 +96,21 @@ def main() -> int:
     )
     generated_r = out / "R.java"
     generated_r.write_text(
-        "package com.pilipala.marcomovie; final class R { "
+        "package com.novabox.app; final class R { "
         "static final class drawable { static final int tv_setup_brand_lockup = 1, tv_setup_cinema_welcome = 2, tv_setup_cinema_source = 3; } }",
         encoding="utf-8",
     )
     app_sources = [
         generated_r,
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/TvCompactSetup.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/TvSetupGuide.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/TvGuideDemoView.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/UiCompat.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/MotionLoop.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/MotionSpring.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/TvAppleGuideStageView.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/OnboardingScreen.java",
-        ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/FirstPlayGestureHint.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/TvCompactSetup.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/TvSetupGuide.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/TvGuideDemoView.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/UiCompat.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/MotionLoop.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/MotionSpring.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/TvAppleGuideStageView.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/OnboardingScreen.java",
+        ROOT / "android-tv/src/main/java/com/novabox/app/FirstPlayGestureHint.java",
         ROOT / "android-tv/tests/OnboardingStateChecks.java",
     ]
 
@@ -158,7 +158,7 @@ def main() -> int:
             tool("java"),
             "-cp",
             f"{out}{os.pathsep}{android_jar}",
-            "com.pilipala.marcomovie.OnboardingStateChecks",
+            "com.novabox.app.OnboardingStateChecks",
             str(manifest),
         ],
         check=True,

@@ -91,7 +91,7 @@ def main():
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvLiveMergeChecks",
+                "com.novabox.app.TvLiveMergeChecks",
             ],
             cwd=ROOT,
             check=True,

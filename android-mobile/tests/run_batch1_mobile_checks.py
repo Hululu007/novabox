@@ -17,11 +17,11 @@ JDK = resolve_jdk_bin()
 
 def verify_060_counterexamples():
     old_movie = subprocess.check_output(
-        ['git', 'show', '36333b602697ec02afeb3587f273acd7f150b27c:android/src/main/java/com/pilipala/marcomovie/MoviePlayer.java'],
+        ['git', 'show', '36333b602697ec02afeb3587f273acd7f150b27c:android/src/main/java/com/novabox/app/MoviePlayer.java'],
         cwd=ROOT,
     ).decode('utf-8')
     old_mpv = subprocess.check_output(
-        ['git', 'show', '36333b602697ec02afeb3587f273acd7f150b27c:android/src/main/java/com/pilipala/marcomovie/MpvPlayer.java'],
+        ['git', 'show', '36333b602697ec02afeb3587f273acd7f150b27c:android/src/main/java/com/novabox/app/MpvPlayer.java'],
         cwd=ROOT,
     ).decode('utf-8')
     idx = old_movie.index('public java.util.List<String> mediaBadges()')
@@ -55,7 +55,7 @@ def main():
                 '-Dfile.encoding=UTF-8',
                 '-cp',
                 run_cp,
-                'com.pilipala.marcomovie.Batch1MobileChecks',
+                'com.novabox.app.Batch1MobileChecks',
                 str(ROOT),
             ],
             cwd=ROOT,

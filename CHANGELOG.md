@@ -1179,7 +1179,7 @@ iPhone 仍需完成指定订阅及插件线路的独立运行、实际播放验�
   - **Flutter（iOS / 跨平台端 `player_screen.dart` & `detail_screen.dart`）**：修复此前 600ms 延迟定时器在 `.m3u8` 流尚未解析出时长前就提前清空 `_pendingResumeMs` 导致跳转失效的问题；改为向 `Media` 传入原生 `start` 起始时间点、在 `duration > 0` 时精准执行 `seek` 并带 550ms 二次校验防回跳，同时在暂停、切集、退后台及退出播放时立即持久化进度，防止加载期 `00:00` 覆盖已有进度；详情页主播放按钮（直接显示 `续播 xx:xx`）、集数胶囊、16:9 剧集卡片与全部剧集网格点击已看集数时均自动恢复至上次退出秒数。
   - **Android 原生端（`PlaybackController.java`、`PlaybackControls.java`、`CatalogScreen.java`、`MobileDetailScreen.java`）**：修复 `onPrepared` 中异步 `seekTo` 后立即执行 `savePlaybackHistoryOnPrepared` 将历史进度重置为 `0` 的缺陷；在 `resolvePlayer` 中自动关联当前剧集已存断点、在 `prepared()` 与 `tick()` 中双重保障 HLS 流跳转并调用 `recordUserSeek` 锁定进度显示，切源/退后台/退出时严禁以 `0` 覆盖有效历史时间戳。
 - **新增 Android 4.0+（`API 14+`）老设备专属轻量版安装包（`NovaBox-0.4.34-lite.apk`）**：
-  - 独立模块 `com.pilipala.marcomovie.lite`（`minSdkVersion="14"`，支持 Android 4.0 Ice Cream Sandwich 及以上老旧电视、机顶盒与老手机，可与标准版并存安装），直接基于官方 API 14 平台库编译并强制单 DEX（Single-DEX）与 v1（JAR）+ v2 全签名兼容。
+  - 独立模块 `com.novabox.app.lite`（`minSdkVersion="14"`，支持 Android 4.0 Ice Cream Sandwich 及以上老旧电视、机顶盒与老手机，可与标准版并存安装），直接基于官方 API 14 平台库编译并强制单 DEX（Single-DEX）与 v1（JAR）+ v2 全签名兼容。
   - 支持局域网手机扫码推送配置与直接输入 HTTP(S) 配置地址、带注释 JSON 配置解析、分类标签筛选、关键词搜索、多线路选集以及遥控器方向键 / 触屏手势（滑动快进快退、进度条拖动）播放控制。
 - **修复创维/酷开等电视切换片源显示「加载失败」后持续闪退死循环的问题**：
   - **片源加载闪退保护锁（`Prefs.LOADING_SITE`）**：在启动自动加载或手动切换片源前写入持久化哨兵标记，仅当片源完成加载响应后清除；若某个片源在初始化或扩展执行期间触发底层崩溃/闪退，下次启动应用时会自动检测并重置问题片源选择、安全回到片源选择首页并提示用户，彻底杜绝因单一问题片源导致应用每次打开即闪退的死循环。

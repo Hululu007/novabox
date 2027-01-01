@@ -3,8 +3,8 @@ import os, subprocess, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-HOME = 'android-tv/src/main/java/com/pilipala/marcomovie/HomeScreen.java'
-OLD_HOME = 'android/src/main/java/com/pilipala/marcomovie/HomeScreen.java'
+HOME = 'android-tv/src/main/java/com/novabox/app/HomeScreen.java'
+OLD_HOME = 'android/src/main/java/com/novabox/app/HomeScreen.java'
 JAVA = Path(os.environ['MARCOMOVIE_JDK']) / 'bin'
 SUFFIX = '.exe' if os.name == 'nt' else ''
 old = subprocess.check_output(['git','show','6a6db2aa35ce1091aa1272b03a0084a20f27068f:'+OLD_HOME], cwd=ROOT).decode('utf8')

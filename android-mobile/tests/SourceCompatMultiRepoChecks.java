@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.github.catvod.Proxy;
 import com.github.catvod.crawler.Spider;

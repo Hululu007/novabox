@@ -181,7 +181,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvAdversarialStreamingAudioChecks",
+                "com.novabox.app.TvAdversarialStreamingAudioChecks",
             ],
             cwd=ROOT,
             capture_output=True,

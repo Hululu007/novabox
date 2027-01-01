@@ -30,7 +30,7 @@ def main() -> int:
                 "-Dsun.net.http.allowRestrictedHeaders=true",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvEmbyConnectChecks",
+                "com.novabox.app.TvEmbyConnectChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

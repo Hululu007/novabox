@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -732,7 +732,7 @@ public final class TvAdversarialSyncNasSearchChecks {
         String scSrc =
                 readUtf8(
                         root.resolve(
-                                "android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java"));
+                                "android-tv/src/main/java/com/novabox/app/SourceController.java"));
         int idx = scSrc.indexOf("private static boolean accountEngineInUse(");
         if (idx >= 0) {
             int end = Math.min(scSrc.length(), idx + 1100);
@@ -948,7 +948,7 @@ public final class TvAdversarialSyncNasSearchChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/MoviePlayer.java")),
+                                        "android-tv/src/main/java/com/novabox/app/MoviePlayer.java")),
                         StandardCharsets.UTF_8);
         int fnosSessIdx = moviePlayerSrc.indexOf("options.has(\"fnosSession\")");
         if (fnosSessIdx >= 0) {
@@ -972,7 +972,7 @@ public final class TvAdversarialSyncNasSearchChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/FnosClient.java")),
+                                        "android-tv/src/main/java/com/novabox/app/FnosClient.java")),
                         StandardCharsets.UTF_8);
         if (fnosClientSrc.contains("isFnosRelayHost(url.getHost())")
                 && fnosClientSrc.contains("isFnosRelayHost(targetHost)")) {
@@ -1457,7 +1457,7 @@ public final class TvAdversarialSyncNasSearchChecks {
         }
 
         // 3.5 Verify source-level wiring across all 7 search entry points
-        Path pkgDir = root.resolve("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path pkgDir = root.resolve("android-tv/src/main/java/com/novabox/app");
         String homeSrc = readUtf8(pkgDir.resolve("HomeScreen.java"));
         String detailHostSrc = readUtf8(pkgDir.resolve("TvDetailHost.java"));
         String detailPopupSrc = readUtf8(pkgDir.resolve("TvDetailAllSourceSearchDialog.java"));

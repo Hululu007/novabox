@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.app.Activity;
 import android.view.View;
@@ -241,15 +241,15 @@ public final class MobileQuarkAndFluencyChecks {
 
     private static void testNoStrongViewOrActivityRefsInWeakCaches() throws Exception {
         assertNoStrongViewOrActivityFields(
-                Class.forName("com.pilipala.marcomovie.MobileMotion$PressController"), false);
+                Class.forName("com.novabox.app.MobileMotion$PressController"), false);
         assertNoStrongViewOrActivityFields(
-                Class.forName("com.pilipala.marcomovie.MobileDetailScreen$EpisodeCardHolder"),
+                Class.forName("com.novabox.app.MobileDetailScreen$EpisodeCardHolder"),
                 true);
         assertNoStrongViewOrActivityFields(
-                Class.forName("com.pilipala.marcomovie.MobileDetailScreen$EpisodeSelectionState"),
+                Class.forName("com.novabox.app.MobileDetailScreen$EpisodeSelectionState"),
                 true);
         assertNoStrongViewOrActivityFields(
-                Class.forName("com.pilipala.marcomovie.ImageLoader$TitlePosterWaiter"), true);
+                Class.forName("com.novabox.app.ImageLoader$TitlePosterWaiter"), true);
     }
 
     private static void testSourceControllerNoMainActivityMonitorLock(Path mobileSrc)

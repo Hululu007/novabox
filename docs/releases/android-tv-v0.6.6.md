@@ -32,6 +32,6 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`）。
+- **正式包名**：`com.novabox.app`（TV edition，`minSdk 23` / `targetSdk 28`）。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。
 - 说明：最终构建提交哈希、APK 与源码包 SHA-256 校验值见对应 GitHub Release 发布页及 [platform-releases.md](../platform-releases.md)。

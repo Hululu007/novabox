@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -62,7 +62,7 @@ public final class Tv063Batch3Checks {
 
     private static void checkQrBubbleCaptureAndLayout() throws Exception {
         String bubbleSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/NetdiskQrBubble.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/NetdiskQrBubble.java");
         int armStart = bubbleSrc.indexOf("static void arm(");
         int armEnd = bubbleSrc.indexOf("static boolean tryCapturePluginQrWindow(");
         String armBody =
@@ -103,7 +103,7 @@ public final class Tv063Batch3Checks {
                                 false, true, true, false, 48, 128));
 
         String stylerSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/PluginDialogStyler.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/PluginDialogStyler.java");
         check(
                 "PluginDialogStyler compacts standalone QR dialogs on TV (380dp) and supports sub-panel QR",
                 stylerSrc.contains("isQrDialog")
@@ -226,11 +226,11 @@ public final class Tv063Batch3Checks {
                 parsedSynthB.sites.size() == 2 && "配置中心B".equals(parsedSynthB.sites.get(0).name));
 
         String accountSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/AccountPanel.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/AccountPanel.java");
         String pickerSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/SourcePicker.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/SourcePicker.java");
         String scSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/SourceController.java");
         check(
                 "AccountPanel renders inline multi-Config-Center tabs & ConfigLibrary merge bar",
                 accountSrc.contains("account-config-center-tabs")
@@ -316,12 +316,12 @@ public final class Tv063Batch3Checks {
                 "val-1".equals(v1) && "val-2".equals(v2));
 
         String mainSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/MainActivity.java");
         String scSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/SourceController.java");
         String doubanSrc =
                 readSrc(
-                        "android-tv/src/main/java/com/pilipala/marcomovie/DoubanScoreRepository.java");
+                        "android-tv/src/main/java/com/novabox/app/DoubanScoreRepository.java");
         check(
                 "MainActivity.engines uses access-order LRU LinkedHashMap and SourceController caps TV engines",
                 mainSrc.contains("new LinkedHashMap<>(16, 0.75f, true)")
@@ -337,17 +337,17 @@ public final class Tv063Batch3Checks {
     }
 
     private static void checkIssue74TvAnrAndMemoryBudget() throws Exception {
-        String cspSrc = readSrc("android-tv/src/main/java/com/pilipala/marcomovie/CspEngine.java");
+        String cspSrc = readSrc("android-tv/src/main/java/com/novabox/app/CspEngine.java");
         String castSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/CastService.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/CastService.java");
         String mainSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/MainActivity.java");
         String scSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/SourceController.java");
         String homeSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/HomeScreen.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/HomeScreen.java");
         String posterSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/ImmersivePoster.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/ImmersivePoster.java");
 
         check(
                 "CspEngine decouples loader() LOADER_LOCK from lock-free syncAllPluginActivities()",
@@ -390,7 +390,7 @@ public final class Tv063Batch3Checks {
                 eff192 == 192L * 1024L * 1024L
                         && MpvPlayer.mpvBufferBytes(eff192, false) <= 32 * 1024 * 1024);
 
-        String mpvSrc = readSrc("android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+        String mpvSrc = readSrc("android-tv/src/main/java/com/novabox/app/MpvPlayer.java");
         check(
                 "MpvPlayer offloads MPVLib.destroy(), serializes with MPV_NATIVE_LOCK, fixes released & volatile hdrChangedListener",
                 mpvSrc.contains("MPV_NATIVE_LOCK")
@@ -408,7 +408,7 @@ public final class Tv063Batch3Checks {
                         && !VideoOutput.shouldSkipSurfacePixelCopy(false, false, false, true));
 
         String pbCtrlSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/PlaybackController.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/PlaybackController.java");
         check(
                 "PlaybackController wires surface.setExternalNativeRenderer(ready instanceof MpvPlayer)",
                 pbCtrlSrc.contains("surface.setExternalNativeRenderer(")
@@ -446,7 +446,7 @@ public final class Tv063Batch3Checks {
                         && !UpdateScreen.shouldPreferDirectInstallOnTv(true, true));
 
         String updateSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/UpdateScreen.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/UpdateScreen.java");
         check(
                 "UpdateScreen.result surfaces showInstallBlockedDialog() on TV install failure",
                 updateSrc.contains("shouldPreferDirectInstallOnTv(a.isTvDevice(), false)")
@@ -496,9 +496,9 @@ public final class Tv063Batch3Checks {
         // 4. Source wiring: resetEpisodeTransientState calls resetMarkers(), markers() self-heals,
         //    and TvMarkerHost.confirm propagates series skip seconds to VideoSkipStore
         String ctrlSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/PlaybackControls.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/PlaybackControls.java");
         String hostSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/TvMarkerHost.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/TvMarkerHost.java");
         int resetStart = ctrlSrc.indexOf("void resetEpisodeTransientState()");
         int resetEnd = ctrlSrc.indexOf("private void cancelPendingSkipTap()");
         String resetBody =
@@ -520,7 +520,7 @@ public final class Tv063Batch3Checks {
     private static void checkTv064Regressions() throws Exception {
         check(
                 "SleepTimerSheet exposes 45-minute preset MODE_45M == 3",
-                com.pilipala.marcomovie.hud.SleepTimerSheet.MODE_45M == 3);
+                com.novabox.app.hud.SleepTimerSheet.MODE_45M == 3);
         check(
                 "TvSeriesScraper preserves year inside title (请回答1988)",
                 "请回答1988".equals(TvSeriesScraper.cleanWorkTitle("请回答1988")));
@@ -534,7 +534,7 @@ public final class Tv063Batch3Checks {
         netdisk.api = "https://pansou.example/api";
         check("Cms.Site.isNetdiskSite recognizes netdisk search sources", netdisk.isNetdiskSite());
         String multiStoreSrc =
-                readSrc("android-tv/src/main/java/com/pilipala/marcomovie/TvMultiSourceStore.java");
+                readSrc("android-tv/src/main/java/com/novabox/app/TvMultiSourceStore.java");
         check(
                 "TvMultiSourceStore preserves _marco_depots multi-warehouse metadata",
                 multiStoreSrc.contains("_marco_depots"));

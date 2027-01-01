@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
@@ -45,7 +45,7 @@ public final class TvSevenDeliverablesChecks {
         return new String(
                 Files.readAllBytes(
                         root.resolve(
-                                "android-tv/src/main/java/com/pilipala/marcomovie/" + fileName)),
+                                "android-tv/src/main/java/com/novabox/app/" + fileName)),
                 StandardCharsets.UTF_8);
     }
 

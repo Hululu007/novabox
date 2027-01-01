@@ -19,7 +19,7 @@ def main() -> int:
             "-Dfile.encoding=UTF-8",
             "-cp",
             os.pathsep.join(map(str, cp)),
-            "com.pilipala.marcomovie.MobilePinyinSuggestChecks",
+            "com.novabox.app.MobilePinyinSuggestChecks",
             str(ROOT),
         ]
         res = subprocess.run(cmd, cwd=str(ROOT))

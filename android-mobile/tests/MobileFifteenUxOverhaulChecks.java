@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import org.json.JSONObject;
 
@@ -30,7 +30,7 @@ public final class MobileFifteenUxOverhaulChecks {
         File srcRoot =
                 args.length > 0
                         ? new File(args[0])
-                        : new File("android-mobile/src/main/java/com/pilipala/marcomovie");
+                        : new File("android-mobile/src/main/java/com/novabox/app");
 
         testCrash5e569f80AndWalletPhysics(srcRoot);
         testHomeHeroCategoryAndPanSearch(srcRoot);
@@ -2253,7 +2253,7 @@ public final class MobileFifteenUxOverhaulChecks {
         String sanitizedLiveWithFile =
                 Prefs.sanitizeUserData(
                         Prefs.LIVE_SOURCES_JSON,
-                        "[{\"name\":\"恶意\",\"url\":\"file:///data/data/com.pilipala.marcomovie/prefs.xml\",\"enabled\":true},"
+                        "[{\"name\":\"恶意\",\"url\":\"file:///data/data/com.novabox.app/prefs.xml\",\"enabled\":true},"
                                 + "{\"name\":\"合法\",\"url\":\"https://live.test/ok.m3u\",\"enabled\":true}]");
         String sanitizedLiveCorrupt = Prefs.sanitizeUserData(Prefs.LIVE_SOURCES_JSON, "[broken]");
         String sanitizedOvWithFile =

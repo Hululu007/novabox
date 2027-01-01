@@ -31,7 +31,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvSearchVoiceIntentAndIssueFixesChecks",
+                "com.novabox.app.TvSearchVoiceIntentAndIssueFixesChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

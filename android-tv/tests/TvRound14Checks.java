@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -98,7 +98,7 @@ public final class TvRound14Checks {
                 "All existing Hero/Ambient/Navigation timing constants preserved intact");
 
         // 3. Structural wiring verification on real production sources
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String homeSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("HomeScreen.java")),
@@ -251,7 +251,7 @@ public final class TvRound14Checks {
                 "When title suggestions matched (e.g. zmsr -> 走马上任), left-pane separates single-char pinyin vs title suggestions");
 
         // 6. Structural verification of Snapshot + show(resuming) + MainActivity focus guard
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String searchSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("GlobalSearchScreen.java")),
@@ -499,7 +499,7 @@ public final class TvRound14Checks {
                 "Legacy lastChannel without confirmed last_success_v1 still refuses unverified auto-play");
 
         // Structural verification of PlaybackController & LiveController wiring
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String playSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("PlaybackController.java")),

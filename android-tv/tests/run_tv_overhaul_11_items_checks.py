@@ -112,7 +112,7 @@ def main() -> int:
                 "-Dsun.net.http.allowRestrictedHeaders=true",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvOverhaul11ItemsChecks",
+                "com.novabox.app.TvOverhaul11ItemsChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

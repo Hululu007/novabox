@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 SRC = (Path(__file__).resolve().parents[1] /
-       "src/main/java/com/pilipala/marcomovie")
+       "src/main/java/com/novabox/app")
 
 
 def source(name):

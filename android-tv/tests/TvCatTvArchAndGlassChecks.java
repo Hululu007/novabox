@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.IOException;
 import java.io.InterruptedIOException;
@@ -44,7 +44,7 @@ public final class TvCatTvArchAndGlassChecks {
         return new String(
                 Files.readAllBytes(
                         root.resolve(
-                                "android-tv/src/main/java/com/pilipala/marcomovie/" + fileName)),
+                                "android-tv/src/main/java/com/novabox/app/" + fileName)),
                 StandardCharsets.UTF_8);
     }
 

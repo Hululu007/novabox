@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.SharedPreferences;
 import com.github.catvod.spider.Cloud_quark;

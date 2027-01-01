@@ -1,7 +1,7 @@
-import com.pilipala.marcomovie.MobileEmbyLibrary;
-import com.pilipala.marcomovie.LiveCatalog;
-import com.pilipala.marcomovie.LiveEpgService;
-import com.pilipala.marcomovie.LiveQualityPolicy;
+import com.novabox.app.MobileEmbyLibrary;
+import com.novabox.app.LiveCatalog;
+import com.novabox.app.LiveEpgService;
+import com.novabox.app.LiveQualityPolicy;
 import java.io.*;
 import java.net.URL;
 import java.nio.file.*;

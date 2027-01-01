@@ -24,7 +24,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 os.pathsep.join(map(str, cp)),
-                "com.pilipala.marcomovie.MotionTokenChecks",
+                "com.novabox.app.MotionTokenChecks",
                 str(ROOT),
             ],
             cwd=ROOT,

@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -861,11 +861,11 @@ public final class MobileArtworkClearLogoChecks {
                 !before.cacheKey().equals(after.cacheKey()),
                 "Late explicit backdrop bypasses poster-only cache");
         String[] newFiles = {
-            "android-mobile/src/main/java/com/pilipala/marcomovie/MobileClearLogoAudit.java",
-            "android-mobile/src/main/java/com/pilipala/marcomovie/MobileClearLogoResolver.java",
-            "android-mobile/src/main/java/com/pilipala/marcomovie/MobileHeroArtworkResolver.java",
-            "android-mobile/src/main/java/com/pilipala/marcomovie/MobileImmersiveBackdropView.java",
-            "android-mobile/src/main/java/com/pilipala/marcomovie/MobileArtisticTitleView.java"
+            "android-mobile/src/main/java/com/novabox/app/MobileClearLogoAudit.java",
+            "android-mobile/src/main/java/com/novabox/app/MobileClearLogoResolver.java",
+            "android-mobile/src/main/java/com/novabox/app/MobileHeroArtworkResolver.java",
+            "android-mobile/src/main/java/com/novabox/app/MobileImmersiveBackdropView.java",
+            "android-mobile/src/main/java/com/novabox/app/MobileArtisticTitleView.java"
         };
         for (String rel : newFiles) {
             String src = Files.readString(root.resolve(rel), StandardCharsets.UTF_8);
@@ -880,7 +880,7 @@ public final class MobileArtworkClearLogoChecks {
         String backdropCode =
                 Files.readString(
                                 root.resolve(
-                                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileImmersiveBackdropView.java"),
+                                        "android-mobile/src/main/java/com/novabox/app/MobileImmersiveBackdropView.java"),
                                 StandardCharsets.UTF_8)
                         .replaceAll("(?s)/\\*.*?\\*/", "")
                         .replaceAll("//.*", "");
@@ -893,7 +893,7 @@ public final class MobileArtworkClearLogoChecks {
         String titleSrc =
                 Files.readString(
                         root.resolve(
-                                "android-mobile/src/main/java/com/pilipala/marcomovie/MobileArtisticTitleView.java"),
+                                "android-mobile/src/main/java/com/novabox/app/MobileArtisticTitleView.java"),
                         StandardCharsets.UTF_8);
         check(
                 titleSrc.contains("IMPORTANT_FOR_ACCESSIBILITY_YES")
@@ -1043,13 +1043,13 @@ public final class MobileArtworkClearLogoChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileDetailScreen.java")),
+                                        "android-mobile/src/main/java/com/novabox/app/MobileDetailScreen.java")),
                         StandardCharsets.UTF_8);
         String resolverSrc =
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileHeroArtworkResolver.java")),
+                                        "android-mobile/src/main/java/com/novabox/app/MobileHeroArtworkResolver.java")),
                         StandardCharsets.UTF_8);
         check(
                 detailSrc.contains("immersiveBackdrop.canAcceptArtwork(")

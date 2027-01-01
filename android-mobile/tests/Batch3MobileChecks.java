@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -1241,7 +1241,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         final java.util.List<Long> seenOffsets = new java.util.ArrayList<>();
@@ -1505,7 +1505,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         MapPrefs prefsA = new MapPrefs();
@@ -1575,7 +1575,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         MapPrefs prefsA2 = new MapPrefs();
@@ -1634,7 +1634,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         UpdateManager mgrA3 =
@@ -1673,7 +1673,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         byte[] sameVerBytes =
@@ -1747,7 +1747,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         UpdateManager mgrC =
@@ -1789,7 +1789,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         byte[] highSdkBytes =
@@ -1829,7 +1829,7 @@ public final class Batch3MobileChecks {
 
                     @Override
                     public String getPackageName() {
-                        return "com.pilipala.marcomovie";
+                        return "com.novabox.app";
                     }
                 };
         JSONObject offerJson = makeDedicatedMobileFeed("0.7.32", 132, 23);

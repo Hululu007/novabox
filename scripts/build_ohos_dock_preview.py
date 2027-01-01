@@ -40,7 +40,7 @@ def build(workspace, tools, component_snapshots=False, plain=False):
         })
     write_json(workspace / "entry/build-profile.json5", {"apiType": "stageMode", "targets": [{"name": "default"}]})
     write_json(workspace / "AppScope/app.json5", {"app": {
-        "bundleName": "com.pilipala.marcomovie.preview", "vendor": "Pilipala",
+        "bundleName": "com.novabox.app.preview", "vendor": "Pilipala",
         "versionCode": 1, "versionName": "1.0.0", "icon": "$media:icon", "label": "$string:app_name",
     }})
     write_json(workspace / "AppScope/resources/base/element/string.json", {

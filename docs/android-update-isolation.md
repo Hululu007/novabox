@@ -7,7 +7,7 @@ or physical-device checks.
 
 ## Edition and channel
 
-The installed APK's `com.pilipala.marcomovie.EDITION` metadata chooses the update
+The installed APK's `com.novabox.app.EDITION` metadata chooses the update
 edition. Screen size, orientation, touch input and TV mode do not change it.
 Only `mobile` and `tv` are accepted; absent or unknown values stop the update.
 

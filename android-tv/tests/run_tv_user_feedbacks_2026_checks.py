@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from android_compile_support import SUFFIX, compile_real_android_sources, resolve_jdk_bin
 
 ROOT = Path(__file__).resolve().parents[2]
-TV_SRC = ROOT / "android-tv/src/main/java/com/pilipala/marcomovie"
+TV_SRC = ROOT / "android-tv/src/main/java/com/novabox/app"
 JDK = resolve_jdk_bin()
 
 RUNTIME_SHIMS = {
@@ -160,7 +160,7 @@ with tempfile.TemporaryDirectory(prefix="tv-user-feedbacks-2026-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             os.pathsep.join(full_cp),
-            "com.pilipala.marcomovie.TvUserFeedbacks2026Checks",
+            "com.novabox.app.TvUserFeedbacks2026Checks",
             str(TV_SRC),
         ],
         cwd=ROOT,

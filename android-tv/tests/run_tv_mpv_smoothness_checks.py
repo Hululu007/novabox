@@ -29,7 +29,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvMpvSmoothnessChecks",
+                "com.novabox.app.TvMpvSmoothnessChecks",
             ],
             cwd=ROOT,
             capture_output=True,

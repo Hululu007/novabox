@@ -133,7 +133,7 @@
 2. **M1 规格徽章接线点明确**
    - **Android 手机/平板**：接线点在 `MobileDetailScreen.java`（而非 `DetailScreen.java` 单独覆盖全部）。
    - **Android TV**：接线点仅限 `TvV17DetailScreen.java` 与 `DetailScreen.java`（`renderEpisodes` 选集弹窗线路胶囊）；`TvDetailHost.java` 在 §4.1 中为只读，不得修改。注意 `TvV17DetailScreen.java:456` 的 `extractFilenameFromUrl` 使用了会把字面量 `'+'` 转为空格的 `URLDecoder.decode`，M1 提取规格徽章时必须直接对原始 `episode.url` / `episode.name` 调用 `badge-rules.json` 定义的保 `'+'` 百分号归一化逻辑。
-   - **Android Lite**：接线点在 `lite/src/main/java/com/pilipala/marcomovie/lite/LiteActivity.java`（详情页元数据行 `:3977` 与线路胶囊 `:4114`，需在 Wave 1 启动前纳入 M1 允许最小接线白名单）。
+   - **Android Lite**：接线点在 `lite/src/main/java/com/novabox/app/lite/LiteActivity.java`（详情页元数据行 `:3977` 与线路胶囊 `:4114`，需在 Wave 1 启动前纳入 M1 允许最小接线白名单）。
    - **Flutter**：接线点在 `flutter/lib/ui/detail_screen.dart` 与 `flutter/lib/ui/windows_detail.dart`（仅线路胶囊处），且严禁修改 `flutter/lib/ui/tv/**`（只读）。
 3. **HarmonyOS 共享 `flutter/lib/` 带来的硬性隔离约束**
    - `flutter/ohos/` 与 `flutter/lib/ui/tv/**` 为只读目录；本机未安装 HarmonyOS 工具链（无 `hvigorw` / `ohpm` / `hdc`），无法在本地执行 `.hap` 编译。

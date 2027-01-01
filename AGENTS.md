@@ -11,8 +11,8 @@
    - **禁止跨端同步**：除非用户明确提出「同时改两端」，否则修改 `android-tv/` 时不得顺带改动 `android-mobile/`，修改 `android-mobile/` 时也不得顺带改动 `android-tv/`。两端 UI、交互、设置项、功能节奏与版本号完全各自独立。
 
 2. **包名、签名与更新隔离**：
-   - 电视端与手机端**保持包名 `com.pilipala.marcomovie` 与原正式签名不变**（保证现有电视与手机老用户可无缝覆盖升级且不丢失本地配置与收藏）。
-   - 两端通过 `AndroidManifest.xml` 中的 `com.pilipala.marcomovie.EDITION`（`tv` / `mobile`）与独立更新通道（`updates/android-tv.json` / `updates/android-mobile.json`）严格隔离，严禁混发或跨通道覆盖。
+   - 电视端与手机端**保持包名 `com.novabox.app` 与原正式签名不变**（保证现有电视与手机老用户可无缝覆盖升级且不丢失本地配置与收藏）。
+   - 两端通过 `AndroidManifest.xml` 中的 `com.novabox.app.EDITION`（`tv` / `mobile`）与独立更新通道（`updates/android-tv.json` / `updates/android-mobile.json`）严格隔离，严禁混发或跨通道覆盖。
 
 3. **跨平台公共层约束**：
    - `shared/script-host/`（`python-host` / `js-host` / `python-native`）服务于 Flutter / iOS 与跨平台单测；`android-tv/src/main/assets/` 与 `android-mobile/src/main/assets/` 各自保留独立副本，互不耦合。

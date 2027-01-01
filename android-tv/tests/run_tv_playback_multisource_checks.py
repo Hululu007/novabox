@@ -152,7 +152,7 @@ with tempfile.TemporaryDirectory(prefix="tv-playback-ms-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.TvPlaybackMultiSourceChecks",
+            "com.novabox.app.TvPlaybackMultiSourceChecks",
             str(work_dir / "store"),
         ],
         cwd=ROOT,

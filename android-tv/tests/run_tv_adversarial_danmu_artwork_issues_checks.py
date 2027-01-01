@@ -359,7 +359,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 os.pathsep.join(ordered_cp),
-                "com.pilipala.marcomovie.TvAdversarialDanmuArtworkIssuesChecks",
+                "com.novabox.app.TvAdversarialDanmuArtworkIssuesChecks",
             ],
             cwd=ROOT,
             capture_output=True,

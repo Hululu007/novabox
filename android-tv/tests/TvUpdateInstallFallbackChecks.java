@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.Intent;
 import android.content.pm.PackageInstaller;
@@ -28,7 +28,7 @@ public final class TvUpdateInstallFallbackChecks {
     private static String readTvSrc(String fileName) throws Exception {
         return new String(
                 Files.readAllBytes(
-                        Paths.get("android-tv/src/main/java/com/pilipala/marcomovie/" + fileName)),
+                        Paths.get("android-tv/src/main/java/com/novabox/app/" + fileName)),
                 StandardCharsets.UTF_8);
     }
 

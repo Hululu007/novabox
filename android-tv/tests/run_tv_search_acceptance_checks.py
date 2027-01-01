@@ -31,7 +31,7 @@ def main() -> None:
             "-Dfile.encoding=UTF-8",
             "-cp",
             os.pathsep.join(map(str, cp)),
-            "com.pilipala.marcomovie.TvSearchAcceptanceChecks",
+            "com.novabox.app.TvSearchAcceptanceChecks",
             str(ROOT),
             args.cases,
         ]

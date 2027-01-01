@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

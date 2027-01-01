@@ -91,7 +91,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvMergedBranchFourItemsChecks",
+                "com.novabox.app.TvMergedBranchFourItemsChecks",
             ],
             cwd=str(ROOT),
             text=True,

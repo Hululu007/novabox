@@ -372,7 +372,7 @@ def main() -> int:
                 "-Dsun.net.http.allowRestrictedHeaders=true",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvAdversarialSyncNasSearchChecks",
+                "com.novabox.app.TvAdversarialSyncNasSearchChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

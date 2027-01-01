@@ -24,7 +24,7 @@ JDK = Path(os.environ.get('MARCOMOVIE_JDK', os.environ.get('JAVA_HOME', 'missing
 folder = ROOT / 'android-mobile/build/compat-check'
 folder.mkdir(exist_ok=True, parents=True)
 sources = [
-    ROOT / 'android-mobile/src/main/java/com/pilipala/marcomovie' / name
+    ROOT / 'android-mobile/src/main/java/com/novabox/app' / name
     for name in [
         'AppLog.java',
         'Cms.java',
@@ -59,7 +59,7 @@ result = subprocess.run(
         '-Dfile.encoding=UTF-8',
         '-cp',
         str(folder) + os.pathsep + str(jar),
-        'com.pilipala.marcomovie.CompatChecks',
+        'com.novabox.app.CompatChecks',
         str(ROOT),
     ],
     capture_output=True,

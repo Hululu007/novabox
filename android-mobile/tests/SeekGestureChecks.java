@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 public final class SeekGestureChecks {
     static int checks;

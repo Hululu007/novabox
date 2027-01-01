@@ -1,4 +1,4 @@
-import com.pilipala.marcomovie.MobileEmbyLibrary;
+import com.novabox.app.MobileEmbyLibrary;
 import java.util.*;
 import org.json.*;
 

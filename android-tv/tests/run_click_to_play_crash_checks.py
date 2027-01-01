@@ -29,7 +29,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvClickToPlayCrashHardeningChecks",
+                "com.novabox.app.TvClickToPlayCrashHardeningChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

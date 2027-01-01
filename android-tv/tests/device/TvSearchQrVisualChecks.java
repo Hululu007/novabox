@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;

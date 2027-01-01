@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
@@ -99,7 +99,7 @@ public final class TvMergedBranchFourItemsChecks {
 
     public static void main(String[] args) throws Exception {
         Path repoRoot = new File(".").getCanonicalFile().toPath();
-        Path tvJava = repoRoot.resolve("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path tvJava = repoRoot.resolve("android-tv/src/main/java/com/novabox/app");
         Path tvAssets = repoRoot.resolve("android-tv/src/main/assets");
 
         // ------------------------------------------------------------------

@@ -26,7 +26,7 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `NovaBox-0.6.0-mobile.apk`）。
+- **正式包名**：`com.novabox.app`（Mobile edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `NovaBox-0.6.0-mobile.apk`）。
 - **Mobile APK SHA-256**：`NovaBox-0.6.0-android-mobile.apk`（`100442580` B）— `addd9a3ae3a205dbbe4201730d14f0a0647916df02b21662c9bf793e03cd4fc2`。
 - **对应源码包 SHA-256**：`NovaBox-android-mobile-v0.6.0-source.zip`（`11053103` B）— `7ae636f2968e638c438f22579524ca5501e8afe7a581f3cdca1e20b91b4b81ab`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，覆盖安装保留配置、收藏与观看记录）。

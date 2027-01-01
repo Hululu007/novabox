@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from android_compile_support import SUFFIX, compile_real_android_sources, ensure_android_jar, resolve_jdk_bin
 
 ROOT = Path(__file__).resolve().parents[2]
-TV_SRC = ROOT / "android-tv/src/main/java/com/pilipala/marcomovie"
+TV_SRC = ROOT / "android-tv/src/main/java/com/novabox/app"
 JDK = resolve_jdk_bin()
 
 EXTRA_STUBS = {
@@ -328,7 +328,7 @@ with tempfile.TemporaryDirectory(prefix="tv-r4-workbench-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.R4DetailWorkbenchChecks",
+            "com.novabox.app.R4DetailWorkbenchChecks",
             str(work_dir / "store"),
         ],
         cwd=ROOT,

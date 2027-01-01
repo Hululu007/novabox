@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
@@ -42,7 +42,7 @@ public final class TvFiveIssuesRegressionChecks {
     private static String readTvSrc(String fileName) throws Exception {
         return new String(
                 Files.readAllBytes(
-                        Paths.get("android-tv/src/main/java/com/pilipala/marcomovie/" + fileName)),
+                        Paths.get("android-tv/src/main/java/com/novabox/app/" + fileName)),
                 StandardCharsets.UTF_8);
     }
 

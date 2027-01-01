@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -101,7 +101,7 @@ public final class TvMpvSmoothnessChecks {
                 new String(
                         Files.readAllBytes(
                                 Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java")),
+                                        "android-tv/src/main/java/com/novabox/app/MpvPlayer.java")),
                         StandardCharsets.UTF_8);
         check(
                 src.contains("MPVLib.setOptionString(\"fbo-format\", \"rgba8\")")

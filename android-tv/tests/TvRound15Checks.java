@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -271,7 +271,7 @@ public final class TvRound15Checks {
     }
 
     private static void testProductionSourceWiring() throws Exception {
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String searchSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("GlobalSearchScreen.java")),

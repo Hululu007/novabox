@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.view.View;
 
@@ -27,7 +27,7 @@ public final class TvFeedbackBatchChecks {
     }
 
     private static String readTvSrc(String relPath) throws Exception {
-        Path p = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie").resolve(relPath);
+        Path p = Paths.get("android-tv/src/main/java/com/novabox/app").resolve(relPath);
         return new String(Files.readAllBytes(p), StandardCharsets.UTF_8);
     }
 
@@ -41,13 +41,13 @@ public final class TvFeedbackBatchChecks {
         String textTombstone =
                 "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\n"
                         + "Build fingerprint: 'Hisense/VIDAA_TV/V1N_X:11/RTM1/1:user/release-keys'\n"
-                        + "pid: 8821, tid: 8910, name: marco-python >>> com.pilipala.marcomovie <<<\n"
+                        + "pid: 8821, tid: 8910, name: marco-python >>> com.novabox.app <<<\n"
                         + "signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------\n"
                         + "Abort message: 'Fatal Python error: PyEval_RestoreThread from https://secret.example/token=abc123'\n"
                         + "backtrace:\n"
                         + "    #00 pc 000000000004e2ac  /apex/com.android.runtime/lib/bionic/libc.so (abort+164)\n"
-                        + "    #01 pc 0000000000018a10  /data/app/~~abc/com.pilipala.marcomovie/lib/arm/libmarco_python.so (nativeCall+84)\n"
-                        + "    #02 pc 0000000000123456  /data/app/~~abc/com.pilipala.marcomovie/lib/arm/libpython3.11.so (Py_FatalError+32)\n";
+                        + "    #01 pc 0000000000018a10  /data/app/~~abc/com.novabox.app/lib/arm/libmarco_python.so (nativeCall+84)\n"
+                        + "    #02 pc 0000000000123456  /data/app/~~abc/com.novabox.app/lib/arm/libpython3.11.so (Py_FatalError+32)\n";
         String summary =
                 CrashReportStore.extractNativeTombstoneSummary(
                         new ByteArrayInputStream(textTombstone.getBytes(StandardCharsets.UTF_8)));
@@ -83,7 +83,7 @@ public final class TvFeedbackBatchChecks {
 
         // 1b2. APK-embedded offset frame + thread-name URL sanitization in text tombstone
         String apkFrameTombstone =
-                "pid: 9001, tid: 9002, name: https://secret.example/api?token=xyz >>> com.pilipala.marcomovie <<<\n"
+                "pid: 9001, tid: 9002, name: https://secret.example/api?token=xyz >>> com.novabox.app <<<\n"
                         + "signal 6 (SIGABRT), code -1\n"
                         + "backtrace:\n"
                         + "    #00 pc 00018a10  /data/app/base.apk!libmarco_python.so (offset 0x123000) (nativeCall+84)\n";

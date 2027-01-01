@@ -1,6 +1,6 @@
 # NovaBox Android Lite 0.5.4
 
-发布日期：2026-11-12。应用版本：`0.5.4`（versionCode `54`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存），本次更新同步接入全平台互通的 **`marco-movie-sync` v2 多端网络同步**。
+发布日期：2026-11-12。应用版本：`0.5.4`（versionCode `54`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量独立版本（包名 `com.novabox.app.lite`，可与标准版共存），本次更新同步接入全平台互通的 **`marco-movie-sync` v2 多端网络同步**。
 
 ## 更新内容
 

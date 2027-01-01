@@ -61,7 +61,7 @@ def main() -> None:
         ROOT / 'shared/java/com/pilipala/source/Warehouse.java',
     ]
 
-    android_src_dir = ROOT / 'android-mobile/src/main/java/com/pilipala/marcomovie'
+    android_src_dir = ROOT / 'android-mobile/src/main/java/com/novabox/app'
     required_names = [
         'AppLog.java',
         'Cms.java',
@@ -90,7 +90,7 @@ def main() -> None:
         java,
         '-Dfile.encoding=UTF-8',
         '-cp', exec_cp,
-        'com.pilipala.marcomovie.ConformanceChecks',
+        'com.novabox.app.ConformanceChecks',
         str(ROOT),
     ]
 

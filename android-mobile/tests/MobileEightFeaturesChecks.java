@@ -1,7 +1,7 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import androidx.media3.common.text.Cue;
-import com.pilipala.marcomovie.hud.StartSpecBanner;
+import com.novabox.app.hud.StartSpecBanner;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -41,7 +41,7 @@ public final class MobileEightFeaturesChecks {
         Path mobileSrc =
                 args.length > 0
                         ? Paths.get(args[0])
-                        : Paths.get("android-mobile/src/main/java/com/pilipala/marcomovie");
+                        : Paths.get("android-mobile/src/main/java/com/novabox/app");
 
         check(Prefs.KEYS.length == 46, "Invariant: Prefs.KEYS.length stays 46");
 

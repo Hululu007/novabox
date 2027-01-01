@@ -1,6 +1,6 @@
 # NovaBox Android Lite 0.5.9
 
-发布日期：2026-11-24。应用版本 `0.5.9`（versionCode `59`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存）。本次更新聚焦观影稳定性、遥控器容错、标准片源与解析适配，以及跨版本升级后的观看历史与收藏归属保护。
+发布日期：2026-11-24。应用版本 `0.5.9`（versionCode `59`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.novabox.app.lite`，可与标准版共存）。本次更新聚焦观影稳定性、遥控器容错、标准片源与解析适配，以及跨版本升级后的观看历史与收藏归属保护。
 
 ## 更新内容
 
@@ -11,7 +11,7 @@
 
 ## 包信息与构建记录
 
-- **安装包**：`NovaBox-0.5.9-android-lite.apk`（`1316000` B，更新兼容别名 `NovaBox-0.5.9-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。
+- **安装包**：`NovaBox-0.5.9-android-lite.apk`（`1316000` B，更新兼容别名 `NovaBox-0.5.9-lite.apk`），包名 `com.novabox.app.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。
 - **APK SHA-256**：`78991a42f11f3ad2fd035e64671dc3b7a92cd2d014581a06c008a55ac5899f8d`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（支持 `v1/v2/v3` 签名，可直接保留数据覆盖既有 Lite 版本）。
 - **对应源码包 SHA-256**：`NovaBox-android-lite-v0.5.9-source.zip`（`16616736` B）— `413fc5e9870137a1bc8e83cc10682303ad0613f98c9c8f821db81026e01687cc`（附构建报告 `build-report.json`）。

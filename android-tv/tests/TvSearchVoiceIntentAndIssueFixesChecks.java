@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.net.Uri;
 import androidx.media3.common.MimeTypes;
@@ -21,7 +21,7 @@ import java.util.Map;
  * 1) TVBox / 影视仓 / OK影视 search suggest (360影视 fallback, SEO suffix recovery, 1-char CJK,
  *    sequel promotion, ASCII literal priority, no single-char hijack, no premature auto-search)
  *    & search matching (wide recall + relevance ranking + optional exact-contains toggle).
- * 2) Hardened external search Intent (com.pilipala.marcomovie.action.SEARCH & ACTION_SEARCH),
+ * 2) Hardened external search Intent (com.novabox.app.action.SEARCH & ACTION_SEARCH),
  *    sanitization, rate limit, Privacy Space block, cold-start/onNewIntent wiring & Settings toggle.
  * 3) TV brand voice search (voice transcript normalization, RecognizerIntent & remote keys).
  * 4) MiTV4 API 23 / 128MB playback crash (abeb0f579b73) & Issue #356 hardening (deferred FFmpeg
@@ -286,12 +286,12 @@ public final class TvSearchVoiceIntentAndIssueFixesChecks {
 
         String manifest = readSrc(root, "android-tv/src/main/AndroidManifest.xml");
         check(
-                manifest.contains("com.pilipala.marcomovie.action.SEARCH")
+                manifest.contains("com.novabox.app.action.SEARCH")
                         && manifest.contains("android.intent.action.SEARCH"),
-                "AndroidManifest declares com.pilipala.marcomovie.action.SEARCH and ACTION_SEARCH");
+                "AndroidManifest declares com.novabox.app.action.SEARCH and ACTION_SEARCH");
 
         String mainSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
         check(
                 mainSrc.contains("protected void onNewIntent(Intent intent)")
                         && mainSrc.contains("dispatchPendingExternalSearchIfReady()")
@@ -408,7 +408,7 @@ public final class TvSearchVoiceIntentAndIssueFixesChecks {
     private static void checkOpenTvIssues(Path root) throws Exception {
         // Issue #353: TvScrollView null child & childCount clamp in updateRange & dispatchDraw
         String scrollSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/TvScrollView.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/TvScrollView.java");
         check(
                 scrollSrc.contains("if (child == null || child.getVisibility() == GONE) continue;")
                         && scrollSrc.contains("int end = Math.min(lastLast, childCount - 1);")
@@ -456,9 +456,9 @@ public final class TvSearchVoiceIntentAndIssueFixesChecks {
         String catalogSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/CatalogScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/CatalogScreen.java");
         String homeSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/HomeScreen.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/HomeScreen.java");
         check(
                 catalogSrc.contains("HomeAmbient catalogAmbient")
                         && catalogSrc.contains("catalogAmbient.posterReady(this)")
@@ -520,7 +520,7 @@ public final class TvSearchVoiceIntentAndIssueFixesChecks {
                 "Red-team: external search boundary cooldown (799ms vs 800ms) and action spoof rejection");
 
         String mainSrc =
-                readSrc(root, "android-tv/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                readSrc(root, "android-tv/src/main/java/com/novabox/app/MainActivity.java");
         check(
                 mainSrc.contains(
                                 "final boolean externalSearchLaunched = dispatchPendingExternalSearchIfReady();")
@@ -610,7 +610,7 @@ public final class TvSearchVoiceIntentAndIssueFixesChecks {
         String gssSrc =
                 readSrc(
                         root,
-                        "android-tv/src/main/java/com/pilipala/marcomovie/GlobalSearchScreen.java");
+                        "android-tv/src/main/java/com/novabox/app/GlobalSearchScreen.java");
         check(
                 gssSrc.contains("saved.exactMatch == isExactSearchEnabled()")
                         && gssSrc.contains("renderedSuggestionTicket == suggestionSerial")

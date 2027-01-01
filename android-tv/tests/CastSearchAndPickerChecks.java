@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -998,7 +998,7 @@ public final class CastSearchAndPickerChecks {
                 new String(
                         java.nio.file.Files.readAllBytes(
                                 java.nio.file.Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/SourcePicker.java")),
+                                        "android-tv/src/main/java/com/novabox/app/SourcePicker.java")),
                         java.nio.charset.StandardCharsets.UTF_8);
         check(
                 pickerSrc.contains("class FocusStableGridLayoutManager extends GridLayoutManager")

@@ -29,7 +29,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvRemoteConfigChecks",
+                "com.novabox.app.TvRemoteConfigChecks",
             ],
             cwd=ROOT,
             capture_output=True,

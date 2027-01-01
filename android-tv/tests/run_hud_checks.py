@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory(prefix="hud-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             os.pathsep.join(str(p) for p in [extra_cls_dir, *runtime_cp]),
-            "com.pilipala.marcomovie.PlayerGestureChecks",
+            "com.novabox.app.PlayerGestureChecks",
         ],
         cwd=ROOT,
         check=True,

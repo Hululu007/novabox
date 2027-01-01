@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 public final class MobilePlaybackPolicyChecks {
     private static void check(boolean ok) {

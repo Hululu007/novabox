@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory(prefix="tv-feedback-batch-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.TvFeedbackBatchChecks",
+            "com.novabox.app.TvFeedbackBatchChecks",
         ],
         cwd=ROOT,
         check=True,

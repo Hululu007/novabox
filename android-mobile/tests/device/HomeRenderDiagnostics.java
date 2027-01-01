@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.app.Instrumentation;
 import android.os.SystemClock;
@@ -100,7 +100,7 @@ final class HomeRenderDiagnostics {
         try {
             Class<?> trace =
                     Class.forName(
-                            "com.pilipala.marcomovie.HomeGridTrace",
+                            "com.novabox.app.HomeGridTrace",
                             true,
                             MainActivity.class.getClassLoader());
             begin = trace.getDeclaredMethod("begin", Object.class, long.class);

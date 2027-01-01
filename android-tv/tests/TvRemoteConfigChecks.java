@@ -1,6 +1,6 @@
 // Copyright (C) 2026 Pilipala
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -977,13 +977,13 @@ public final class TvRemoteConfigChecks {
                 new String(
                         java.nio.file.Files.readAllBytes(
                                 java.nio.file.Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/SettingsScreen.java")),
+                                        "android-tv/src/main/java/com/novabox/app/SettingsScreen.java")),
                         StandardCharsets.UTF_8);
         String pickerSrc =
                 new String(
                         java.nio.file.Files.readAllBytes(
                                 java.nio.file.Paths.get(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/SourcePicker.java")),
+                                        "android-tv/src/main/java/com/novabox/app/SourcePicker.java")),
                         StandardCharsets.UTF_8);
         check(
                 settingsSrc.contains("setting-tv-home-poster-source")

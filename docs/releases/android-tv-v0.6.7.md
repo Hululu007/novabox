@@ -28,7 +28,7 @@
 
 ## 安装与校验
 
-- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `NovaBox-0.6.7-preview.apk`）。
+- **正式包名**：`com.novabox.app`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `NovaBox-0.6.7-preview.apk`）。
 - **TV APK SHA-256**：`NovaBox-0.6.7-android-tv.apk`（`56944838` B）— `4432c5e0d709f88fcbd37c54797bce904126b61382fb238e560ef8dd451518e2`。
 - **APK v4 签名文件**：`NovaBox-0.6.7-android-tv.apk.idsig`（`452006` B）— `db4fb68fbcc0840bac4a760f7e02e6aeb156e2e1f33aad4c01210c0ca846a489`。
 - **对应源码包 SHA-256**：`NovaBox-android-tv-v0.6.7-source.zip`（`23570514` B）— `b98b5ba4907f6d948eb93f20461aa28b5bed1bf285e8ce2ef3421ce22bf68680`。

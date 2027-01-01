@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
@@ -400,19 +400,19 @@ public final class MobileMediaBadgePackChecks {
         String settingsSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileSettingsScreen.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileSettingsScreen.java");
         String detailSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileDetailScreen.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileDetailScreen.java");
         String chromeSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/PlayerChrome.java");
+                        "android-mobile/src/main/java/com/novabox/app/PlayerChrome.java");
         String mainSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MainActivity.java");
+                        "android-mobile/src/main/java/com/novabox/app/MainActivity.java");
         check(
                 MobileSettingsIndex.search("媒体徽章").stream()
                                 .anyMatch(e -> "ms-media-badges".equals(e.key))

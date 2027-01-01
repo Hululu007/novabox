@@ -111,8 +111,8 @@ python -X utf8 scripts/format_java.py --check  # 只检查，CI 使用
 在开发机用 `python -m http.server 18765 --bind 127.0.0.1 --directory decoder-fixtures` 提供样本，通过已授权测试设备的 `adb reverse tcp:18765 tcp:18765` 转发，安装主包与测试包后运行：
 
 ```sh
-adb shell am instrument -w -e base http://127.0.0.1:18765/ com.pilipala.marcomovie.test/com.pilipala.marcomovie.DecoderProbe
-adb shell am instrument -w -e base http://127.0.0.1:18765/ com.pilipala.marcomovie.test/com.pilipala.marcomovie.InteractionProbe
+adb shell am instrument -w -e base http://127.0.0.1:18765/ com.novabox.app.test/com.novabox.app.DecoderProbe
+adb shell am instrument -w -e base http://127.0.0.1:18765/ com.novabox.app.test/com.novabox.app.InteractionProbe
 ```
 
 后者会临时替换收藏测试内容，并在 finally 恢复原收藏和观看历史；仅在专用测试设备上运行。不要中断恢复过程。测试后关闭测试应用并移除 adb reverse。`run_decoder_checks.py` 和 `run_favorites_checks.py` 分别检查错误分类和收藏持久化；收藏检查先准备基础检查使用的 JSON 依赖。

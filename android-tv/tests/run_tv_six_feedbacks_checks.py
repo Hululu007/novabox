@@ -130,7 +130,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvSixFeedbacksChecks",
+                "com.novabox.app.TvSixFeedbacksChecks",
                 str(ROOT),
             ],
             cwd=str(ROOT),

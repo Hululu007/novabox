@@ -74,8 +74,8 @@ def main():
                 f'Missing {edition} update-isolation probe artifacts in {out}; run scripts/build_update_isolation_probe.py --edition {edition}'
             )
         (out / 'device.txt').write_text(device_props, encoding='utf-8')
-        adb('uninstall', 'com.pilipala.marcomovie.test', check=False)
-        adb('uninstall', 'com.pilipala.marcomovie', check=False)
+        adb('uninstall', 'com.novabox.app.test', check=False)
+        adb('uninstall', 'com.novabox.app', check=False)
         adb('install', '--no-incremental', str(host_apk))
         adb('install', '--no-incremental', str(probe_apk))
         raw = adb(
@@ -86,7 +86,7 @@ def main():
             '-e',
             'edition',
             edition,
-            'com.pilipala.marcomovie.test/com.pilipala.marcomovie.UpdateIsolationProbe',
+            'com.novabox.app.test/com.novabox.app.UpdateIsolationProbe',
         )
         (out / (edition + '.log')).write_text(raw, encoding='utf-8')
         match = re.search(r'INSTRUMENTATION_STATUS: result=(\{[^\r\n]+\})', raw)

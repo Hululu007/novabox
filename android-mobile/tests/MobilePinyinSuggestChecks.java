@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -32,7 +32,7 @@ public final class MobilePinyinSuggestChecks {
     public static void main(String[] args) throws Exception {
         Path root = Paths.get(args.length > 0 ? args[0] : ".").toAbsolutePath().normalize();
         Path assets = root.resolve("android-mobile/src/main/assets/search");
-        Path srcDir = root.resolve("android-mobile/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = root.resolve("android-mobile/src/main/java/com/novabox/app");
 
         long loadStartNs = System.nanoTime();
         PhoneticSearchIndex master =

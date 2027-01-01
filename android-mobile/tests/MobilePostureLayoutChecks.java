@@ -1,14 +1,14 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.app.Activity;
 import android.content.Context;
-import com.pilipala.marcomovie.MobilePostureLayout.HeroLayoutMode;
-import com.pilipala.marcomovie.MobilePostureLayout.Posture;
-import com.pilipala.marcomovie.MobilePostureLayout.Spec;
-import com.pilipala.marcomovie.MobileWindowState.FoldFeatureInfo;
-import com.pilipala.marcomovie.MobileWindowState.InsetsPx;
-import com.pilipala.marcomovie.MobileWindowState.RectPx;
-import com.pilipala.marcomovie.MobileWindowState.WindowSnapshot;
+import com.novabox.app.MobilePostureLayout.HeroLayoutMode;
+import com.novabox.app.MobilePostureLayout.Posture;
+import com.novabox.app.MobilePostureLayout.Spec;
+import com.novabox.app.MobileWindowState.FoldFeatureInfo;
+import com.novabox.app.MobileWindowState.InsetsPx;
+import com.novabox.app.MobileWindowState.RectPx;
+import com.novabox.app.MobileWindowState.WindowSnapshot;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -872,7 +872,7 @@ public final class MobilePostureLayoutChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-mobile/src/main/java/com/pilipala/marcomovie/FoldableTabletopController.java")),
+                                        "android-mobile/src/main/java/com/novabox/app/FoldableTabletopController.java")),
                         StandardCharsets.UTF_8);
         check(
                 tabletopSrc.contains("pts[0].isAssignableFrom(Activity.class)")

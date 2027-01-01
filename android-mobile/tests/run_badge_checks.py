@@ -31,8 +31,8 @@ def main() -> None:
     javac = JDK / 'bin' / ('javac.exe' if os.name == 'nt' else 'javac')
     java = JDK / 'bin' / ('java.exe' if os.name == 'nt' else 'java')
     sources = [
-        ROOT / 'android-mobile/src/main/java/com/pilipala/marcomovie/MediaBadges.java',
-        ROOT / 'lite/src/main/java/com/pilipala/marcomovie/lite/LiteBadges.java',
+        ROOT / 'android-mobile/src/main/java/com/novabox/app/MediaBadges.java',
+        ROOT / 'lite/src/main/java/com/novabox/app/lite/LiteBadges.java',
         test_dir / 'MediaBadgeChecks.java',
     ]
     rules_path = ROOT / 'shared/ui-spec/badge-rules.json'

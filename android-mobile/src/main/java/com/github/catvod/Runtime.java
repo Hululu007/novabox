@@ -7,8 +7,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
-import com.pilipala.marcomovie.CspEngine;
-import com.pilipala.marcomovie.GoServiceManager;
+import com.novabox.app.CspEngine;
+import com.novabox.app.GoServiceManager;
 import java.lang.ref.WeakReference;
 
 /**

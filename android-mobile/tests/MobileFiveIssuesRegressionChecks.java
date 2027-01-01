@@ -1,10 +1,10 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
-import com.pilipala.marcomovie.MobilePostureLayout.Posture;
-import com.pilipala.marcomovie.MobilePostureLayout.Spec;
-import com.pilipala.marcomovie.MobileWindowState.FoldFeatureInfo;
-import com.pilipala.marcomovie.MobileWindowState.InsetsPx;
-import com.pilipala.marcomovie.MobileWindowState.WindowSnapshot;
+import com.novabox.app.MobilePostureLayout.Posture;
+import com.novabox.app.MobilePostureLayout.Spec;
+import com.novabox.app.MobileWindowState.FoldFeatureInfo;
+import com.novabox.app.MobileWindowState.InsetsPx;
+import com.novabox.app.MobileWindowState.WindowSnapshot;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -93,7 +93,7 @@ public final class MobileFiveIssuesRegressionChecks {
         String detailSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileDetailScreen.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileDetailScreen.java");
         check(
                 detailSrc.contains("static boolean isTabletLandscapeTwoPane(")
                         && detailSrc.contains(
@@ -209,11 +209,11 @@ public final class MobileFiveIssuesRegressionChecks {
         String mpvSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MpvPlayer.java");
+                        "android-mobile/src/main/java/com/novabox/app/MpvPlayer.java");
         String drfSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/DecoderRenderersFactory.java");
+                        "android-mobile/src/main/java/com/novabox/app/DecoderRenderersFactory.java");
         check(
                 mpvSrc.contains("syncHighFpsSpeedTuning()")
                         && drfSrc.contains("resolveCodecOperatingRate(")
@@ -326,23 +326,23 @@ public final class MobileFiveIssuesRegressionChecks {
         String shellSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileRootShell.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileRootShell.java");
         String homeSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileHomePage.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileHomePage.java");
         String libSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileLibraryPage.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileLibraryPage.java");
         String galSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileHistoryGalleryPage.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileHistoryGalleryPage.java");
         String pickerSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileDetailRoutePicker.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileDetailRoutePicker.java");
         check(
                 shellSrc.contains("refreshTabHistoryInPlace(")
                         && shellSrc.contains("classicTabSlots")
@@ -449,7 +449,7 @@ public final class MobileFiveIssuesRegressionChecks {
         String detailSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileDetailScreen.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileDetailScreen.java");
         check(
                 detailSrc.contains("autoCrossSourceTriggered[0] = true;")
                         && detailSrc.contains("shouldAutoResolveAlternateSourcesForEmptyDetail(")

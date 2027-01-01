@@ -491,7 +491,7 @@ public final class Uri {
 }
 """
 
-MOBILE_INLINE_PLAYER_OVERRIDE = r"""package com.pilipala.marcomovie;
+MOBILE_INLINE_PLAYER_OVERRIDE = r"""package com.novabox.app;
 
 import android.widget.FrameLayout;
 import java.util.*;
@@ -534,7 +534,7 @@ final class MobileInlinePlayer {
 }
 """
 
-SOURCE_CONTROLLER_OVERRIDE = r"""package com.pilipala.marcomovie;
+SOURCE_CONTROLLER_OVERRIDE = r"""package com.novabox.app;
 
 /** Deterministic offline SourceController override supplying related-season search responses. */
 final class SourceController {
@@ -558,7 +558,7 @@ final class SourceController {
 }
 """
 
-MAIN_ACTIVITY_OVERRIDE = r"""package com.pilipala.marcomovie;
+MAIN_ACTIVITY_OVERRIDE = r"""package com.novabox.app;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
@@ -769,7 +769,7 @@ public final class MainActivity extends Activity {
 }
 """
 
-IMMERSIVE_POSTER_OVERRIDE = r"""package com.pilipala.marcomovie;
+IMMERSIVE_POSTER_OVERRIDE = r"""package com.novabox.app;
 import android.graphics.Bitmap;
 public final class ImmersivePoster {
     public static final class Ratings { public double douban; public int rtPercent; }
@@ -779,14 +779,14 @@ public final class ImmersivePoster {
 }
 """
 
-AI_BETA_GATE_OVERRIDE = r"""package com.pilipala.marcomovie;
+AI_BETA_GATE_OVERRIDE = r"""package com.novabox.app;
 import android.content.Context;
 public final class AiBetaGate {
     static boolean isUnlocked(Context c) { return false; }
 }
 """
 
-MOBILE_BOTTOM_SHEET_OVERRIDE = r"""package com.pilipala.marcomovie;
+MOBILE_BOTTOM_SHEET_OVERRIDE = r"""package com.novabox.app;
 
 import android.app.Dialog;
 import android.view.View;
@@ -939,7 +939,7 @@ final class MobileBottomSheet {
 }
 """
 
-DOWNLOAD_MANAGER_OVERRIDE = r"""package com.pilipala.marcomovie;
+DOWNLOAD_MANAGER_OVERRIDE = r"""package com.novabox.app;
 
 import android.content.Context;
 import java.util.ArrayList;
@@ -1006,7 +1006,7 @@ final class DownloadManager {
 }
 """
 
-TEST_DRIVER_JAVA = r"""package com.pilipala.marcomovie;
+TEST_DRIVER_JAVA = r"""package com.novabox.app;
 
 import android.view.View;
 import android.widget.Button;
@@ -2165,7 +2165,7 @@ public final class MobileDetailPrimaryButtonChecks {
 """
 
 
-REAL_DOWNLOAD_MANAGER_TEST_JAVA = r"""package com.pilipala.marcomovie;
+REAL_DOWNLOAD_MANAGER_TEST_JAVA = r"""package com.novabox.app;
 
 import android.content.Context;
 import com.sun.net.httpserver.HttpServer;
@@ -2593,14 +2593,14 @@ def main() -> int:
         test_cls_dir = work_dir / "test-classes"
         test_cls_dir.mkdir(parents=True, exist_ok=True)
         overrides = {
-            "com/pilipala/marcomovie/MainActivity.java": MAIN_ACTIVITY_OVERRIDE,
-            "com/pilipala/marcomovie/MobileInlinePlayer.java": MOBILE_INLINE_PLAYER_OVERRIDE,
-            "com/pilipala/marcomovie/SourceController.java": SOURCE_CONTROLLER_OVERRIDE,
-            "com/pilipala/marcomovie/ImmersivePoster.java": IMMERSIVE_POSTER_OVERRIDE,
-            "com/pilipala/marcomovie/AiBetaGate.java": AI_BETA_GATE_OVERRIDE,
-            "com/pilipala/marcomovie/MobileBottomSheet.java": MOBILE_BOTTOM_SHEET_OVERRIDE,
-            "com/pilipala/marcomovie/DownloadManager.java": DOWNLOAD_MANAGER_OVERRIDE,
-            "com/pilipala/marcomovie/MobileDetailPrimaryButtonChecks.java": TEST_DRIVER_JAVA,
+            "com/novabox/app/MainActivity.java": MAIN_ACTIVITY_OVERRIDE,
+            "com/novabox/app/MobileInlinePlayer.java": MOBILE_INLINE_PLAYER_OVERRIDE,
+            "com/novabox/app/SourceController.java": SOURCE_CONTROLLER_OVERRIDE,
+            "com/novabox/app/ImmersivePoster.java": IMMERSIVE_POSTER_OVERRIDE,
+            "com/novabox/app/AiBetaGate.java": AI_BETA_GATE_OVERRIDE,
+            "com/novabox/app/MobileBottomSheet.java": MOBILE_BOTTOM_SHEET_OVERRIDE,
+            "com/novabox/app/DownloadManager.java": DOWNLOAD_MANAGER_OVERRIDE,
+            "com/novabox/app/MobileDetailPrimaryButtonChecks.java": TEST_DRIVER_JAVA,
         }
         test_files = []
         for rel, src in overrides.items():
@@ -2633,7 +2633,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 os.pathsep.join(str(p) for p in [test_cls_dir, stub_cls_dir, *runtime_cp]),
-                "com.pilipala.marcomovie.MobileDetailPrimaryButtonChecks",
+                "com.novabox.app.MobileDetailPrimaryButtonChecks",
             ],
             cwd=ROOT,
             check=True,
@@ -2645,7 +2645,7 @@ def main() -> int:
         dm_data_dir = work_dir / "dm-data"
         dm_cls_dir.mkdir(parents=True, exist_ok=True)
         dm_data_dir.mkdir(parents=True, exist_ok=True)
-        dm_driver = dm_src_dir / "com/pilipala/marcomovie/RealDownloadManagerQueueChecks.java"
+        dm_driver = dm_src_dir / "com/novabox/app/RealDownloadManagerQueueChecks.java"
         dm_driver.parent.mkdir(parents=True, exist_ok=True)
         dm_driver.write_text(REAL_DOWNLOAD_MANAGER_TEST_JAVA, encoding="utf-8")
         subprocess.run(
@@ -2672,7 +2672,7 @@ def main() -> int:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 os.pathsep.join(str(p) for p in [dm_cls_dir, stub_cls_dir, *runtime_cp]),
-                "com.pilipala.marcomovie.RealDownloadManagerQueueChecks",
+                "com.novabox.app.RealDownloadManagerQueueChecks",
                 str(dm_data_dir),
             ],
             cwd=ROOT,

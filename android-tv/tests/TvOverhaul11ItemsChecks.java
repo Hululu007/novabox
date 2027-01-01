@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.graphics.drawable.ColorDrawable;
 
@@ -192,7 +192,7 @@ public final class TvOverhaul11ItemsChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/LocalProxy.java")),
+                                        "android-tv/src/main/java/com/novabox/app/LocalProxy.java")),
                         StandardCharsets.UTF_8);
         check(
                 proxySrc.contains("24,") && proxySrc.contains("32,"),
@@ -270,7 +270,7 @@ public final class TvOverhaul11ItemsChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/MpvPlayer.java")),
+                                        "android-tv/src/main/java/com/novabox/app/MpvPlayer.java")),
                         StandardCharsets.UTF_8);
         check(
                 mpvSrc.contains("demuxer-mkv-subtitle-preroll")
@@ -283,7 +283,7 @@ public final class TvOverhaul11ItemsChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/TvSeekFramePreview.java")),
+                                        "android-tv/src/main/java/com/novabox/app/TvSeekFramePreview.java")),
                         StandardCharsets.UTF_8);
         check(
                 seekSrc.contains("preferSoftwareDecoder = true"),

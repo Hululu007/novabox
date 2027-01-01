@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from android_compile_support import SUFFIX, compile_real_android_sources, resolve_jdk_bin
 
 ROOT = Path(__file__).resolve().parents[2]
-HOME_SRC = ROOT / "android-tv/src/main/java/com/pilipala/marcomovie/HomeScreen.java"
+HOME_SRC = ROOT / "android-tv/src/main/java/com/novabox/app/HomeScreen.java"
 
 RUNTIME_STUBS = {
     "android/util/LruCache.java": """package android.util;
@@ -462,7 +462,7 @@ def main() -> None:
                 "-Dfile.encoding=UTF-8",
                 "-cp",
                 run_cp,
-                "com.pilipala.marcomovie.TvRound19Checks",
+                "com.novabox.app.TvRound19Checks",
             ],
             cwd=str(ROOT),
             check=True,

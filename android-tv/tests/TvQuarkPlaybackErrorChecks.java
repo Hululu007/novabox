@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

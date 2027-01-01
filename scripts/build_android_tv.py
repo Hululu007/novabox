@@ -291,7 +291,7 @@ def main():
         'signature_verified': True,
         'signer_sha256': signer_sha256,
         'zipalign_verified': True,
-        'package': 'com.pilipala.marcomovie',
+        'package': 'com.novabox.app',
         'version': version,
         'version_code': version_code,
         'git_commit': git_commit,

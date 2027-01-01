@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
-import com.pilipala.marcomovie.DanmuProvider.BlockFilter;
-import com.pilipala.marcomovie.DanmuProvider.Candidate;
-import com.pilipala.marcomovie.DanmuProvider.CancellationToken;
-import com.pilipala.marcomovie.DanmuProvider.DanmuItem;
-import com.pilipala.marcomovie.DanmuProvider.EpisodeSession;
-import com.pilipala.marcomovie.DanmuProvider.HttpStatusException;
-import com.pilipala.marcomovie.DanmuProvider.MatchQuery;
-import com.pilipala.marcomovie.DanmuSegmentCache.ActiveSlot;
-import com.pilipala.marcomovie.DanmuSegmentCache.FramePacingMonitor;
-import com.pilipala.marcomovie.DanmuSegmentCache.LayoutEngine;
-import com.pilipala.marcomovie.DanmuSegmentCache.SmoothClock;
-import com.pilipala.marcomovie.DanmuSegmentCache.TextWidthMeasurer;
+import com.novabox.app.DanmuProvider.BlockFilter;
+import com.novabox.app.DanmuProvider.Candidate;
+import com.novabox.app.DanmuProvider.CancellationToken;
+import com.novabox.app.DanmuProvider.DanmuItem;
+import com.novabox.app.DanmuProvider.EpisodeSession;
+import com.novabox.app.DanmuProvider.HttpStatusException;
+import com.novabox.app.DanmuProvider.MatchQuery;
+import com.novabox.app.DanmuSegmentCache.ActiveSlot;
+import com.novabox.app.DanmuSegmentCache.FramePacingMonitor;
+import com.novabox.app.DanmuSegmentCache.LayoutEngine;
+import com.novabox.app.DanmuSegmentCache.SmoothClock;
+import com.novabox.app.DanmuSegmentCache.TextWidthMeasurer;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;

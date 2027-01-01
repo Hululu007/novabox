@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.animation.Animator;
 import android.animation.TimeInterpolator;
@@ -525,7 +525,7 @@ public final class TvRound17Checks {
     }
 
     private static void testProductionSourceWiring() throws Exception {
-        Path srcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path srcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String ambientSrc =
                 new String(
                         Files.readAllBytes(srcDir.resolve("HomeAmbient.java")),

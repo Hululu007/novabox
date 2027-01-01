@@ -684,7 +684,7 @@ static void destroy_session(JNIEnv *env, PreviewSession *s) {
 }
 
 JNIEXPORT jint JNICALL
-Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeAbiCheck(JNIEnv *env, jclass clazz) {
+Java_com_novabox_app_TvFfmpegFrameExtractor_nativeAbiCheck(JNIEnv *env, jclass clazz) {
     (void)env;
     (void)clazz;
     unsigned avf = avformat_version() >> 16;
@@ -702,7 +702,7 @@ Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeAbiCheck(JNIEnv *env, 
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeOpenSession(
+Java_com_novabox_app_TvFfmpegFrameExtractor_nativeOpenSession(
     JNIEnv *env, jclass clazz, jobject callback, jlong file_size) {
     (void)clazz;
     if (!callback) return 0;
@@ -941,7 +941,7 @@ static int decode_from_current_pos(
 }
 
 JNIEXPORT jint JNICALL
-Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeDecodeFrame(
+Java_com_novabox_app_TvFfmpegFrameExtractor_nativeDecodeFrame(
     JNIEnv *env,
     jclass clazz,
     jlong handle,
@@ -1048,7 +1048,7 @@ Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeDecodeFrame(
 }
 
 JNIEXPORT void JNICALL
-Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeCloseSession(
+Java_com_novabox_app_TvFfmpegFrameExtractor_nativeCloseSession(
     JNIEnv *env, jclass clazz, jlong handle) {
     (void)clazz;
     PreviewSession *s = (PreviewSession *)(intptr_t)handle;
@@ -1056,7 +1056,7 @@ Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeCloseSession(
 }
 
 JNIEXPORT jint JNICALL
-Java_com_pilipala_marcomovie_TvFfmpegFrameExtractor_nativeDecodeMemory(
+Java_com_novabox_app_TvFfmpegFrameExtractor_nativeDecodeMemory(
     JNIEnv *env,
     jclass clazz,
     jbyteArray media_bytes,

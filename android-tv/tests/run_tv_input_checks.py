@@ -25,5 +25,5 @@ with tempfile.TemporaryDirectory(prefix='tv-input-checks-') as tmp:
         '-Dfile.encoding=UTF-8',
         '-Dsun.net.http.allowRestrictedHeaders=true',
         '-cp', run_cp,
-        'com.pilipala.marcomovie.TvInputChecks',
+        'com.novabox.app.TvInputChecks',
     ], cwd=ROOT, check=True)

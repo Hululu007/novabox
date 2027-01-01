@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import android.content.Context;
 import android.view.View;
@@ -8,7 +8,7 @@ import androidx.media3.common.C;
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
-import com.pilipala.marcomovie.hud.SleepTimerSheet;
+import com.novabox.app.hud.SleepTimerSheet;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

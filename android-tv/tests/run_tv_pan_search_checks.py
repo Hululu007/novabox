@@ -117,7 +117,7 @@ with tempfile.TemporaryDirectory(prefix="tv-pan-search-checks-") as tmp:
             "-Dfile.encoding=UTF-8",
             "-cp",
             run_cp,
-            "com.pilipala.marcomovie.TvPanSearchAdversarialChecks",
+            "com.novabox.app.TvPanSearchAdversarialChecks",
         ],
         cwd=ROOT,
         check=True,

@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -41,7 +41,7 @@ public final class MobileConfigCenterUiChecks {
 
     public static void main(String[] args) throws Exception {
         File repoRoot = args.length > 0 ? new File(args[0]) : new File(".");
-        File srcRoot = new File(repoRoot, "android-mobile/src/main/java/com/pilipala/marcomovie");
+        File srcRoot = new File(repoRoot, "android-mobile/src/main/java/com/novabox/app");
         File eventRoot =
                 new File(repoRoot, "android-mobile/src/main/java/com/fongmi/android/tv/event");
 

@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.File;
 import java.io.IOException;
@@ -139,11 +139,11 @@ public final class MobileSourceAndNetdiskSyncChecks {
         String settingsSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/MobileSettingsScreen.java");
+                        "android-mobile/src/main/java/com/novabox/app/MobileSettingsScreen.java");
         String pickerSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/SourcePicker.java");
+                        "android-mobile/src/main/java/com/novabox/app/SourcePicker.java");
         boolean indexedManageSources = false;
         for (MobileSettingsIndex.Entry e : MobileSettingsIndex.all()) {
             if ("ms-manage-sources".equals(e.key)) {
@@ -164,16 +164,16 @@ public final class MobileSourceAndNetdiskSyncChecks {
         // 3. Mobile Netdisk -> Source Config Center Sync Fixes (TV 0.7.22 parity)
         // -----------------------------------------------------------------
         check(
-                !NetdiskCookieSync.isExcludedAppPrefName("com.pilipala.marcomovie_preferences.xml")
+                !NetdiskCookieSync.isExcludedAppPrefName("com.novabox.app_preferences.xml")
                         && !NetdiskCookieSync.isExcludedAppPrefName(
-                                "com.pilipala.marcomovie_preferences")
+                                "com.novabox.app_preferences")
                         && !NetdiskCookieSync.isExcludedAppPrefName("NewWexFnw_preferences.xml")
                         && !NetdiskCookieSync.isExcludedAppPrefName("AiWex_preferences.xml")
                         && NetdiskCookieSync.isExcludedAppPrefName("movie.xml")
                         && NetdiskCookieSync.isExcludedAppPrefName("movie_mobile.xml")
                         && NetdiskCookieSync.isExcludedAppPrefName("spUtils.xml")
                         && NetdiskCookieSync.isExcludedAppPrefName("marco_netdisk_vault.xml"),
-                "isExcludedAppPrefName allows com.pilipala.marcomovie_preferences & Wex prefs while keeping app/encrypted prefs excluded");
+                "isExcludedAppPrefName allows com.novabox.app_preferences & Wex prefs while keeping app/encrypted prefs excluded");
 
         check(
                 NetdiskCookieSync.recordObservedPluginPref("CustomConfigCenter_prefs")
@@ -305,11 +305,11 @@ public final class MobileSourceAndNetdiskSyncChecks {
         String cspSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/CspEngine.java");
+                        "android-mobile/src/main/java/com/novabox/app/CspEngine.java");
         String scSrc =
                 readUtf8(
                         root,
-                        "android-mobile/src/main/java/com/pilipala/marcomovie/SourceController.java");
+                        "android-mobile/src/main/java/com/novabox/app/SourceController.java");
         String manifestSrc = readUtf8(root, "android-mobile/src/main/AndroidManifest.xml");
         check(
                 cspSrc.contains("ObservingSharedPreferences")

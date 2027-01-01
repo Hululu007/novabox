@@ -24,7 +24,7 @@ UPSTREAM_TEXT = json.loads((ROOT/'scripts/upstream-text-sha256.json').read_text(
 # not suppress any of the private-value checks above the URL review below.
 TEST_AUTHORITIES = {
     # Placeholder in the Lite source engine's multi-quality array example.
-    'lite/src/main/java/com/pilipala/marcomovie/lite/LiteSourceEngine.java': {'...'},
+    'lite/src/main/java/com/novabox/app/lite/LiteSourceEngine.java': {'...'},
     'flutter/test/fixtures/harmony_art/README.md': {'mango.blender.org'},
     'android-tv/tests/DrpyChecks.java': {'new:login@127.0.0.1:', 'user:p%2Bss@', 'user:pass@', 'user:p%2Bss@source.test', 'user:pass@source.test'},
     'android-tv/tests/GuardChecks.java': {'user:pass@media.test'},
@@ -248,7 +248,7 @@ EXPERIMENT_HOSTS = {
     'scripts/prepare_windows_python_runtime.py': {'files.pythonhosted.org', 'www.python.org'},
     'scripts/test_windows_python_packaging.py': {'files.pythonhosted.org', 'www.python.org'},
     'flutter/windows_native/marco_webview2_plugin.cpp': {'marco.localhost'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvModuleCatalog.java': {
+    'android-tv/src/main/java/com/novabox/app/TvModuleCatalog.java': {
         'cdn.jsdelivr.net',
         'fastly.jsdelivr.net',
         'files.pythonhosted.org',
@@ -265,33 +265,33 @@ EXPERIMENT_HOSTS = {
 # hosts in arbitrary public files. Synthetic media URLs stay test-scoped above.
 CLOUD_SHARE_HOSTS = {
     # Android TV's optional public episode metadata, official image host and attribution.
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvEpisodeMaze.java': {'api.tvmaze.com', 'static.tvmaze.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/MobileScrapeDialog.java': {'api.tvmaze.com'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvOnlineSuggest.java': {'suggest.video.iqiyi.com', 'tip.soku.com', 'api.so.360kan.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/MobileOnlineSuggest.java': {'suggest.video.iqiyi.com', 'tip.soku.com', 'api.so.360kan.com'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/SettingsScreen.java': {'www.tvmaze.com'},
+    'android-tv/src/main/java/com/novabox/app/TvEpisodeMaze.java': {'api.tvmaze.com', 'static.tvmaze.com'},
+    'android-mobile/src/main/java/com/novabox/app/MobileScrapeDialog.java': {'api.tvmaze.com'},
+    'android-tv/src/main/java/com/novabox/app/TvOnlineSuggest.java': {'suggest.video.iqiyi.com', 'tip.soku.com', 'api.so.360kan.com'},
+    'android-mobile/src/main/java/com/novabox/app/MobileOnlineSuggest.java': {'suggest.video.iqiyi.com', 'tip.soku.com', 'api.so.360kan.com'},
+    'android-tv/src/main/java/com/novabox/app/SettingsScreen.java': {'www.tvmaze.com'},
     'android-tv/tests/TvEpisodeMetadataChecks.java': {'api.tvmaze.com', 'static.tvmaze.com'},
     # Public Bilibili login, watch and short links selected in the mobile player.
-    'android-mobile/src/main/java/com/pilipala/marcomovie/BiliPlayback.java': {'b23.tv', 'passport.bilibili.com', 'player.bilibili.com'},
+    'android-mobile/src/main/java/com/novabox/app/BiliPlayback.java': {'b23.tv', 'passport.bilibili.com', 'player.bilibili.com'},
     'android-tv/src/main/java/com/github/catvod/crawler/Spider.java': {'223.5.5.5', '1.12.12.12'},
     'lite/src/main/java/com/github/catvod/crawler/Spider.java': {'223.5.5.5', '1.12.12.12'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/Cms.java': {'223.5.5.5', '1.12.12.12'},
+    'android-tv/src/main/java/com/novabox/app/Cms.java': {'223.5.5.5', '1.12.12.12'},
     'android-mobile/src/main/java/com/github/catvod/crawler/Spider.java': {'223.5.5.5', '1.12.12.12'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/Cms.java': {'223.5.5.5', '1.12.12.12', '1.0.0.1', 'doh.dns.sb', 'mozilla.cloudflare-dns.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/NetdiskAuthService.java': {'auth.aliyundrive.com', 'login.123pan.com', 'passport.bilibili.com', 'qrcodeapi.115.com', 'pc-api.uc.cn', 'open-api-drive.uc.cn', 'api.extscreen.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/ExtendedQrLogin.java': {'www.123pan.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/MobileShareReader.java': {
+    'android-mobile/src/main/java/com/novabox/app/Cms.java': {'223.5.5.5', '1.12.12.12', '1.0.0.1', 'doh.dns.sb', 'mozilla.cloudflare-dns.com'},
+    'android-mobile/src/main/java/com/novabox/app/NetdiskAuthService.java': {'auth.aliyundrive.com', 'login.123pan.com', 'passport.bilibili.com', 'qrcodeapi.115.com', 'pc-api.uc.cn', 'open-api-drive.uc.cn', 'api.extscreen.com'},
+    'android-mobile/src/main/java/com/novabox/app/ExtendedQrLogin.java': {'www.123pan.com'},
+    'android-mobile/src/main/java/com/novabox/app/MobileShareReader.java': {
         '115cdn.com', 'webapi.115.com', 'api.alipan.com', 'yun.123pan.cn', 'cloud.189.cn',
         'api-drive.mypikpak.net', 'mypikpak.com', 'api-pan.xunlei.com', 'pan.xunlei.com',
         'api.guangyapan.com', 'www.guangyapan.com',
     },
-    'android-mobile/src/main/java/com/pilipala/marcomovie/MobileShareCopy.java': {'yun.123pan.cn'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvCloudShareResolver.java': {'pc-api.uc.cn'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/PanSearchHub.java': {'pc-api.uc.cn'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/PanSearchHub.java': {'pc-api.uc.cn'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvUcTvOpenApi.java': {'open-api-drive.uc.cn', 'api.extscreen.com'},
-    'android-tv/src/main/java/com/pilipala/marcomovie/TvNetdiskDriveClient.java': {'pc-api.uc.cn', 'd.pcs.baidu.com', 'api.aliyundrive.com', 'auth.aliyundrive.com', 'webapi.115.com', '115.com'},
-    'android-mobile/src/main/java/com/pilipala/marcomovie/PersonalNetdiskLibrary.java': {'pc-api.uc.cn', 'open-api-drive.uc.cn', 'api.extscreen.com', 'd.pcs.baidu.com', 'c.pcs.baidu.com', 'api.aliyundrive.com', 'auth.aliyundrive.com', 'bj29.api.aliyunpds.com'},
+    'android-mobile/src/main/java/com/novabox/app/MobileShareCopy.java': {'yun.123pan.cn'},
+    'android-tv/src/main/java/com/novabox/app/TvCloudShareResolver.java': {'pc-api.uc.cn'},
+    'android-tv/src/main/java/com/novabox/app/PanSearchHub.java': {'pc-api.uc.cn'},
+    'android-mobile/src/main/java/com/novabox/app/PanSearchHub.java': {'pc-api.uc.cn'},
+    'android-tv/src/main/java/com/novabox/app/TvUcTvOpenApi.java': {'open-api-drive.uc.cn', 'api.extscreen.com'},
+    'android-tv/src/main/java/com/novabox/app/TvNetdiskDriveClient.java': {'pc-api.uc.cn', 'd.pcs.baidu.com', 'api.aliyundrive.com', 'auth.aliyundrive.com', 'webapi.115.com', '115.com'},
+    'android-mobile/src/main/java/com/novabox/app/PersonalNetdiskLibrary.java': {'pc-api.uc.cn', 'open-api-drive.uc.cn', 'api.extscreen.com', 'd.pcs.baidu.com', 'c.pcs.baidu.com', 'api.aliyundrive.com', 'auth.aliyundrive.com', 'bj29.api.aliyunpds.com'},
     'flutter/lib/core/ali_share.dart': {'api.alipan.com', 'auth.alipan.com', 'api.aliyundrive.com', 'auth.aliyundrive.com', 'bj29.api.aliyunpds.com'},
     'flutter/lib/core/ai_service.dart': {
         'auth.openai.com',
@@ -427,7 +427,7 @@ for p in files:
         else:
             host=authority.split(':')[0].lower().rstrip('.,;')
         # TMDB TV failover uses only the fixed HTTPS endpoint in the artwork client.
-        if (relative.as_posix() == 'android-tv/src/main/java/com/pilipala/marcomovie/TmdbArtwork.java'
+        if (relative.as_posix() == 'android-tv/src/main/java/com/novabox/app/TmdbArtwork.java'
                 and authority == 'api.tmdb.org' and match.group(0).startswith('https://')):continue
         if host in EXPERIMENT_HOSTS.get(relative.as_posix(), set()):continue
         if host in CLOUD_SHARE_HOSTS.get(relative.as_posix(), set()):continue
@@ -437,7 +437,7 @@ for p in files:
             issues.append(f'{relative}: review network domain {host}')
 
 for edition_dir in ('android-tv', 'android-mobile'):
-    main_path = ROOT / edition_dir / 'src/main/java/com/pilipala/marcomovie/MainActivity.java'
+    main_path = ROOT / edition_dir / 'src/main/java/com/novabox/app/MainActivity.java'
     if not main_path.exists():
         issues.append(f'{edition_dir}: missing MainActivity.java')
         continue

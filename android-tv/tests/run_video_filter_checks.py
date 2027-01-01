@@ -24,5 +24,5 @@ with tempfile.TemporaryDirectory(prefix='video-filter-checks-') as tmp:
         str(JDK / ('java' + SUFFIX)),
         '-Dfile.encoding=UTF-8',
         '-cp', run_cp,
-        'com.pilipala.marcomovie.VideoFilterChecks',
+        'com.novabox.app.VideoFilterChecks',
     ], cwd=ROOT, check=True)

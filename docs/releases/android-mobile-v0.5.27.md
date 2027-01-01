@@ -1,6 +1,6 @@
 # NovaBox Android 手机 / 平板 0.5.27
 
-发布日期：2026-11-21。应用版本 `0.5.27`（版本代码 `95`，严格高于既有全包最高 `versionCode 93`，确保同包名 `com.pilipala.marcomovie` 覆盖升级不冲突）。本次更新围绕 Android 手机与平板端统一纯文字媒体规格徽章、触控手势长按/横滑/上滑锁定倍速状态机、清洁室 30 秒分片弹幕与字幕置顶 Z 轴修正、API 33+ AGSL 与 API 23–32 硬件平滑转场、极光氛围及 5 幕故事化新手引导进行升级。
+发布日期：2026-11-21。应用版本 `0.5.27`（版本代码 `95`，严格高于既有全包最高 `versionCode 93`，确保同包名 `com.novabox.app` 覆盖升级不冲突）。本次更新围绕 Android 手机与平板端统一纯文字媒体规格徽章、触控手势长按/横滑/上滑锁定倍速状态机、清洁室 30 秒分片弹幕与字幕置顶 Z 轴修正、API 33+ AGSL 与 API 23–32 硬件平滑转场、极光氛围及 5 幕故事化新手引导进行升级。
 
 ## 更新内容
 
@@ -11,7 +11,7 @@
 
 ## 包信息与构建记录
 
-- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.27-android-mobile.apk`（`64419499` B，更新兼容别名 `NovaBox-0.5.27-mobile.apk`），包名 `com.pilipala.marcomovie`，`minSdk 23` / `targetSdk 28`。
+- **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.27-android-mobile.apk`（`64419499` B，更新兼容别名 `NovaBox-0.5.27-mobile.apk`），包名 `com.novabox.app`，`minSdk 23` / `targetSdk 28`。
 - **APK SHA-256**：`df9a5213b3e8df746b31b4fbec16e2e6898a4b21a2057652c233311dd3617c98`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，支持保留本地数据直接覆盖安装）。
 - **对应源码包 SHA-256**：`NovaBox-android-mobile-v0.5.27-source.zip`（`10708828` B）— `a073faed1f0098cc77830a7cfaef10a27c3473fa305509fc8abd149fcafe3009`。

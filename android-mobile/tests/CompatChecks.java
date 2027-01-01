@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.*;
@@ -529,11 +529,11 @@ public final class CompatChecks {
             try {
                 Path classesDir = Files.createDirectories(tempRoot.resolve("classes"));
                 Path stubPkg =
-                        Files.createDirectories(tempRoot.resolve("stubs/com/pilipala/marcomovie"));
+                        Files.createDirectories(tempRoot.resolve("stubs/com/novabox/app"));
                 Path stubMain = stubPkg.resolve("MainActivity.java");
                 Files.write(
                         stubMain,
-                        ("package com.pilipala.marcomovie;\n"
+                        ("package com.novabox.app;\n"
                                         + "import android.app.Activity;\n"
                                         + "import android.os.Handler;\n"
                                         + "public class MainActivity extends Activity {\n"
@@ -548,7 +548,7 @@ public final class CompatChecks {
                 Path stubSourceController = stubPkg.resolve("SourceController.java");
                 Files.write(
                         stubSourceController,
-                        ("package com.pilipala.marcomovie;\n"
+                        ("package com.novabox.app;\n"
                                         + "public final class SourceController {\n"
                                         + "    public static boolean isConfigOrNetdiskSite(Cms.Site s) {\n"
                                         + "        return s != null && s.isNetdiskSite();\n"
@@ -593,7 +593,7 @@ public final class CompatChecks {
                     cp.append(entry.toString());
                 }
 
-                Path pkg = root.resolve("android-mobile/src/main/java/com/pilipala/marcomovie");
+                Path pkg = root.resolve("android-mobile/src/main/java/com/novabox/app");
                 List<String> javacArgs =
                         Arrays.asList(
                                 "-encoding",
@@ -822,7 +822,7 @@ public final class CompatChecks {
 
                     // 3c. CspEngine 64 MB cap + 64/32-bit ABI native library extraction & W^X
                     // read-only
-                    Class<?> cspCls = cl.loadClass("com.pilipala.marcomovie.CspEngine");
+                    Class<?> cspCls = cl.loadClass("com.novabox.app.CspEngine");
                     Field maxPluginField = cspCls.getDeclaredField("MAX_PLUGIN_BYTES");
                     maxPluginField.setAccessible(true);
                     check(
@@ -933,7 +933,7 @@ public final class CompatChecks {
 
                     // 3d. JsEngine //bb (CATOP) QuickJS bytecode probe/decode & assets://js/lib/
                     // mapping
-                    Class<?> jsCls = cl.loadClass("com.pilipala.marcomovie.JsEngine");
+                    Class<?> jsCls = cl.loadClass("com.novabox.app.JsEngine");
                     Method isBb = jsCls.getMethod("isQuickJsBytecode", String.class);
                     Method probeBb = jsCls.getDeclaredMethod("probeQuickJsBytecode", String.class);
                     probeBb.setAccessible(true);

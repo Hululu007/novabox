@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -738,7 +738,7 @@ public final class MarcoRemoteProtocolV1Checks {
     }
 
     private static void testSettingsAndIsolationWiring() throws Exception {
-        Path tvSrcDir = Paths.get("android-tv/src/main/java/com/pilipala/marcomovie");
+        Path tvSrcDir = Paths.get("android-tv/src/main/java/com/novabox/app");
         String regSrc =
                 new String(
                         Files.readAllBytes(tvSrcDir.resolve("TvSettingsRegistry.java")),

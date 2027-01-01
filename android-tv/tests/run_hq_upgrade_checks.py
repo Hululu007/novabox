@@ -41,16 +41,16 @@ SOURCE_PATHS = [MAIN_JAVA_ROOT, ROOT / "shared/java", ROOT / "android-tv/build/g
 SOURCEPATH_ARG = os.pathsep.join(str(p) for p in SOURCE_PATHS if p.exists())
 
 TARGET_SOURCES = [
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/Prefs.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/MoviePlayer.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/MpvPlayer.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/HlsStreamProxy.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/MediaDiskCache.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/LocalProxy.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/WebResolver.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/WebViewJsEngine.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/NativePythonEngine.java",
-    MAIN_JAVA_ROOT / "com/pilipala/marcomovie/Cms.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/Prefs.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/MoviePlayer.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/MpvPlayer.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/HlsStreamProxy.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/MediaDiskCache.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/LocalProxy.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/WebResolver.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/WebViewJsEngine.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/NativePythonEngine.java",
+    MAIN_JAVA_ROOT / "com/novabox/app/Cms.java",
     ROOT / "android-tv/tests/HighQualityUpgradeChecks.java",
 ]
 
@@ -111,6 +111,6 @@ RUNTIME_CP = os.pathsep.join(
     str(p) for p in [SHIM_CLASSES_DIR, CLASSES_DIR, *DEPS, ANDROID_JAR] if p.exists()
 )
 subprocess.run(
-    [java_tool("java"), "-cp", RUNTIME_CP, "com.pilipala.marcomovie.HighQualityUpgradeChecks"],
+    [java_tool("java"), "-cp", RUNTIME_CP, "com.novabox.app.HighQualityUpgradeChecks"],
     check=True,
 )

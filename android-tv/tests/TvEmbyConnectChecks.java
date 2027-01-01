@@ -1,4 +1,4 @@
-package com.pilipala.marcomovie;
+package com.novabox.app;
 
 import com.pilipala.emby.EmbyLibrary;
 import com.sun.net.httpserver.HttpServer;
@@ -537,7 +537,7 @@ public final class TvEmbyConnectChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/TvEmbyConnectDialog.java")),
+                                        "android-tv/src/main/java/com/novabox/app/TvEmbyConnectDialog.java")),
                         StandardCharsets.UTF_8);
         check(
                 !dialogSrc.contains("TvQrInputHelper.wrap")
@@ -549,13 +549,13 @@ public final class TvEmbyConnectChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/EmbyEngine.java")),
+                                        "android-tv/src/main/java/com/novabox/app/EmbyEngine.java")),
                         StandardCharsets.UTF_8);
         String pickerSrc =
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/TvMediaLibraryPicker.java")),
+                                        "android-tv/src/main/java/com/novabox/app/TvMediaLibraryPicker.java")),
                         StandardCharsets.UTF_8);
         check(
                 engineSrc.contains("TvEmbyConnectDialog.show(a, null, null)")
@@ -571,7 +571,7 @@ public final class TvEmbyConnectChecks {
                 new String(
                         Files.readAllBytes(
                                 root.resolve(
-                                        "android-tv/src/main/java/com/pilipala/marcomovie/AlistAccounts.java")),
+                                        "android-tv/src/main/java/com/novabox/app/AlistAccounts.java")),
                         StandardCharsets.UTF_8);
         check(
                 alistSrc.contains("TvQrInputHelper.wrap("),
