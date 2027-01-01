@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "platform": "android-mobile",
+  "versionName": "1.1.01",
+  "versionCode": 10101,
+  "minSdk": 23,
+  "size": 103518905,
+  "sha256": "6fdea58d637b36cf25031d30274110c4831c858dc3cdf14b45d09842b1840a8a",
+  "url": "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-android-mobile.apk",
+  "prerelease": false,
+  "notes": "1.1.01 更新内容\n• 更新检查与下载改为直连本仓库 GitHub Releases（YangG93/novabox），不再依赖第三方镜像站\n• 手机端与 TV 端版本号统一为 1.1.01（构建 10101），包名统一为 com.novabox.app\n• 全新 NovaBox 品牌视觉：极光渐变圆角方框与四芒星图标、品牌字标与 TV 启动画面\n• 云同步新增「推送 APK 到电视」：同一局域网直传 TV 安装包，电视校验签名、类型与版本后弹窗确认安装"
+}
