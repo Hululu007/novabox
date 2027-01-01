@@ -74,9 +74,8 @@ public final class UpdateIsolationProbe extends Instrumentation {
                 .put("minSdk", 23)
                 .put("size", file.length())
                 .put("sha256", UpdateManager.sha(file))
-                .put("url", UpdatePolicy.MIRROR + name)
                 .put(
-                        "githubUrl",
+                        "url",
                         "https://github.com/YangG93/novabox/releases/download/"
                                 + platform
                                 + "-v"
@@ -229,7 +228,7 @@ public final class UpdateIsolationProbe extends Instrumentation {
                             ownFeed,
                             (url, offset) -> {
                                 downloads.add(url);
-                                if (url.startsWith(UpdatePolicy.MIRROR))
+                                if (url.startsWith(UpdatePolicy.RELEASES))
                                     throw new java.io.IOException("Owned mirror failure fixture");
                                 return response(url, apkBytes);
                             });

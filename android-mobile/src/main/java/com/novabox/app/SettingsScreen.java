@@ -280,7 +280,7 @@ final class SettingsScreen {
                     backupRows();
                     break;
                 case TV_CAT_UPDATES:
-                    renderTvRightHeader(pane, "软件更新", "镜像站优先加速检查与下载，安装前自动校验 SHA-256 与应用签名。");
+                    renderTvRightHeader(pane, "软件更新", "从 GitHub Releases 检查并下载，安装前自动校验 SHA-256 与应用签名。");
                     tvUpdateInlineRows();
                     break;
                 default:
@@ -497,7 +497,7 @@ final class SettingsScreen {
     }
 
     void updatesCategory() {
-        page("软件更新", "镜像站优先加速检查与下载，安装前自动校验 SHA-256 与应用签名。");
+        page("软件更新", "从 GitHub Releases 检查并下载，安装前自动校验 SHA-256 与应用签名。");
         tvUpdateInlineRows();
     }
 

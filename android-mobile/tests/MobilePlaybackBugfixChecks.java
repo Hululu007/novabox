@@ -1661,21 +1661,18 @@ public final class MobilePlaybackBugfixChecks {
                         + " results for pagination on return");
         MobileSearchPage.invalidateSession();
 
-        // 7. Issue #214: UpdatePolicy GitHub-first vs Mirror-first source priority
+        // 7. UpdatePolicy serves all feeds and APK downloads from this repository only
         String[] mirrorFeeds = UpdatePolicy.feeds("preview", true, false);
         String[] ghFeeds = UpdatePolicy.feeds("preview", true, true);
         String[] baseDl = UpdatePolicy.downloads("0.7.12", true);
-        String[] ghDl = UpdatePolicy.reorderDownloads(baseDl, true);
-        String[] mirrorDl = UpdatePolicy.reorderDownloads(baseDl, false);
         check(
-                mirrorFeeds[0].startsWith(UpdatePolicy.MIRROR)
+                mirrorFeeds.length == 2
+                        && ghFeeds.length == 2
+                        && mirrorFeeds[0].startsWith(UpdatePolicy.FEED)
                         && ghFeeds[0].startsWith(UpdatePolicy.FEED)
-                        && ghFeeds[1].startsWith(UpdatePolicy.MIRROR)
-                        && mirrorDl[0].startsWith(UpdatePolicy.MIRROR)
-                        && ghDl[0].startsWith("https://github.com/")
-                        && ghDl[1].startsWith(UpdatePolicy.MIRROR),
-                "Bug8 (#214): UpdatePolicy honors GitHub-first vs Mirror-first feed & download"
-                        + " ordering");
+                        && baseDl.length == 1
+                        && baseDl[0].startsWith("https://github.com/YangG93/novabox/releases/download/"),
+                "Bug8 (#214): UpdatePolicy resolves feeds and downloads from local repository");
 
         // 8. UI & Wiring checks for iOS capsule switches, battery/progress/auto-PiP toggles,
         // PiP adaptive scaling, softened fullscreen clock, #246/#224/#214

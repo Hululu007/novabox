@@ -1298,7 +1298,9 @@ public final class Batch3MobileChecks {
     private static HttpURLConnection mockHttpConnection(
             final int status, final String contentRange, final long contentLen, final byte[] body)
             throws IOException {
-        return new HttpURLConnection(new URL("https://marcotv.wlj9919.top/movie/test.apk")) {
+        return new HttpURLConnection(
+                new URL(
+                        "https://github.com/YangG93/novabox/releases/download/v0.7.31/NovaBox-0.7.31-android-mobile.apk")) {
             @Override
             public void disconnect() {}
 
@@ -1466,7 +1468,6 @@ public final class Batch3MobileChecks {
 
     private static JSONObject makeDedicatedMobileFeed(String version, int code, int minSdk)
             throws Exception {
-        String name = "NovaBox-" + version + "-android-mobile.apk";
         String sha = new String(new char[64]).replace('\0', 'b');
         return new JSONObject()
                 .put("schema", 1)
@@ -1476,13 +1477,7 @@ public final class Batch3MobileChecks {
                 .put("minSdk", minSdk)
                 .put("size", 1024L)
                 .put("sha256", sha)
-                .put("url", UpdatePolicy.MIRROR + name)
-                .put(
-                        "githubUrl",
-                        "https://github.com/YangG93/novabox/releases/download/android-mobile-v"
-                                + version
-                                + "/"
-                                + name)
+                .put("url", UpdatePolicy.downloads(version, true)[0])
                 .put("prerelease", false)
                 .put("notes", "Mobile " + version);
     }
@@ -1523,7 +1518,7 @@ public final class Batch3MobileChecks {
                                 new JSONObject()
                                         .put("size", 59823888L)
                                         .put("sha256", new String(new char[64]).replace('\0', 'c'))
-                                        .put("url", UpdatePolicy.downloads("0.5.0", true)[1]))
+                                        .put("url", UpdatePolicy.downloads("0.5.0", true)[0]))
                         .toString()
                         .getBytes(StandardCharsets.UTF_8);
         UpdateManager mgrA =

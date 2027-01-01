@@ -27,7 +27,6 @@ public final class UpdateEditionChecks {
 
     static JSONObject feed(boolean mobile, String version, int code) throws Exception {
         String platform = UpdatePolicy.platform(mobile);
-        String name = "NovaBox-" + version + "-" + platform + ".apk";
         return new JSONObject()
                 .put("schema", 1)
                 .put("platform", platform)
@@ -36,15 +35,7 @@ public final class UpdateEditionChecks {
                 .put("minSdk", 23)
                 .put("size", 100)
                 .put("sha256", new String(new char[64]).replace('\0', 'a'))
-                .put("url", UpdatePolicy.MIRROR + name)
-                .put(
-                        "githubUrl",
-                        "https://github.com/YangG93/novabox/releases/download/"
-                                + platform
-                                + "-v"
-                                + version
-                                + "/"
-                                + name)
+                .put("url", UpdatePolicy.downloads(version, mobile)[0])
                 .put("prerelease", false)
                 .put("notes", platform + " fixes");
     }
@@ -56,61 +47,54 @@ public final class UpdateEditionChecks {
                 String[] feeds = UpdatePolicy.feeds(channel, mobile);
                 String expectedSuffix =
                         platform + "-ota" + ("preview".equals(channel) ? "-preview" : "") + ".json";
-                check(feeds[0].endsWith("/" + expectedSuffix), "own OTA mirror feed first");
-                check(feeds[1].endsWith("/" + expectedSuffix), "own OTA raw feed second");
-                check(
-                        feeds[2].equals(UpdatePolicy.feeds(channel)[0]),
-                        "legacy transition fallback");
+                check(feeds[0].startsWith(UpdatePolicy.FEED), "own repo raw feed");
+                check(feeds[0].endsWith("/" + expectedSuffix), "own OTA feed path");
+                if ("preview".equals(channel)) {
+                    check(
+                            feeds.length == 2
+                                    && feeds[1].endsWith("/" + platform + "-ota.json"),
+                            "preview falls back to stable feed");
+                } else {
+                    check(feeds.length == 1, "stable reads own OTA feed");
+                }
             }
-            JSONObject own = feed(mobile, "0.5.7", 57);
+            JSONObject own = feed(mobile, "1.1.01", 10101);
             UpdateRelease release = new UpdateRelease(own, "stable", mobile);
-            check(release.code == 57 && release.version.equals("0.5.7"), "own version");
+            check(release.code == 10101 && release.version.equals("1.1.01"), "own version");
             check(
-                    release.downloads[0].equals(
-                            UpdatePolicy.MIRROR + "ota/NovaBox-0.5.7-" + platform + ".apk"),
-                    "named APK routes through /movie/ota/ proxy first");
-            check(
-                    release.downloads[1].contains("/" + platform + "-v0.5.7/"),
-                    "actual release tag retained");
-            JSONObject otaOwn = feed(mobile, "0.7.36", 136);
-            otaOwn.put("url", UpdatePolicy.MIRROR + "ota/NovaBox-0.7.36-" + platform + ".apk");
-            UpdateRelease otaRelease = new UpdateRelease(otaOwn, "stable", mobile);
-            check(
-                    otaRelease.downloads[0].equals(
-                            UpdatePolicy.MIRROR + "ota/NovaBox-0.7.36-" + platform + ".apk"),
-                    "explicit /movie/ota/ URL accepted and prioritized");
+                    release.downloads.length == 1
+                            && release.downloads[0].equals(
+                                    "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-"
+                                            + platform
+                                            + ".apk"),
+                    "downloads only from this repository GitHub Releases");
             rejects("opposite edition metadata", () -> new UpdateRelease(own, "stable", !mobile));
-            JSONObject mislabeled = feed(!mobile, "0.5.7", 57).put("platform", platform);
+            JSONObject mislabeled = feed(!mobile, "1.1.01", 10101).put("platform", platform);
             rejects(
                     "opposite APK despite feed label",
                     () -> new UpdateRelease(mislabeled, "stable", mobile));
-            own.put(
-                    "githubUrl",
-                    own.getString("githubUrl")
-                            .replace(platform + "-v", UpdatePolicy.platform(!mobile) + "-v"));
-            rejects("cross edition fallback tag", () -> new UpdateRelease(own, "stable", mobile));
-            JSONObject preview = feed(mobile, "0.5.8", 58).put("prerelease", true);
+            JSONObject mirror = feed(mobile, "1.1.01", 10101);
+            mirror.put(
+                    "url",
+                    "https://marcotv.wlj9919.top/movie/ota/NovaBox-1.1.01-" + platform + ".apk");
+            rejects(
+                    "third-party mirror URLs rejected",
+                    () -> new UpdateRelease(mirror, "stable", mobile));
+            JSONObject foreign = feed(mobile, "1.1.01", 10101);
+            foreign.put(
+                    "url",
+                    UpdatePolicy.downloads("1.1.01", mobile)[0].replace("YangG93", "other"));
+            rejects(
+                    "foreign repository rejected",
+                    () -> new UpdateRelease(foreign, "stable", mobile));
+            JSONObject preview = feed(mobile, "1.1.02", 10102).put("prerelease", true);
             rejects("stable rejects preview", () -> new UpdateRelease(preview, "stable", mobile));
             check(
                     new UpdateRelease(preview, "preview", mobile).preview,
                     "preview channel accepts preview");
-            JSONObject github = feed(mobile, "0.5.7", 57);
-            github.put("url", github.getString("githubUrl"));
-            UpdateRelease mirrorFirst = new UpdateRelease(github, "stable", mobile);
-            check(
-                    mirrorFirst.downloads[0].startsWith(UpdatePolicy.MIRROR)
-                            && mirrorFirst.downloads[1].equals(github.getString("githubUrl")),
-                    "mirror prioritized first with GitHub fallback");
-            JSONObject missingTag = feed(mobile, "0.5.7", 57);
-            missingTag.remove("githubUrl");
-            rejects(
-                    "never invent canonical release tag",
-                    () -> new UpdateRelease(missingTag, "stable", mobile));
         }
         JSONObject legacy = feed(false, "0.5.0", 50);
         legacy.remove("platform");
-        legacy.remove("githubUrl");
-        legacy.put("url", UpdatePolicy.downloads("0.5.0", false)[0]);
         check(new UpdateRelease(legacy, "stable", false).code == 50, "legacy TV feed");
         rejects(
                 "phone never falls back to TV root",
@@ -126,10 +110,9 @@ public final class UpdateEditionChecks {
         check(
                 new UpdateRelease(legacy, "stable", false).code == 50,
                 "phone update leaves TV version intact");
+        mobile.put("url", UpdatePolicy.downloads("0.5.0", true)[0]);
         mobile.remove("versionCode");
         mobile.remove("versionName");
-        mobile.remove("githubUrl");
-        mobile.put("url", UpdatePolicy.downloads("0.5.0", true)[0]);
         check(
                 new UpdateRelease(legacy, "stable", true).code == 50,
                 "old shared version feed supported");
@@ -140,10 +123,7 @@ public final class UpdateEditionChecks {
                 "explicit installed edition");
         for (String legacyUrl :
                 new String[] {
-                    UpdatePolicy.MIRROR + "updates/preview.json",
-                    UpdatePolicy.FEED + "preview.json",
-                    UpdatePolicy.MIRROR + "updates/stable.json",
-                    UpdatePolicy.FEED + "stable.json"
+                    UpdatePolicy.FEED + "preview.json", UpdatePolicy.FEED + "stable.json"
                 }) {
             check(UpdatePolicy.isLegacyFeedUrl(legacyUrl), "detect legacy feed " + legacyUrl);
             check(
@@ -154,10 +134,8 @@ public final class UpdateEditionChecks {
         }
         for (String dedicatedUrl :
                 new String[] {
-                    UpdatePolicy.MIRROR + "updates/android-mobile-preview.json",
-                    UpdatePolicy.FEED + "android-mobile-preview.json",
-                    UpdatePolicy.MIRROR + "updates/android-mobile.json",
-                    UpdatePolicy.FEED + "android-tv-preview.json"
+                    UpdatePolicy.FEED + "android-mobile-ota.json",
+                    UpdatePolicy.FEED + "android-tv-ota-preview.json"
                 }) {
             check(!UpdatePolicy.isLegacyFeedUrl(dedicatedUrl), "dedicated feed not legacy");
             check(

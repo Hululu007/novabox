@@ -16,12 +16,10 @@ public final class UpdateLayoutChecks {
         String hash = new String(new char[64]).replace('\0', 'a');
         String[] urls = UpdatePolicy.downloads("0.4.12");
         check(
-                urls[0].equals("https://marcotv.wlj9919.top/movie/NovaBox-0.4.12-preview.apk"),
-                "mirror path");
-        check(
-                urls[1].equals(
-                        "https://github.com/YangG93/novabox/releases/download/v0.4.12-preview/NovaBox-0.4.12-preview.apk"),
-                "official path");
+                urls.length == 1
+                        && urls[0].equals(
+                                "https://github.com/YangG93/novabox/releases/download/v0.4.12/NovaBox-0.4.12-android-tv.apk"),
+                "official tv release path");
         String[] mobileUrls = UpdatePolicy.downloads("0.4.12", true);
         for (String url : mobileUrls) {
             check(url.endsWith("-mobile.apk"), "mobile route stays mobile");
@@ -51,17 +49,18 @@ public final class UpdateLayoutChecks {
                     urls[0].replace("https:", "http:"),
                     urls[0] + "?q=1",
                     urls[0] + "#fragment",
-                    urls[0].replace(".top/", ".top.evil/"),
-                    urls[0].replace("/movie/", "/../movie/"),
-                    urls[0].replace("/movie/", "/%6dovie/"),
-                    urls[1].replace("YangG93", "other"),
-                    urls[1].replace("github.com", "name@github.com"),
-                    urls[1].replace("github.com", "github.com:443")
+                    urls[0].replace("github.com", "github.com.evil.com"),
+                    urls[0].replace("/releases/", "/../releases/"),
+                    urls[0].replace("/releases/", "/%72eleases/"),
+                    mobileUrls[0].replace("YangG93", "other"),
+                    mobileUrls[0].replace("github.com", "name@github.com"),
+                    mobileUrls[0].replace("github.com", "github.com:443"),
+                    "https://marcotv.wlj9919.top/movie/NovaBox-0.4.12-preview.apk"
                 }) bad(url);
         check(
-                UpdatePolicy.feeds("preview")[1].equals(
-                        "https://raw.githubusercontent.com/Pilipala9919/mtv/main/movie/updates/preview.json"),
-                "feed fallback");
+                UpdatePolicy.feeds("preview")[0].equals(
+                        "https://raw.githubusercontent.com/YangG93/novabox/main/updates/preview.json"),
+                "feed points to this repository");
         check(
                 UpdatePolicy.transferUrl(
                         "https://release-assets.githubusercontent.com/test?token=sample"),

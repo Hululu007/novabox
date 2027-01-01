@@ -227,7 +227,7 @@ public final class UpdateProbe extends Instrumentation {
                                     return new Response(address, feed, 200, null);
                                 }
                                 apkCalls[0]++;
-                                if (address.startsWith(UpdatePolicy.MIRROR))
+                                if (address.startsWith(UpdatePolicy.RELEASES))
                                     throw new IOException("mirror fixture unavailable");
                                 resumed[0] = offset;
                                 return new Response(
