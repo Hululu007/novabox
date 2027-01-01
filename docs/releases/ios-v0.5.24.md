@@ -21,7 +21,7 @@
 
 - **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.24-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.24-ios-unsigned.ipa`），SHA-256：`f3ae5696a626bd6b2d17dc6f6f09e20950a0df87111ec3edd511b8a5de2d0be1`。
 - **对应源码包**：`NovaBox-ios-v0.5.24-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/YangG93/novabox/actions/runs/43147174023)。
 
 ## 验证范围与已知限制
 

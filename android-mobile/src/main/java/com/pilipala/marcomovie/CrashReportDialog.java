@@ -708,7 +708,7 @@ final class CrashReportDialog {
         }
 
         final String issueTargetUrl =
-                lanMode ? qrTargetUrl : "https://github.com/Pilipala9919/NovaBox/issues/new";
+                lanMode ? qrTargetUrl : "https://github.com/YangG93/novabox/issues/new";
         TextView urlTv = a.text(issueTargetUrl, 11.5f, tv ? MainActivity.WHITE : p.accent);
         urlTv.setGravity(Gravity.CENTER);
         urlTv.setSingleLine(true);

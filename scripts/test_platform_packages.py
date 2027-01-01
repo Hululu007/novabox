@@ -53,13 +53,13 @@ class PackageTests(unittest.TestCase):
         self.release = dict(tag_name='ios-v0.5.1', published_at='date', draft=False, prerelease=False, body='iOS fixes')
 
     def sync(self, releases=None):
-        with patch.object(m, 'platform_asset', return_value=('https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', 123456, 'b' * 64, None)):
+        with patch.object(m, 'platform_asset', return_value=('https://github.com/YangG93/novabox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', 123456, 'b' * 64, None)):
             return m.sync(self.out, [self.release] if releases is None else releases)
 
     def test_independent_package_preserves_style_other_cards_and_legacy_channel(self):
         self.assertEqual(self.sync(), {'ios': '0.5.1'})
         result = (self.out / 'index.html').read_text(encoding='utf-8')
-        package = dict(url='https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', size=123456, sha256='b' * 64)
+        package = dict(url='https://github.com/YangG93/novabox/releases/download/ios-v0.5.1/NovaBox-0.5.1-ios-unsigned.ipa', size=123456, sha256='b' * 64)
         expected = m.patch_notes(m.patch_card(self.page, 'ios-unsigned.ipa', package), [m.note_record(self.release)])
         self.assertEqual(result, expected)
         self.assertEqual((self.out / 'updates/stable.json').read_text(), '{"versionName":"0.5.0"}')
@@ -337,7 +337,7 @@ class PackageTests(unittest.TestCase):
             m,
             'platform_asset',
             side_effect=lambda rel, name, out: (
-                'https://github.com/Pilipala9919/NovaBox/releases/download/ios-v0.7.5/' + name,
+                'https://github.com/YangG93/novabox/releases/download/ios-v0.7.5/' + name,
                 63911322 if 'ios14' in name else 63909667,
                 'c' * 64 if 'ios14' in name else 'b' * 64,
                 None,

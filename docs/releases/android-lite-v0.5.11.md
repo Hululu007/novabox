@@ -14,4 +14,4 @@
 - **APK SHA-256**：`3a4c3a3e1910ac3d498ca807cb42ca890d91a852c4bda255a5b205112bceee5f`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。
 - **对应源码包 SHA-256**：`NovaBox-android-lite-v0.5.11-source.zip`（`23472470` B）— `77be1f58da9d24cfbf645eb994e6cac1159a8a47bb09741e9646b3b846be5b88`。
-- **构建提交与验证**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（[Job 140830652662 · Run 46096257329](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140830652662)）。已通过 API 14 单 DEX 构建与官方正式签名校验、`280` 项 JVM 回归、`8` 项 TLS 校验与 `20/20` 三端源一致性校验；实体 Android 4.x 电视盒实机播放待实测。
+- **构建提交与验证**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（[Job 140830652662 · Run 46096257329](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140830652662)）。已通过 API 14 单 DEX 构建与官方正式签名校验、`280` 项 JVM 回归、`8` 项 TLS 校验与 `20/20` 三端源一致性校验；实体 Android 4.x 电视盒实机播放待实测。

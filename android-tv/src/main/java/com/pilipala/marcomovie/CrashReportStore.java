@@ -34,10 +34,10 @@ import org.json.JSONObject;
  * {@link Api30ExitReasonHelper}.
  */
 final class CrashReportStore {
-    static final String GITHUB_REPO = "Pilipala9919/NovaBox";
+    static final String GITHUB_REPO = "YangG93/novabox";
     static final String RELAY_ENDPOINT = "https://marcotv.wlj9919.top/movie/api/crash-report";
     static final String GITHUB_ISSUES_NEW_URL =
-            "https://github.com/Pilipala9919/NovaBox/issues/new";
+            "https://github.com/YangG93/novabox/issues/new";
 
     static final String DIR_NAME = "crash_reports";
     static final String PHASE_BREADCRUMB_FILE = "crash_reports_phase.txt";

@@ -18,10 +18,10 @@
 
 ## 云端双包构建与自动化验证
 
-- GitHub Actions `Build Multiplatform`（[`46095499184`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184) · 提交 [`89098494`](https://github.com/Pilipala9919/NovaBox/commit/890984945a754fc0a5be5b0c7475cb2c8b149eb2)，发布仓库主线合入 Android 端非 Flutter 补丁至 [`66f17867`](https://github.com/Pilipala9919/NovaBox/commit/66f178674c52e7baf20ad4881a3d508ca8ab8ed5)）：
-  - 前置公开守卫与一致性检查（[`140825777452`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140825777452)）：`check_public_content.py`（`2888` 个追踪文件零告警）、`sync_readme_versions.py --check`、跨端脚本/Python 打包测试及 `79` 项三端一致性测试全部通过。
-  - 主包 `Build iOS & iPadOS`（[`140826862151`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140826862151)，`macos-26` / `Xcode 26.6` / `iphoneos26.5`，`MinimumOSVersion = 15.0`）：全量 `1796` 项 `flutter test` 通过（`18` 项桌面专项跳过）。
-  - 兼容包 `Build iOS 14.0+ Compat`（[`140826862137`](https://github.com/Pilipala9919/NovaBox/actions/runs/46095499184/job/140826862137)，Xcode 16，`MinimumOSVersion = 14.0`）：构建与校验通过。
+- GitHub Actions `Build Multiplatform`（[`46095499184`](https://github.com/YangG93/novabox/actions/runs/46095499184) · 提交 [`89098494`](https://github.com/YangG93/novabox/commit/890984945a754fc0a5be5b0c7475cb2c8b149eb2)，发布仓库主线合入 Android 端非 Flutter 补丁至 [`66f17867`](https://github.com/YangG93/novabox/commit/66f178674c52e7baf20ad4881a3d508ca8ab8ed5)）：
+  - 前置公开守卫与一致性检查（[`140825777452`](https://github.com/YangG93/novabox/actions/runs/46095499184/job/140825777452)）：`check_public_content.py`（`2888` 个追踪文件零告警）、`sync_readme_versions.py --check`、跨端脚本/Python 打包测试及 `79` 项三端一致性测试全部通过。
+  - 主包 `Build iOS & iPadOS`（[`140826862151`](https://github.com/YangG93/novabox/actions/runs/46095499184/job/140826862151)，`macos-26` / `Xcode 26.6` / `iphoneos26.5`，`MinimumOSVersion = 15.0`）：全量 `1796` 项 `flutter test` 通过（`18` 项桌面专项跳过）。
+  - 兼容包 `Build iOS 14.0+ Compat`（[`140826862137`](https://github.com/YangG93/novabox/actions/runs/46095499184/job/140826862137)，Xcode 16，`MinimumOSVersion = 14.0`）：构建与校验通过。
 - 发布资产已校验字节一致（主包与兼容别名）、`Info.plist`（`0.7.12` / `105`、`MinimumOSVersion`、`NSCameraUsageDescription`）及全部 SHA-256 摘要。真实多机型物理 iPhone / iPad 实机安装升级、外部真实 Emby/AI 网关与实机扫码仍待真机验收。
 
 ## 资产校验清单（SHA-256）

@@ -12,7 +12,7 @@
 - **安装版（推荐，简体中文向导）**：`NovaBox-0.5.20-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.20-windows-setup.exe`），SHA-256：`758dbf183ec228a3660cc60f6fa1ab40928163f1361705b9d033f6509b5adbc8`。
 - **绿色便携版**：`NovaBox-0.5.20-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.20-windows-x64.zip`），SHA-256：`446ebfdce3148a12342bab13cea8dd07886aaffc9959e5fe78bedc3e2514f178`。
 - **对应源码包**：`NovaBox-windows-v0.5.20-source.zip`，SHA-256：`a5d929dca9a035e0dddfd8c20d14e59feb06ff07568d671072c60c4e26fd8f86`。
-- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/Pilipala9919/NovaBox/actions/runs/43617109635)。
+- **构建提交**：`76163bf0569f5dea83c872dacfcc65a793d0fe58`。[多端原生构建与校验记录（43617109635）](https://github.com/YangG93/novabox/actions/runs/43617109635)。
 
 ## 验证范围与已知限制
 

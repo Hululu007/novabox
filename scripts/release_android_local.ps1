@@ -150,7 +150,7 @@ if ($shaRes.ExitCode -ne 0 -or $Sha.Length -ne 40) {
 }
 
 $DueUtc = (Get-Date).ToUniversalTime().AddHours($DelayHours).ToString("yyyy-MM-ddTHH:mm:ssZ")
-$Banner = "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。"
+$Banner = "> 下载请前往本仓库 Releases：https://github.com/YangG93/novabox/releases —— 完全免费，收费的都是二开冒充，请勿付费。"
 $DistDir = Join-Path $RepoRoot "dist"
 if (-not (Test-Path $DistDir)) { New-Item -ItemType Directory -Path $DistDir | Out-Null }
 
@@ -206,7 +206,7 @@ foreach ($p in $Selected) {
   }
 
   # Refuse to overwrite an existing release
-  if (Test-GhReleaseExists -Tag $tag -Repo "Pilipala9919/NovaBox") {
+  if (Test-GhReleaseExists -Tag $tag -Repo "YangG93/novabox") {
     throw "Release $tag already exists on GitHub; refusing to overwrite. To build only remaining editions, pass e.g. -Platforms tv,lite."
   }
 
@@ -252,7 +252,7 @@ foreach ($p in $Selected) {
   Write-Host "=== Uploading 72h Draft Release $tag ===" -ForegroundColor Green
   $createArgs = @(
     "release", "create", $tag,
-    "-R", "Pilipala9919/NovaBox",
+    "-R", "YangG93/novabox",
     "--draft", "--latest=false",
     "--target", $Sha,
     "--title", $title,
@@ -265,12 +265,12 @@ foreach ($p in $Selected) {
   if ($p -eq "tv" -and $tag -ne "android-tv-v0.7.25") {
     $oldRes = Invoke-NativeCapture -Exe "gh" -CmdArgs @(
       "release", "view", "android-tv-v0.7.25",
-      "-R", "Pilipala9919/NovaBox",
+      "-R", "YangG93/novabox",
       "--json", "isDraft", "--jq", ".isDraft"
     )
     if ($oldRes.ExitCode -eq 0 -and $oldRes.Output -eq "true") {
       Write-Host "Removing superseded unpublished draft android-tv-v0.7.25..." -ForegroundColor Yellow
-      Invoke-Checked -Exe "gh" -CmdArgs @("release", "delete", "android-tv-v0.7.25", "-R", "Pilipala9919/NovaBox", "-y")
+      Invoke-Checked -Exe "gh" -CmdArgs @("release", "delete", "android-tv-v0.7.25", "-R", "YangG93/novabox", "-y")
     }
   }
 }

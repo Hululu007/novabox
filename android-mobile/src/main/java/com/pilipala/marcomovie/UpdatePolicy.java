@@ -92,7 +92,7 @@ final class UpdatePolicy {
                         platform + "-v" + version + "-preview"
                     }) {
                 if (url.equals(
-                        "https://github.com/Pilipala9919/NovaBox/releases/download/"
+                        "https://github.com/YangG93/novabox/releases/download/"
                                 + tag
                                 + "/"
                                 + file)) return true;
@@ -136,7 +136,7 @@ final class UpdatePolicy {
         String file = "NovaBox-" + version + (mobile ? "-mobile.apk" : "-preview.apk");
         return new String[] {
             MIRROR + file,
-            "https://github.com/Pilipala9919/NovaBox/releases/download/v"
+            "https://github.com/YangG93/novabox/releases/download/v"
                     + version
                     + "-preview/"
                     + file
@@ -154,7 +154,7 @@ final class UpdatePolicy {
                     && (("github.com".equals(u.getHost())
                                     && u.getPath()
                                             .startsWith(
-                                                    "/Pilipala9919/NovaBox/releases/download/")
+                                                    "/YangG93/novabox/releases/download/")
                                     && u.getPath().endsWith(".apk"))
                             || ("marcotv.wlj9919.top".equals(u.getHost())
                                     && u.getPath()

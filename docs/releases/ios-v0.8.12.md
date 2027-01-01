@@ -26,7 +26,7 @@
 
 ## 验证范围
 
-构建提交为 [d8edd796](https://github.com/Pilipala9919/NovaBox/commit/d8edd79632a7cd333d7be325dc705e37ef1304ad)。离线守卫与 37 项 Python 回归测试、全部 `MarcoIOSCore` Swift 单元测试、iPhone / iPad 竖屏 / iPad 横屏模拟器 QA、Xcode 27 Duo 姿态与旋转测试以及主包 / iOS 26 / iOS 14 兼容包 Mach-O 验包均已通过。[CI 记录](https://github.com/Pilipala9919/NovaBox/actions/runs/49238604445)
+构建提交为 [d8edd796](https://github.com/YangG93/novabox/commit/d8edd79632a7cd333d7be325dc705e37ef1304ad)。离线守卫与 37 项 Python 回归测试、全部 `MarcoIOSCore` Swift 单元测试、iPhone / iPad 竖屏 / iPad 横屏模拟器 QA、Xcode 27 Duo 姿态与旋转测试以及主包 / iOS 26 / iOS 14 兼容包 Mach-O 验包均已通过。[CI 记录](https://github.com/YangG93/novabox/actions/runs/49238604445)
 
 ## 安装包 SHA-256
 

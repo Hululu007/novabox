@@ -14,7 +14,7 @@
 - **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.5.25-windows-x64-setup.exe`（`51068115` B，兼容别名 `NovaBox-0.5.25-windows-setup.exe`），SHA-256：`f0ee4cb34bc741e61c524c96e6c64bad1b43c957a5247336c9dee661590388a6`。
 - **Windows 64 位绿色便携版**：`NovaBox-0.5.25-windows-x64-portable.zip`（`73846129` B，兼容别名 `NovaBox-0.5.25-windows-x64.zip`），SHA-256：`db1a5b21d3b06bd70c140e3da504ef40bde4d225f221e41db2e3e39e6da3d2e2`。
 - **对应源码包**：`NovaBox-windows-v0.5.25-source.zip`（`10684132` B），SHA-256：`532338b85e6bff4ccca5c876ce40f9395491cbe88c7fba93b24e1154ff961667`。
-- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[Windows x64 原生构建与全量校验（44857333769）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333769) / [公开守卫记录（44857333149）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333149)。
+- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[Windows x64 原生构建与全量校验（44857333769）](https://github.com/YangG93/novabox/actions/runs/44857333769) / [公开守卫记录（44857333149）](https://github.com/YangG93/novabox/actions/runs/44857333149)。
 
 ## 验证范围与已知限制
 

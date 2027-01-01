@@ -12,7 +12,7 @@ import urllib.request
 MODULE = Path(__file__).resolve().parent
 SOURCE_NAME = "marco-decoder-sources.tar.xz"
 SOURCE_URL = (
-    "https://github.com/Pilipala9919/NovaBox/releases/download/"
+    "https://github.com/YangG93/novabox/releases/download/"
     "decoders-1.5.1-armv7-v1/" + SOURCE_NAME
 )
 SOURCE_SHA256 = "b77e7958fa98a930a324517c9a93fdff04a328ebaedb1c288972f3e468d17dca"

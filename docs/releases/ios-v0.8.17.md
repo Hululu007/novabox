@@ -24,8 +24,8 @@
 
 ## 验证范围
 
-- CI 构建提交：[`073b5c8f`](https://github.com/Pilipala9919/NovaBox/commit/073b5c8f1562754553f1277925ca30fb5db2d666)
-- CI 全量验证记录：[Run #50316116630](https://github.com/Pilipala9919/NovaBox/actions/runs/50316116630)（4/4 全部通过：离线护栏与 44 项 iOS Python 护栏、iPhone/iPad 横竖屏模拟器验证与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
+- CI 构建提交：[`073b5c8f`](https://github.com/YangG93/novabox/commit/073b5c8f1562754553f1277925ca30fb5db2d666)
+- CI 全量验证记录：[Run #50316116630](https://github.com/YangG93/novabox/actions/runs/50316116630)（4/4 全部通过：离线护栏与 44 项 iOS Python 护栏、iPhone/iPad 横竖屏模拟器验证与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
 
 ## 安装包 SHA-256
 

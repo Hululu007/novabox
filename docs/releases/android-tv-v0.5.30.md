@@ -12,7 +12,7 @@
 ## 验证边界
 
 - **已完成自动化构建与回归校验（精确构建提交 `78017bfb79cf4430681436b53cfcf67b77f44e5b`）**：
-  - GitHub Actions 守卫与 Android 编译验证：[Public content checks（44857333149）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333149) 与 [Build Multiplatform（44857333769）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333769) 全任务通过（`1513` 追踪文件零告警、README 版本对齐、`DanmuEngineChecks` `294` 断言、`CmsChecks` `57` 项、`Glasswork` `14` 场景、`34` 项 Flutter 三端规范测试及 Android 工程编译校验）；
+  - GitHub Actions 守卫与 Android 编译验证：[Public content checks（44857333149）](https://github.com/YangG93/novabox/actions/runs/44857333149) 与 [Build Multiplatform（44857333769）](https://github.com/YangG93/novabox/actions/runs/44857333769) 全任务通过（`1513` 追踪文件零告警、README 版本对齐、`DanmuEngineChecks` `294` 断言、`CmsChecks` `57` 项、`Glasswork` `14` 场景、`34` 项 Flutter 三端规范测试及 Android 工程编译校验）；
   - 本地官方正式签名构建（`MARCOMOVIE_RELEASE=1`，`git_dirty: false`）通过 `API 23` 回调字节码校验（`627` 个应用类）、`native Guard import`（`170` 项）及 `v1/v2/v3` 签名与 `zipalign` 校验（并已在前序基线提交完成全套 `android/tests/run_checks.py` 与专题回归验证）。
 - **待完成真机实测项（严禁未测先宣称）**：
   - 尚未在物理 Android 9 ARM32 电视盒子上完成 `android-tv-v0.5.30` 与 `android-tv-v0.5.29` 的 A/B 对照实机验收（含 `dumpsys gfxinfo framestats` 验证全链路 `>= 50fps`、遥控器长按快进与分片弹幕稳态帧率实测）。
@@ -23,5 +23,5 @@
 - **TV APK SHA-256**：`NovaBox-0.5.30-android-tv.apk`（`36639635` B）— `bf10e758ca7d5ee8b0ab207a114e206a7a613521def739eaa9c97de21aa75ae5`。
 - **对应源码包 SHA-256**：`NovaBox-android-tv-v0.5.30-source.zip`（`10694716` B）— `bf212f4fc77844f1ab44795fc5dff3ef0da8d27f64c36c15b7c12c3cf95be242`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，覆盖安装保留配置、收藏与观看记录）。
-- **精确构建提交**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[多端构建与校验记录（44857333769）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333769)。
+- **精确构建提交**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[多端构建与校验记录（44857333769）](https://github.com/YangG93/novabox/actions/runs/44857333769)。
 - **跨端隔离**：本次发布范围与 Apple TV（`0.1.1`）及 HarmonyOS NEXT（`0.1.1`）无关，两者版本号与代码保持不变。

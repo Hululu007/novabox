@@ -16,7 +16,7 @@
 
 - **macOS 桌面应用包（Apple Silicon / Intel 通用）**：`NovaBox-0.6.0-macos-desktop.zip`（`136843394` B，更新兼容别名 `NovaBox-0.6.0-macos.zip`），SHA-256：`f9851ec416d67887cf5486e0eb01a40e9294edb62aa09db6fb0aa1df91c7caeb`。
 - **对应源码包**：`NovaBox-macos-v0.6.0-source.zip`（`17007373` B），SHA-256：`eaaa0e15c475fd5d6fb66c25e88833714f995428e5e0fa2476a2f05705eb819a`。
-- **构建提交与 CI 记录**：`f76fd4bee0489db871bc3deb22737f07b34005a6`。[macOS 正式构建与全量校验（Job 139207624416 · Run 45614139780）](https://github.com/Pilipala9919/NovaBox/actions/runs/45614139780/job/139207624416) / [公开守卫与离线校验（Job 139205112226）](https://github.com/Pilipala9919/NovaBox/actions/runs/45614139780/job/139205112226)。
+- **构建提交与 CI 记录**：`f76fd4bee0489db871bc3deb22737f07b34005a6`。[macOS 正式构建与全量校验（Job 139207624416 · Run 45614139780）](https://github.com/YangG93/novabox/actions/runs/45614139780/job/139207624416) / [公开守卫与离线校验（Job 139205112226）](https://github.com/YangG93/novabox/actions/runs/45614139780/job/139205112226)。
 
 ## 验证范围与已知限制
 

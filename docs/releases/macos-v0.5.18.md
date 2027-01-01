@@ -12,7 +12,7 @@
 
 - **macOS 桌面应用包（Apple Silicon / Intel）**：`NovaBox-0.5.18-macos-desktop.zip`（更新兼容别名 `NovaBox-0.5.18-macos.zip`），SHA-256：`ad0aa53af8ee15021fb41443f4d9665c356d50f4460eee851a68ec33558e704a`。
 - **对应源码包**：`NovaBox-macos-v0.5.18-source.zip`，SHA-256：`0b23a7c652f670543e22595964475256c88410cfe9a800c0bf52e770173455cd`。
-- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/Pilipala9919/NovaBox/actions/runs/43729927928)。
+- **构建提交**：`97f872dead7413120694bf73211b72967ffb4198`。[多端原生构建与校验记录（43729927928）](https://github.com/YangG93/novabox/actions/runs/43729927928)。
 
 ## 验证范围与已知限制
 

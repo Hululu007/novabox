@@ -19,4 +19,4 @@
 - **APK v4 签名文件**：`NovaBox-0.7.4-android-mobile.apk.idsig`（`804262` B）— `392764ab14127a00b13254a8064080d29d0796dff77cd11a47dff46775af49b7`。
 - **对应源码包 SHA-256**：`NovaBox-android-mobile-v0.7.4-source.zip`（`23479060` B）— `c38e38a0b994bc3a1ab5b249de24b9b4029d4150cdb83c9d351cd30c8cd195ff`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。
-- **构建提交与校验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 [Build & Verify Android Mobile APK (Job 140830652708 · Run 46096257329)](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140830652708)、`run_api23_callback_checks.py`（`1008` 应用类）、`run_guard_checks.py`、`run_secure_storage_checks.py` 与手机端全套回归。物理设备升级实测待后续补齐。
+- **构建提交与校验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 [Build & Verify Android Mobile APK (Job 140830652708 · Run 46096257329)](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140830652708)、`run_api23_callback_checks.py`（`1008` 应用类）、`run_guard_checks.py`、`run_secure_storage_checks.py` 与手机端全套回归。物理设备升级实测待后续补齐。

@@ -22,4 +22,4 @@ macOS 原生 Release 构建通过；包内主程序架构为 `x86_64, arm64`，�
 
 构建提交：`f888769f7e24f2015414bcb17346181465b7c286`。
 
-[构建与检查记录](https://github.com/Pilipala9919/NovaBox/actions/runs/42800286093)。
+[构建与检查记录](https://github.com/YangG93/novabox/actions/runs/42800286093)。

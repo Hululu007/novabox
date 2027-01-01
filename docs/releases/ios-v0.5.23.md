@@ -22,7 +22,7 @@
 
 - **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.23-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.23-ios-unsigned.ipa`），SHA-256：`847edb3b21ae3e4339859072eaaf6e12dfc935e66de73c828728ef8163efd5f4`。
 - **对应源码包**：`NovaBox-ios-v0.5.23-source.zip`，SHA-256：`c8763a9892ccf33c9c4dcc81a9c7c00387e0df8896cab6fcbabebfc25afc32e7`。
-- **构建提交**：`77dc5924f44fb7f8d5f55871f8828997ce6d1e35`。[多端原生构建校验记录（43092631701）](https://github.com/Pilipala9919/NovaBox/actions/runs/43092631701) · [iOS 内嵌运行时回归（43092631818）](https://github.com/Pilipala9919/NovaBox/actions/runs/43092631818) · [跨平台片源回归（43092631681）](https://github.com/Pilipala9919/NovaBox/actions/runs/43092631681) · [公共内容守卫（43092631795）](https://github.com/Pilipala9919/NovaBox/actions/runs/43092631795)。
+- **构建提交**：`77dc5924f44fb7f8d5f55871f8828997ce6d1e35`。[多端原生构建校验记录（43092631701）](https://github.com/YangG93/novabox/actions/runs/43092631701) · [iOS 内嵌运行时回归（43092631818）](https://github.com/YangG93/novabox/actions/runs/43092631818) · [跨平台片源回归（43092631681）](https://github.com/YangG93/novabox/actions/runs/43092631681) · [公共内容守卫（43092631795）](https://github.com/YangG93/novabox/actions/runs/43092631795)。
 
 ## 验证范围与已知限制
 

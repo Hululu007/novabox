@@ -1,13 +1,13 @@
 # NovaBox 发版说明模板
 
-每次发布 GitHub Release 时，说明首行固定放下面这句，再接版本内容。目的是把国内下载导回官网（夸克 / 百度网盘），GitHub 只作源码、版本记录与校验文件核对。
+每次发布 GitHub Release 时，说明首行固定放下面这句，再接版本内容。目的是把下载统一引导到本仓库 Releases，并说明免费。
 
-> 国内下载请去官网 https://marco.pilipala9919.com/movie/ （夸克 / 百度网盘，完全免费；收费的都是二开冒充，请勿付费）。GitHub 只放源码与校验文件。
+> 下载请前往本仓库 GitHub Releases：https://github.com/YangG93/novabox/releases （完全免费；收费的都是二开冒充，请勿付费）。
 
 ## 模板正文
 
 ```markdown
-> 国内下载请去官网 https://marco.pilipala9919.com/movie/ （夸克 / 百度网盘，完全免费；收费的都是二开冒充，请勿付费）。GitHub 只放源码与校验文件。
+> 下载请前往本仓库 GitHub Releases：https://github.com/YangG93/novabox/releases （完全免费；收费的都是二开冒充，请勿付费）。
 
 ## NovaBox <平台> <版本号>
 

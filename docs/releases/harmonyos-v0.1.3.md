@@ -11,5 +11,5 @@
 
 - **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`NovaBox-0.1.3-harmonyos-universal.hap`（`54626398` B，兼容别名 `NovaBox-0.1.3-harmonyos.hap`），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`。
 - **对应源码包**：`NovaBox-harmonyos-v0.1.3-source.zip`（`23489437` B），SHA-256：`afc3ab1bfc8bd27c61959fbf37e52f2e1581356bf1ef59cb689298f43470de3e`。
-- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build HarmonyOS NEXT Universal HAP (Job 140838786751 · Run 46098959246)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140838786751) / [Public Guardrails (Job 140836821198)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140836821198)。
+- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build HarmonyOS NEXT Universal HAP (Job 140838786751 · Run 46098959246)](https://github.com/YangG93/novabox/actions/runs/46098959246/job/140838786751) / [Public Guardrails (Job 140836821198)](https://github.com/YangG93/novabox/actions/runs/46098959246/job/140836821198)。
 - **已知限制**：未签名通用 `.hap`，安装前需通过 DevEco Studio 或 `hap-sign-tool` 签名后安装；因缺少物理鸿蒙真机，实机装机与播放仍待用户反馈。

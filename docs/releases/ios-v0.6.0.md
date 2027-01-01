@@ -31,7 +31,7 @@
 
 - **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.6.0-ios-iphone-ipad-unsigned.ipa`（`63233471` B，更新兼容别名 `NovaBox-0.6.0-ios-unsigned.ipa`），SHA-256：`9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e`。
 - **对应源码包**：`NovaBox-ios-v0.6.0-source.zip`（`10614440` B），SHA-256：`1f801d5ca4063720073f8277058c119548326b423aea4e73616000a6dc6c6b7f`。
-- **构建提交与 CI 记录**：`26fc68e39483220bc3a290536e9c14e074bdd832`。[iOS / iPadOS 原生构建与全量测试（Job 136914731478 · Run 44926472921）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472921/job/136914731478) / [公开守卫与离线校验（Job 136913550751）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472921/job/136913550751) / [Public content checks（44926472866）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472866) / [跨端源回归（44926472855）](https://github.com/Pilipala9919/NovaBox/actions/runs/44926472855)。
+- **构建提交与 CI 记录**：`26fc68e39483220bc3a290536e9c14e074bdd832`。[iOS / iPadOS 原生构建与全量测试（Job 136914731478 · Run 44926472921）](https://github.com/YangG93/novabox/actions/runs/44926472921/job/136914731478) / [公开守卫与离线校验（Job 136913550751）](https://github.com/YangG93/novabox/actions/runs/44926472921/job/136913550751) / [Public content checks（44926472866）](https://github.com/YangG93/novabox/actions/runs/44926472866) / [跨端源回归（44926472855）](https://github.com/YangG93/novabox/actions/runs/44926472855)。
 
 ## 验证范围与已知限制
 

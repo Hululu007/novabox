@@ -24,7 +24,7 @@
 调用检查，另有 20 组插件引导和 19 组 DRPY 回归。测试中的固定验证码只属于
 本地测试服务。它们不能证明外部网站或 iPhone 实机播放正常。
 
-`39e6adf` 的 [iOS 运行时检查](https://github.com/Pilipala9919/NovaBox/actions/runs/42390812235)
+`39e6adf` 的 [iOS 运行时检查](https://github.com/YangG93/novabox/actions/runs/42390812235)
 在 ARM64/iOS 26.2 和 Intel/iOS 18.5 均通过 60 项检查，其中 9 项新增检查覆盖 FY
 分类、手动验证、会话、分页、选集、解析与本地 HLS 清单。所有记录的源码和测试
 输入摘要均与该提交匹配。此运行早于 Flutter 界面接入，不能作为新界面的验证。

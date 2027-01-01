@@ -7,8 +7,8 @@
   <h1>NovaBox</h1>
   <p>支持 Android 电视、手机、平板，HarmonyOS NEXT（手机 / 平板 / 智慧屏），Apple TV（tvOS）及 Windows / macOS / iOS 多端自适应的播放器。</p>
   <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 手机：0.8.8 · Android 电视：0.7.40 · Android Lite：0.5.14 · Windows：0.7.13 · macOS：0.7.6 · iOS：0.9.4 · Apple TV：0.2.2 · HarmonyOS NEXT：0.2.3 · 各端独立更新</p>
-  <p><a href="https://marco.pilipala9919.com/movie/"><strong>官网下载（夸克 / 百度网盘）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/Pilipala9919/MarcoMovie/releases">源码与版本记录</a></p>
-  <p><strong>国内下载认准官网 marco.pilipala9919.com，夸克 / 百度网盘免费下载；本软件完全免费，收费的都是二开冒充，请勿付费。</strong>GitHub 只放源码、版本记录与校验文件。</p>
+  <p><a href="https://github.com/YangG93/novabox/releases"><strong>下载（GitHub Releases）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/YangG93/novabox">源码与版本记录</a></p>
+  <p><strong>本软件完全免费，收费的都是二开冒充，请勿付费。</strong>安装包请从本仓库 <a href="https://github.com/YangG93/novabox/releases">Releases</a> 下载，并核对 SHA-256 校验值。</p>
 </div>
 
 > **本产品仅为播放与内容管理工具，不内置、不提供、不托管、不售卖任何影视资源，也不提供影视资源配置地址、账号或会员权益。内容及配置需由用户自行合法获取，并确保拥有相应访问和使用权。**
@@ -45,7 +45,7 @@ NovaBox 希望让大屏电视、随身手机、平板电脑与桌面端上的浏
 
 ## 安装与开始使用
 
-1. 在[官网下载页](https://marco.pilipala9919.com/movie/)（夸克 / 百度网盘）下载对应系统的安装包，并核对官网公布的 SHA-256 校验值。GitHub 的 [Releases](https://github.com/Pilipala9919/MarcoMovie/releases) 只作源码与版本记录、校验文件核对用，国内下载请走官网。
+1. 在本仓库 [Releases](https://github.com/YangG93/novabox/releases) 下载对应系统的安装包，并核对公布的 SHA-256 校验值。
 2. 根据设备选择独立安装包：
    - **Android 设备**：电视/盒子用 `-android-tv.apk`（ARM 32 位），手机/平板用 `-android-mobile.apk`（ARM 32/64 位）；旧 Android 4.0+ 设备选择独立 `-android-lite.apk`。
    - **Apple TV（tvOS 16.0+）**：下载 `-tvos-appletv-unsigned.ipa` 未签名包，通过 Xcode、Sideloadly、自签工具或巨魔（TrollStore tvOS）安装。
@@ -57,7 +57,7 @@ NovaBox 希望让大屏电视、随身手机、平板电脑与桌面端上的浏
 4. 原生 Android 标准版的扩展执行默认开启，可在设置中关闭；仅导入信任的配置。Apple TV 与 HarmonyOS NEXT 内置 QuickJS-NG 轻量脚本宿主与 CMS / 4K 网盘解析器，不等同于 Android JAR 虚拟机运行环境。
 5. 在“设置”中调整解码、倍速、比例、WebDAV 同步和备份选项。需要网盘授权时，应由本人在服务提供方界面扫码完成登录。
 
-发版说明模板见 [docs/RELEASE_NOTES_TEMPLATE.md](docs/RELEASE_NOTES_TEMPLATE.md)（首行固定引导国内用户去官网下载）。
+发版说明模板见 [docs/RELEASE_NOTES_TEMPLATE.md](docs/RELEASE_NOTES_TEMPLATE.md)（首行固定放下载引导）。
 
 同一应用签名的安装包一般可以覆盖升级；自行编译或自签会生成自己的开发签名，不能保证覆盖官方项目发布包。卸载会删除应用本地数据，请先妥善保存必要配置。详细操作见[使用指南](docs/USER_GUIDE.md)。
 
@@ -71,7 +71,7 @@ NovaBox 希望让大屏电视、随身手机、平板电脑与桌面端上的浏
 - 磁力组件属于 Android 实验能力，要求 Android 8.0+；已完成本地协议测试，尚不作为所有设备上的稳定视频播放能力宣传。
 - DRM 仅传递合法授权相关参数，不绕过授权；尚未完成授权样本的端到端验收。
 
-跨端差异和本轮修复状态见[兼容与验证边界](docs/COMPATIBILITY.md)。更多状态见[功能与验证范围](docs/STATUS.md)。遇到问题可提交 [Issue](https://github.com/Pilipala9919/MarcoMovie/issues)，请勿附带账号、Cookie、私有配置地址、二维码或无权分享的内容。
+跨端差异和本轮修复状态见[兼容与验证边界](docs/COMPATIBILITY.md)。更多状态见[功能与验证范围](docs/STATUS.md)。遇到问题可提交 [Issue](https://github.com/YangG93/novabox/issues)，请勿附带账号、Cookie、私有配置地址、二维码或无权分享的内容。
 
 ## 项目结构与开发
 

@@ -13,7 +13,7 @@
 
 - **macOS 桌面应用包（Apple Silicon / Intel）**：`NovaBox-0.5.13-macos-desktop.zip`（更新兼容别名 `NovaBox-0.5.13-macos.zip`），SHA-256：`9450c1396cf2240376c59502f51dc77f73a22d623e4fb8f6bc32840218d048d9`。
 - **对应源码包**：`NovaBox-macos-v0.5.13-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/YangG93/novabox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/YangG93/novabox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/YangG93/novabox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 

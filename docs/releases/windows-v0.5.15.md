@@ -14,7 +14,7 @@
 - **安装版（推荐）**：`NovaBox-0.5.15-windows-x64-setup.exe`（更新兼容别名 `NovaBox-0.5.15-windows-setup.exe`），SHA-256：`3714fadaf6113f6c4966af972eae6e10f89addfde1e73b52e06d32001ad48575`。
 - **绿色便携版**：`NovaBox-0.5.15-windows-x64-portable.zip`（兼容别名 `NovaBox-0.5.15-windows-x64.zip`），SHA-256：`6de8c3dcf6b5a9c69b9ccfd2ebcf75079424f7433965e6ddd14448ffefb009aa`。
 - **对应源码包**：`NovaBox-windows-v0.5.15-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/YangG93/novabox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/YangG93/novabox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/YangG93/novabox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 

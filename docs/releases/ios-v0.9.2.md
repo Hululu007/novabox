@@ -28,8 +28,8 @@
 
 <!-- publish-after: 2026-12-28T03:25:00Z -->
 
-- CI 构建提交：[`8512c0b3`](https://github.com/Pilipala9919/NovaBox/commit/8512c0b310c81b649303860a336a756ca23d36ab)
-- CI 全量验证记录：[Run #51711284074](https://github.com/Pilipala9919/NovaBox/actions/runs/51711284074)（4/4 全部通过：离线护栏与 66 项 iOS Python 回归测试、423 项 `MarcoIOSCore` Swift 单测 + iPhone / iPad 横竖屏三形态模拟器全量实测、Xcode 27 主包构建与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
+- CI 构建提交：[`8512c0b3`](https://github.com/YangG93/novabox/commit/8512c0b310c81b649303860a336a756ca23d36ab)
+- CI 全量验证记录：[Run #51711284074](https://github.com/YangG93/novabox/actions/runs/51711284074)（4/4 全部通过：离线护栏与 66 项 iOS Python 回归测试、423 项 `MarcoIOSCore` Swift 单测 + iPhone / iPad 横竖屏三形态模拟器全量实测、Xcode 27 主包构建与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）
 
 ## 文件校验（SHA-256）
 

@@ -22,7 +22,7 @@
 
 - **未签名 IPA（iPhone / iPad 通用）**：`NovaBox-0.5.22-ios-iphone-ipad-unsigned.ipa`（更新兼容别名 `NovaBox-0.5.22-ios-unsigned.ipa`），SHA-256：`cd2549c69f3e0dc090c65675d4fd380ad7545cd7d68d4ea6a9d6634b143e600b`。
 - **对应源码包**：`NovaBox-ios-v0.5.22-source.zip`，SHA-256：`49c884e739e147bc9817faac471cb21fafc1e3bfb5e9ec2a1789c29a15a3afcb`。
-- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/Pilipala9919/NovaBox/actions/runs/43023663275)。
+- **构建提交**：`738f650d744161e84bf8ba32964da98df65f4bf4`。[多端原生构建与解码校验记录（43023663465）](https://github.com/YangG93/novabox/actions/runs/43023663465) · [跨平台片源回归（43023663411）](https://github.com/YangG93/novabox/actions/runs/43023663411) · [公共内容守卫（43023663275）](https://github.com/YangG93/novabox/actions/runs/43023663275)。
 
 ## 验证范围与已知限制
 

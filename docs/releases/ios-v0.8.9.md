@@ -18,11 +18,11 @@
 
 ## 云端双包构建与自动化验证
 
-- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`48010794901`](https://github.com/Pilipala9919/NovaBox/actions/runs/48010794901) · 精确 `ios/` 构建提交 [`c34eb28a`](https://github.com/Pilipala9919/NovaBox/commit/c34eb28a2e107bb5d1f8b526931f95d2e8135c5f)，`main` 合并后 `ios/` 目录与该提交字节一致）：
-  - **Offline Guardrails, README Sync & iOS Python Tests**（[`147287966155`](https://github.com/Pilipala9919/NovaBox/actions/runs/48010794901/job/147287966155)）：公开合规守卫（3458 文件）、README 版本同步校验及全部 34 项 iOS Python 工程与契约测试通过。
-  - **iOS & iPadOS Simulator QA**（[`147287966570`](https://github.com/Pilipala9919/NovaBox/actions/runs/48010794901/job/147287966570)）：`MarcoIOSCore` 全量 `swift test`（277/277 通过，含 6 组零 VPN DoH/对冲竞速/反代规范化与连通性诊断专项单测）与多形态模拟器（iPhone / iPad 横竖屏与 iPhone Duo）全场景回归及高清截图验收全部通过。
-  - **Build iOS & iPadOS Native IPA（Xcode 26 / iOS 15.0+ & Liquid Glass SDK）**（[`147287966400`](https://github.com/Pilipala9919/NovaBox/actions/runs/48010794901/job/147287966400)）：通过 `swift test`（277/277）、132 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
-  - **Build iOS 14.0+ Native Compat IPA（Xcode 16 / iOS 14.0+ Universal）**（[`147287966259`](https://github.com/Pilipala9919/NovaBox/actions/runs/48010794901/job/147287966259)）：通过 133 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
+- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`48010794901`](https://github.com/YangG93/novabox/actions/runs/48010794901) · 精确 `ios/` 构建提交 [`c34eb28a`](https://github.com/YangG93/novabox/commit/c34eb28a2e107bb5d1f8b526931f95d2e8135c5f)，`main` 合并后 `ios/` 目录与该提交字节一致）：
+  - **Offline Guardrails, README Sync & iOS Python Tests**（[`147287966155`](https://github.com/YangG93/novabox/actions/runs/48010794901/job/147287966155)）：公开合规守卫（3458 文件）、README 版本同步校验及全部 34 项 iOS Python 工程与契约测试通过。
+  - **iOS & iPadOS Simulator QA**（[`147287966570`](https://github.com/YangG93/novabox/actions/runs/48010794901/job/147287966570)）：`MarcoIOSCore` 全量 `swift test`（277/277 通过，含 6 组零 VPN DoH/对冲竞速/反代规范化与连通性诊断专项单测）与多形态模拟器（iPhone / iPad 横竖屏与 iPhone Duo）全场景回归及高清截图验收全部通过。
+  - **Build iOS & iPadOS Native IPA（Xcode 26 / iOS 15.0+ & Liquid Glass SDK）**（[`147287966400`](https://github.com/YangG93/novabox/actions/runs/48010794901/job/147287966400)）：通过 `swift test`（277/277）、132 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
+  - **Build iOS 14.0+ Native Compat IPA（Xcode 16 / iOS 14.0+ Universal）**（[`147287966259`](https://github.com/YangG93/novabox/actions/runs/48010794901/job/147287966259)）：通过 133 个 `arm64` Mach-O / `Info.plist` / Apple Silicon Mac 兼容验收与 `codesign --verify --deep --strict`。
 - **已知边界**：安装包为未签名/临时签名 `.ipa`，需通过巨魔（TrollStore）、AltStore、Sideloadly、LiveContainer、PlayCover 或自签工具安装；若所在运营商网络对 TMDB 官方 IP 段实施直接 TCP/SNI 阻断，仍建议在设置页填入自建 TMDB 反代并用「测试 TMDB 连通性」一键验证。
 
 ## Apple Silicon Mac 安装指引

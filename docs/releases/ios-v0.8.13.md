@@ -28,7 +28,7 @@
 ## 验证范围
 
 - CI 构建提交：`7d70cc9220c8e6b610cb63760f2de0f639381d71`
-- CI 全量验证记录：[GitHub Actions Run #49352096299](https://github.com/Pilipala9919/NovaBox/actions/runs/49352096299)（5/5 全部通过）
+- CI 全量验证记录：[GitHub Actions Run #49352096299](https://github.com/YangG93/novabox/actions/runs/49352096299)（5/5 全部通过）
   - `Offline Guardrails, README Sync & iOS Python Tests`（40 项 Python / Mach-O / 公共内容合规测试）
   - `Build iOS 14.0+ Native Compat IPA (Xcode 16 / iOS 14.0+ Universal)`
   - `build-ios / Build iOS & iPadOS IPA (Xcode 27)`（含 Duo 姿态与旋转测试）

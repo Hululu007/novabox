@@ -39,7 +39,7 @@ public final class UpdateEditionChecks {
                 .put("url", UpdatePolicy.MIRROR + name)
                 .put(
                         "githubUrl",
-                        "https://github.com/Pilipala9919/NovaBox/releases/download/"
+                        "https://github.com/YangG93/novabox/releases/download/"
                                 + platform
                                 + "-v"
                                 + version

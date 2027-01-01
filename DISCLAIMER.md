@@ -9,4 +9,4 @@ NovaBox 是由 Pilipala 维护的 Android 电视播放工具。
 5. 不要通过本仓库或讨论区分享侵权内容、影视配置订阅、账号凭据或其他无权公开的信息。维护者可关闭与项目工具功能无关的资源索取和交易请求。
 6. 本声明用于说明产品定位与使用边界，不豁免任何依法应承担的义务；软件的许可和担保范围以对应许可文件为准。
 
-项目主页：https://github.com/Pilipala9919/NovaBox
+项目主页：https://github.com/YangG93/novabox

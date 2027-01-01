@@ -1374,7 +1374,7 @@ public final class TvUxOptimizationChecks {
                                     "<!-- crash-fingerprint: " + loaded.get(0).fingerprint + " -->")
                             && md.contains("MiTV_TEST")
                             && ghUrl.startsWith(
-                                    "https://github.com/Pilipala9919/NovaBox/issues/new?labels="),
+                                    "https://github.com/YangG93/novabox/issues/new?labels="),
                     "CrashReportStore generates fingerprinted GitHub Issue Markdown and pre-filled"
                             + " URL");
 
@@ -1387,7 +1387,7 @@ public final class TvUxOptimizationChecks {
                                     new CrashReportUploader.Response(
                                             200,
                                             "{\"ok\":true,\"issue_number\":128,"
-                                                    + "\"issue_url\":\"https://github.com/Pilipala9919/NovaBox/issues/128\"}"));
+                                                    + "\"issue_url\":\"https://github.com/YangG93/novabox/issues/128\"}"));
             check(
                     okRes.ok && okRes.issueNumber == 128 && okRes.issueUrl.endsWith("/issues/128"),
                     "CrashReportUploader parses GitHub Issue relay success with issue number &"
@@ -1423,7 +1423,7 @@ public final class TvUxOptimizationChecks {
                 check(
                         htmlResp.startsWith("HTTP/1.1 200")
                                 && htmlResp.contains(
-                                        "github.com/Pilipala9919/NovaBox/issues/new")
+                                        "github.com/YangG93/novabox/issues/new")
                                 && htmlResp.contains("复制完整日志")
                                 && txtResp.startsWith("HTTP/1.1 200")
                                 && txtResp.contains("NovaBox-crash-report.txt")

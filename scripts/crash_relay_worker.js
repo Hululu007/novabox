@@ -4,12 +4,12 @@
  * Route: https://marcotv.wlj9919.top/movie/api/crash-report
  * Required secret binding:
  *   GITHUB_TOKEN  - Fine-grained GitHub PAT with ONLY "Issues: Read and write"
- *                   on repository Pilipala9919/NovaBox.
+ *                   on repository YangG93/novabox.
  * Optional env var:
- *   GITHUB_REPO   - Defaults to "Pilipala9919/NovaBox".
+ *   GITHUB_REPO   - Defaults to "YangG93/novabox".
  */
 
-const DEFAULT_REPO = 'Pilipala9919/NovaBox';
+const DEFAULT_REPO = 'YangG93/novabox';
 const MAX_PAYLOAD_BYTES = 64 * 1024;
 const ALLOWED_LABELS = new Set(['bug', 'crash-report', 'android-tv', 'android-mobile']);
 

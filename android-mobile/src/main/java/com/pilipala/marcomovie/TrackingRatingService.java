@@ -1287,7 +1287,7 @@ final class TrackingRatingService {
                                         "https://api.bgm.tv/calendar",
                                         Collections.singletonMap(
                                                 "User-Agent",
-                                                "Pilipala9919/NovaBox (https://github.com/Pilipala9919/NovaBox)"));
+                                                "YangG93/novabox (https://github.com/YangG93/novabox)"));
                         if (raw != null && raw.startsWith("[")) {
                             JSONArray days = new JSONArray(raw);
                             for (int d = 0; d < days.length(); d++) {

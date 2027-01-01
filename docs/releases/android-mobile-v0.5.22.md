@@ -23,7 +23,7 @@
 - **安装包（ARM64 + ARMv7 双架构）**：`NovaBox-0.5.22-android-mobile.apk`（更新兼容别名 `NovaBox-0.5.22-mobile.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`9aa432664eedd37f7456652d199acbd596d76a477071e1e80f8aa064191fa2d4`。
 - **对应源码包**：`NovaBox-android-mobile-v0.5.22-source.zip`，SHA-256：`9202a106441188a6b57e280f87a09af0f2c7d783213befd75f13958604199190`。
-- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/Pilipala9919/NovaBox/actions/runs/43184837950)。
+- **构建提交**：`bf201d146c2caba51054fd6e5deef2aa9570e57c`。[多端原生构建与校验记录（43184837950）](https://github.com/YangG93/novabox/actions/runs/43184837950)。
 
 ## 验证范围与已知限制
 

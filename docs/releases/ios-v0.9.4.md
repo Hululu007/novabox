@@ -35,4 +35,4 @@
 
 ## 验证范围
 
-[构建提交 9829fb35](https://github.com/Pilipala9919/NovaBox/commit/9829fb3594913c2c6ea3c425a7916cf8d7c30d16) 的 [GitHub Actions 检查](https://github.com/Pilipala9919/NovaBox/actions/runs/52118340643) 覆盖工程与打包测试、Swift 核心测试、iPhone 和 iPad 横竖屏模拟器回归、两种 IPA 构建和验包。模拟器无法完整验证真机硬解色彩、滚动帧率和重力感应效果。
+[构建提交 9829fb35](https://github.com/YangG93/novabox/commit/9829fb3594913c2c6ea3c425a7916cf8d7c30d16) 的 [GitHub Actions 检查](https://github.com/YangG93/novabox/actions/runs/52118340643) 覆盖工程与打包测试、Swift 核心测试、iPhone 和 iPad 横竖屏模拟器回归、两种 IPA 构建和验包。模拟器无法完整验证真机硬解色彩、滚动帧率和重力感应效果。

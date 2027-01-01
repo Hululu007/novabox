@@ -11,7 +11,7 @@ macOS 原生 Release 构建通过；包内主程序架构为 `x86_64, arm64`，�
 
 实际订阅在线验证：玩偶首页 120 条，“疯狂动物城”7 条，“精武英雄”1 条。macOS 共 578 项 Flutter 检查通过，包括打包原生解码库读取合成鉴权 HEVC/MKV、播放进度、暂停和定位。
 
-构建提交：`3c2ad0dbf3e9d4074aa35ac022169d702e4de379`。构建记录：https://github.com/Pilipala9919/NovaBox/actions/runs/42851117410。
+构建提交：`3c2ad0dbf3e9d4074aa35ac022169d702e4de379`。构建记录：https://github.com/YangG93/novabox/actions/runs/42851117410。
 
 合成测试不等同于用户账号的 72.8 GB 原片实播；物理 Mac 和该片完整 4K/HDR 播放仍未验收。保留原订阅与网盘账号，不替换为其他来源。第三方源的验证码、失效分享或服务故障会按实际结果提示。
 

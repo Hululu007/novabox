@@ -14,7 +14,7 @@
 
 ## 验证范围
 
-构建提交为 [a062fc08](https://github.com/Pilipala9919/NovaBox/commit/a062fc087f0a570e96c5c70c62b7b7b8ebae1007)。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。[CI 记录](https://github.com/Pilipala9919/NovaBox/actions/runs/48443419550)
+构建提交为 [a062fc08](https://github.com/YangG93/novabox/commit/a062fc087f0a570e96c5c70c62b7b7b8ebae1007)。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。[CI 记录](https://github.com/YangG93/novabox/actions/runs/48443419550)
 
 ## 安装包 SHA-256
 

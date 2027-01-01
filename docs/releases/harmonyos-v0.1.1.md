@@ -15,7 +15,7 @@
 
 - **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`NovaBox-0.1.1-harmonyos-universal.hap`（更新兼容别名 `NovaBox-0.1.1-harmonyos.hap`），SHA-256：`3df10bc519eeda366c9b5f15ecb92cd3df2cf92148191dfca42d034f4b554bae`。
 - **对应源码包**：`NovaBox-harmonyos-v0.1.1-source.zip`，SHA-256：`a8b7c36bb9097103a6750fef608dde0b387ec62b8a454f54dde9ed75b19baef2`。
-- **构建提交**：`7b7239320e50e9c7f42eadca90be297b89e4b696`。[多端原生构建与校验记录（44516706715）](https://github.com/Pilipala9919/NovaBox/actions/runs/44516706715) · [公共内容守卫检查（44516706686）](https://github.com/Pilipala9919/NovaBox/actions/runs/44516706686)。
+- **构建提交**：`7b7239320e50e9c7f42eadca90be297b89e4b696`。[多端原生构建与校验记录（44516706715）](https://github.com/YangG93/novabox/actions/runs/44516706715) · [公共内容守卫检查（44516706686）](https://github.com/YangG93/novabox/actions/runs/44516706686)。
 
 ## 验证范围与已知限制
 

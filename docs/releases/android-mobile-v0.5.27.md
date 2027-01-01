@@ -15,7 +15,7 @@
 - **APK SHA-256**：`df9a5213b3e8df746b31b4fbec16e2e6898a4b21a2057652c233311dd3617c98`。
 - **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（与既有正式版一致，支持保留本地数据直接覆盖安装）。
 - **对应源码包 SHA-256**：`NovaBox-android-mobile-v0.5.27-source.zip`（`10708828` B）— `a073faed1f0098cc77830a7cfaef10a27c3473fa305509fc8abd149fcafe3009`。
-- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[多端构建与校验记录（44857333769）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333769) / [公开守卫记录（44857333149）](https://github.com/Pilipala9919/NovaBox/actions/runs/44857333149)。
+- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[多端构建与校验记录（44857333769）](https://github.com/YangG93/novabox/actions/runs/44857333769) / [公开守卫记录（44857333149）](https://github.com/YangG93/novabox/actions/runs/44857333149)。
 
 ## 验证范围与已知限制
 

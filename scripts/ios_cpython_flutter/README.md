@@ -195,7 +195,7 @@ with `python scripts/test_owned_ios_simulator.py`; they are not runtime tests.
 
 ## Recorded simulator result
 
-[Run 42407978951](https://github.com/Pilipala9919/NovaBox/actions/runs/42407978951)
+[Run 42407978951](https://github.com/YangG93/novabox/actions/runs/42407978951)
 at `fc2eaef` completed successfully on ARM64/iOS 18.5. Python-first and Node-first
 launches each passed all 42 unique required checks, for 84 in total, with actual
 CPython 3.14.10 and Node 18.20.4. All 112 recorded repository-input hashes match
@@ -206,7 +206,7 @@ production/physical-device limitations above remain unverified. This result
 predates the added HTTP transport probe and does not enable arbitrary Python
 subscriptions in NovaBox.
 
-[Run 42452168547](https://github.com/Pilipala9919/NovaBox/actions/runs/42452168547)
+[Run 42452168547](https://github.com/YangG93/novabox/actions/runs/42452168547)
 at `8c28f57` passed the shared source-loader suite on ARM64/iOS 18.5: 89 uniquely
 passing checks per launch order, 178 total, with all 127 recorded repository-input
 hashes matching the commit. The Intel job built successfully but returned no app
@@ -215,7 +215,7 @@ that run. Its available diagnostics do not identify the stopped application
 phase, motivating the startup records above. This result predates the 94-check
 shared lifecycle suite and does not establish production user-source support.
 
-[Run 42453647478](https://github.com/Pilipala9919/NovaBox/actions/runs/42453647478)
+[Run 42453647478](https://github.com/YangG93/novabox/actions/runs/42453647478)
 at `18ce8af` passed the shared lifecycle suite on ARM64/iOS 18.5: 94 unique
 checks in each launch order, 188 total, including real native HTTP cancellation
 and source release. All 130 repository-input hashes matched that commit. The
@@ -224,7 +224,7 @@ out before the application could launch. The dedicated-device setup above is
 the follow-up to that observed installation failure; the failed job is retained
 and is not counted as Intel application acceptance.
 
-[Run 42456473807](https://github.com/Pilipala9919/NovaBox/actions/runs/42456473807)
+[Run 42456473807](https://github.com/YangG93/novabox/actions/runs/42456473807)
 at `19a665d` passed all 118 unique checks in each launch order on the ARM64/iOS 18.5
 simulator, 236 total. All 135 recorded repository input hashes match that exact
 commit, including the shared native owner implementation. The new checks verified
@@ -236,7 +236,7 @@ playback acceptance. The earlier `1b4d845` attempt failed compilation due to an
 Objective-C++ block/null conditional; that failure was corrected and is not
 counted as runtime evidence.
 
-The separate [HTTP/UI run 42456472710](https://github.com/Pilipala9919/NovaBox/actions/runs/42456472710)
+The separate [HTTP/UI run 42456472710](https://github.com/YangG93/novabox/actions/runs/42456472710)
 at the same commit passed 62 tests on Windows and 62 on macOS. It includes
 cancellation of superseded home/live loads, late initial-home suppression after
 category selection, and a filter's obsolete second-page probe. These Flutter

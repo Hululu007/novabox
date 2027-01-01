@@ -12,5 +12,5 @@
 - **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.5-windows-x64-setup.exe`（`72515651` B，兼容别名 `NovaBox-0.7.5-windows-setup.exe`），SHA-256：`afbafe63d229ff449a380feca4545fe56c8177526488c52a5cf471862f2fe189`。
 - **Windows 64 位绿色便携版**：`NovaBox-0.7.5-windows-x64-portable.zip`（`103938323` B，兼容别名 `NovaBox-0.7.5-windows-x64.zip`），SHA-256：`c757ce175441300cea7997986031c233254b136b02e90e2758f595813c7e5f24`。
 - **对应源码包**：`NovaBox-windows-v0.7.5-source.zip`（`23432930` B），SHA-256：`0ba85fc57fb21012705b04d2b6e153b4e7f7d58090617b3ecbc51d96535440e0`。
-- **构建提交与 CI 记录**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`。[Build Windows Desktop (x64) (Job 140830652651 · Run 46096257329)](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140830652651) / [Public Guardrails (Job 140828164811)](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140828164811)。
+- **构建提交与 CI 记录**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`。[Build Windows Desktop (x64) (Job 140830652651 · Run 46096257329)](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140830652651) / [Public Guardrails (Job 140828164811)](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140828164811)。
 - **已知边界**：安装包与便携程序未购买商业代码签名；商业显卡与第三方站点穷尽播放仍待用户反馈。

@@ -37,7 +37,7 @@ The protocol behavior was checked against the upstream
 Local regression now covers 31 catalogue assertions and 12 real-loopback HTTP
 checks. Device execution of the six new local-package assertions is tracked
 separately in the Android 6 source-host workflow; parser success is not playback.
-At `4424cbe`, [run 42439415853](https://github.com/Pilipala9919/NovaBox/actions/runs/42439415853)
+At `4424cbe`, [run 42439415853](https://github.com/YangG93/novabox/actions/runs/42439415853)
 passed all six new assertions on the actual API 23 runtime (86 total source-host
 checks), including local-package lookup, inherited headers and preserving inline
 channels. This still does not verify third-party media playback.
@@ -79,9 +79,9 @@ channels all work. The first phone run at `5e8d4d1` passed the new proxy-reader
 checks but failed later in a Python HTTP fixture; it is not an overall pass.
 
 At commit `1d4871a`, the completed
-[Android 16 phone run](https://github.com/Pilipala9919/NovaBox/actions/runs/42443360552)
+[Android 16 phone run](https://github.com/YangG93/novabox/actions/runs/42443360552)
 passed all 100 source assertions, including all 20 live-related cases. The
-[Android 6 TV run](https://github.com/Pilipala9919/NovaBox/actions/runs/42443360580)
+[Android 6 TV run](https://github.com/YangG93/novabox/actions/runs/42443360580)
 passed the same 100 source assertions plus 25 subtitle and 96 home/history
 assertions. The retained JSON results were checked against their counts and
 fixture editions independently of the workflow status. This validates the local

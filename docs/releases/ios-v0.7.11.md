@@ -29,7 +29,7 @@
 - **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.11-ios-iphone-ipad-unsigned.ipa`（`69755387` B，兼容别名 `NovaBox-0.7.11-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`abc548633b25cc1e1457f729ca79ecbbb8ddcce974be4bd70d71b4875f92b1ce`。
 - **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.11-ios14-unsigned.ipa`（`69753186` B），SHA-256：`38a97338c1f4b81f28e5b9c3e3470f8aacf25fd90b83b7ba8d38912b15f198be`。
 - **对应源码包**：`NovaBox-ios-v0.7.11-source.zip`（`22665075` B），SHA-256：`3fe271ccbffa3ae1e84f84ab00cea4423c5d36ee5b4dee39afbb5211e0178935`。
-- **构建提交与 CI 记录**：`main` 发布提交 `556bff43ef70bc160257d290038acba84897fe42`（与 CI 构建提交 `7d78188844092d754829e430db0dc3cb5a9fe09d` 在 `flutter/`、`README.md`、`scripts/`、`.github/` 与 `shared/` 目录下字节完全一致）。[iOS 15.0+ 主包构建（Job 140514761511 · Run 46001081372）](https://github.com/Pilipala9919/NovaBox/actions/runs/46001081372/job/140514761511) / [iOS 14.0+ 兼容包构建（Job 140514761482 · Run 46001081372）](https://github.com/Pilipala9919/NovaBox/actions/runs/46001081372/job/140514761482) / [公开守卫与离线校验（Job 140512591089）](https://github.com/Pilipala9919/NovaBox/actions/runs/46001081372/job/140512591089)。
+- **构建提交与 CI 记录**：`main` 发布提交 `556bff43ef70bc160257d290038acba84897fe42`（与 CI 构建提交 `7d78188844092d754829e430db0dc3cb5a9fe09d` 在 `flutter/`、`README.md`、`scripts/`、`.github/` 与 `shared/` 目录下字节完全一致）。[iOS 15.0+ 主包构建（Job 140514761511 · Run 46001081372）](https://github.com/YangG93/novabox/actions/runs/46001081372/job/140514761511) / [iOS 14.0+ 兼容包构建（Job 140514761482 · Run 46001081372）](https://github.com/YangG93/novabox/actions/runs/46001081372/job/140514761482) / [公开守卫与离线校验（Job 140512591089）](https://github.com/YangG93/novabox/actions/runs/46001081372/job/140512591089)。
 
 ## 验证范围与已知限制
 

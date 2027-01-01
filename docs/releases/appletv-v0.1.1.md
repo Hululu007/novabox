@@ -13,7 +13,7 @@
 
 - **未签名 IPA（Apple TV / tvOS 16.0+）**：`NovaBox-0.1.1-tvos-appletv-unsigned.ipa`（更新兼容别名 `NovaBox-0.1.1-appletv-unsigned.ipa`），SHA-256：`fef4c3f2cb0e8fc6c8f938b4f037a2831aac697d1208529175aa0fb8153d3ab6`。
 - **对应源码包**：`NovaBox-appletv-v0.1.1-source.zip`，SHA-256：`0e10b18b05487f29ea61eca6651964b045452e89fa1861c830e279eff5fb47c4`。
-- **构建提交**：`7b7239320e50e9c7f42eadca90be297b89e4b696`。[多端原生构建与校验记录（44516706715）](https://github.com/Pilipala9919/NovaBox/actions/runs/44516706715) · [公共内容守卫检查（44516706686）](https://github.com/Pilipala9919/NovaBox/actions/runs/44516706686) · [Apple TV 4K 模拟器实机视觉验收（44502110728）](https://github.com/Pilipala9919/NovaBox/actions/runs/44502110728)。
+- **构建提交**：`7b7239320e50e9c7f42eadca90be297b89e4b696`。[多端原生构建与校验记录（44516706715）](https://github.com/YangG93/novabox/actions/runs/44516706715) · [公共内容守卫检查（44516706686）](https://github.com/YangG93/novabox/actions/runs/44516706686) · [Apple TV 4K 模拟器实机视觉验收（44502110728）](https://github.com/YangG93/novabox/actions/runs/44502110728)。
 
 ## 验证范围与已知限制
 

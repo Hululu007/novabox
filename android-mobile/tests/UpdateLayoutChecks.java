@@ -20,7 +20,7 @@ public final class UpdateLayoutChecks {
                 "mirror path");
         check(
                 urls[1].equals(
-                        "https://github.com/Pilipala9919/NovaBox/releases/download/v0.4.12-preview/NovaBox-0.4.12-preview.apk"),
+                        "https://github.com/YangG93/novabox/releases/download/v0.4.12-preview/NovaBox-0.4.12-preview.apk"),
                 "official path");
         String[] mobileUrls = UpdatePolicy.downloads("0.4.12", true);
         for (String url : mobileUrls) {
@@ -54,7 +54,7 @@ public final class UpdateLayoutChecks {
                     urls[0].replace(".top/", ".top.evil/"),
                     urls[0].replace("/movie/", "/../movie/"),
                     urls[0].replace("/movie/", "/%6dovie/"),
-                    urls[1].replace("Pilipala9919", "other"),
+                    urls[1].replace("YangG93", "other"),
                     urls[1].replace("github.com", "name@github.com"),
                     urls[1].replace("github.com", "github.com:443")
                 }) bad(url);

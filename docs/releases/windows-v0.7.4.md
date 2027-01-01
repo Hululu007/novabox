@@ -16,7 +16,7 @@
 - **Windows 64 位安装版（Inno Setup）**：`NovaBox-0.7.4-windows-x64-setup.exe`（`72279794` B，兼容别名 `NovaBox-0.7.4-windows-setup.exe`），SHA-256：`f47831bf3c7c2a980a8693b6b153845a234b8f53610b27dd724a4cc4c15b3a95`。
 - **Windows 64 位绿色便携版**：`NovaBox-0.7.4-windows-x64-portable.zip`（`103593109` B，兼容别名 `NovaBox-0.7.4-windows-x64.zip`），SHA-256：`2bc910b3522fa134eaed5ed100b45fa93f09c53626aa42069c0509207a2bd89b`。
 - **对应源码包**：`NovaBox-windows-v0.7.4-source.zip`（`22032602` B），SHA-256：`b484963ce8c1ee67c4f0d28289f7aafe248ba7ced2c8310d2fbbf62171f02150`。
-- **构建提交与 CI 记录**：主分支发布提交 `096ffab52200e580035b9b6e8fc184136240fbb0`（含跨端协议对齐提交 `d0335be6190c79e4a1dbeb72bcf10f8cdf4f6d4b`）。[Windows x64 原生构建与全量校验（Job 140063891299 · Run 45863936988）](https://github.com/Pilipala9919/NovaBox/actions/runs/45863936988/job/140063891299) / [公开守卫与跨端离线校验（Job 140061808277）](https://github.com/Pilipala9919/NovaBox/actions/runs/45863936988/job/140061808277)。
+- **构建提交与 CI 记录**：主分支发布提交 `096ffab52200e580035b9b6e8fc184136240fbb0`（含跨端协议对齐提交 `d0335be6190c79e4a1dbeb72bcf10f8cdf4f6d4b`）。[Windows x64 原生构建与全量校验（Job 140063891299 · Run 45863936988）](https://github.com/YangG93/novabox/actions/runs/45863936988/job/140063891299) / [公开守卫与跨端离线校验（Job 140061808277）](https://github.com/YangG93/novabox/actions/runs/45863936988/job/140061808277)。
 
 ## 验证范围与已知限制
 

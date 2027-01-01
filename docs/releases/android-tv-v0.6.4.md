@@ -23,7 +23,7 @@
 
 ## 验证范围与实机证据
 
-- **精确构建提交与云端双核复验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 `check_public_content.py`（`2885` 文件）、`format_java --check`、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`945` 应用类）、`run_guard_checks.py`（`170` 项）、`Build Multiplatform` Run [46096257329](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329)（[Guardrails Job 140828164811](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140828164811)、[Android TV & Lite Job 140830652662](https://github.com/Pilipala9919/NovaBox/actions/runs/46096257329/job/140830652662)）及 Android TV 全套纯 JVM 回归。
+- **精确构建提交与云端双核复验**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`（`git_dirty: false`）。已通过 `check_public_content.py`（`2885` 文件）、`format_java --check`、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`945` 应用类）、`run_guard_checks.py`（`170` 项）、`Build Multiplatform` Run [46096257329](https://github.com/YangG93/novabox/actions/runs/46096257329)（[Guardrails Job 140828164811](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140828164811)、[Android TV & Lite Job 140830652662](https://github.com/YangG93/novabox/actions/runs/46096257329/job/140830652662)）及 Android TV 全套纯 JVM 回归。
 - **物理电视真机升级验收**：在小米电视 Android 9（`MiTV-ASTP0`，`armeabi-v7a`）完成从 `0.6.3 (100)` 保留配置无损覆盖安装至 `0.6.4 (101)` 与冷启动拉起（零崩溃）。更多品牌电视与完整长片播放仍待继续覆盖。
 
 ## 安装与校验

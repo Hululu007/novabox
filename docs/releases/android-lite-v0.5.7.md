@@ -12,7 +12,7 @@
 - **安装包**：`NovaBox-0.5.7-android-lite.apk`（更新兼容别名 `NovaBox-0.5.7-lite.apk`），官方正式签名。
 - **SHA-256**：`41fdad3070f4b88d5ab68cc9fd0176935d8428ba99fa365e01e26a4b78329826`。
 - **对应源码包**：`NovaBox-android-lite-v0.5.7-source.zip`，SHA-256：`faab2c634c65d721f9ae71336dd43c0b168cae14c01fc0a714f3de3334a6df6b`。
-- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/Pilipala9919/NovaBox/actions/runs/44020396179)。
+- **构建提交**：`a3cbe546c3faa803e6be2b06bbe62b6767e503c9`。[多端原生构建与校验记录（44020396179）](https://github.com/YangG93/novabox/actions/runs/44020396179)。
 
 ## 验证范围与已知限制
 

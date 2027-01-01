@@ -15,7 +15,7 @@ import struct
 import urllib.request
 import zipfile
 
-REPO = 'Pilipala9919/NovaBox'
+REPO = 'YangG93/novabox'
 BASE = 'https://marcotv.wlj9919.top/movie/'
 LIMIT = 25 * 1024 * 1024
 # Desktop and Apple packages may exceed the 25 MiB per-file limit of the Cloudflare Pages host.

@@ -25,7 +25,7 @@
 - **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`NovaBox-0.7.10-ios-iphone-ipad-unsigned.ipa`（`69468545` B，兼容别名 `NovaBox-0.7.10-ios-unsigned.ipa`，两者字节级完全相同），SHA-256：`ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881`。
 - **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`NovaBox-0.7.10-ios14-unsigned.ipa`（`69467034` B），SHA-256：`03b015dca08e5953fd81c3ec9152c1f9dc195c63d13eecaa35825df66cf2481e`。
 - **对应源码包**：`NovaBox-ios-v0.7.10-source.zip`（`22096812` B），SHA-256：`ef176088babe6484d4f13fd3b4cecbe9dda678bd3e9e8e597eccaf5cec659c11`。
-- **构建提交与 CI 记录**：`b7f8d2c5de5bddd25ed2956ec11ca325ea5b2c7c`（已合入 `main`）。[iOS 15.0+ 主包构建（Job 140244315468 · Run 45918436566）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140244315468) / [iOS 14.0+ 兼容包构建（Job 140244315426 · Run 45918436566）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140244315426) / [公开守卫与离线校验（Job 140243153066）](https://github.com/Pilipala9919/NovaBox/actions/runs/45918436566/job/140243153066)。
+- **构建提交与 CI 记录**：`b7f8d2c5de5bddd25ed2956ec11ca325ea5b2c7c`（已合入 `main`）。[iOS 15.0+ 主包构建（Job 140244315468 · Run 45918436566）](https://github.com/YangG93/novabox/actions/runs/45918436566/job/140244315468) / [iOS 14.0+ 兼容包构建（Job 140244315426 · Run 45918436566）](https://github.com/YangG93/novabox/actions/runs/45918436566/job/140244315426) / [公开守卫与离线校验（Job 140243153066）](https://github.com/YangG93/novabox/actions/runs/45918436566/job/140243153066)。
 
 ## 验证范围与已知限制
 

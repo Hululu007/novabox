@@ -11,5 +11,5 @@
 
 - **未签名 Apple TV IPA**：`NovaBox-0.1.3-tvos-appletv-unsigned.ipa`（`3451700` B，兼容别名 `NovaBox-0.1.3-appletv-unsigned.ipa`），SHA-256：`07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110`。
 - **对应源码包**：`NovaBox-appletv-v0.1.3-source.zip`（`23476241` B），SHA-256：`91eb56bdabbc4e1119304c78b7e60756e684cb47c580fc73769269aafb49055c`。
-- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build Apple TV (Job 140838786768 · Run 46098959246)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140838786768) / [Public Guardrails (Job 140836821198)](https://github.com/Pilipala9919/NovaBox/actions/runs/46098959246/job/140836821198)。
+- **构建提交与 CI 记录**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`。[Build Apple TV (Job 140838786768 · Run 46098959246)](https://github.com/YangG93/novabox/actions/runs/46098959246/job/140838786768) / [Public Guardrails (Job 140836821198)](https://github.com/YangG93/novabox/actions/runs/46098959246/job/140836821198)。
 - **已知限制**：发布包为未签名 `.ipa`，需自行签名安装；物理 Apple TV 真机完整长片验证仍待补充。

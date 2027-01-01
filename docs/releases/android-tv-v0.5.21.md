@@ -14,7 +14,7 @@
 - **安装包（32 位电视 / 盒子专版）**：`NovaBox-0.5.21-android-tv.apk`（更新兼容别名 `NovaBox-0.5.21-preview.apk`），官方正式签名，支持应用内直接覆盖升级。
 - **SHA-256**：`7c67cbe5ff521fc760c2fcc5b74a8d238e1f9105064a908d4dee01054b2c1d4d`。
 - **对应源码包**：`NovaBox-android-tv-v0.5.21-source.zip`，SHA-256：`0db787258fa78e573c68399616e975137ff562fd28a470ecf4b0739a9e630870`。
-- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/Pilipala9919/NovaBox/actions/runs/43147174023)。
+- **构建提交**：`b851a910ff321820f5ac3354c39387e028de7bdd`。[多端原生构建与校验记录（43147174023）](https://github.com/YangG93/novabox/actions/runs/43147174023)。
 
 ## 验证范围与限制
 

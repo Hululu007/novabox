@@ -36,7 +36,7 @@
 
 - 版本：**0.5.15（65）**，IPA 未签名。
 - 构建提交：`713eced076d3c14e61b1a04810098a10385977b5`。
-- [Mac 构建与检查记录（42795074628）](https://github.com/Pilipala9919/NovaBox/actions/runs/42795074628)：构建成功；下载后的 IPA 版本及包内容检查通过。
+- [Mac 构建与检查记录（42795074628）](https://github.com/YangG93/novabox/actions/runs/42795074628)：构建成功；下载后的 IPA 版本及包内容检查通过。
 - IPA SHA-256：`cadcb46c618234faf8a779ac365e90c7ae977695249ba77e5a19ebfdf487d7bd`。
 - [本版发布说明](releases/ios-v0.5.15.md) 保留匿名目录证据与真实 iPhone 待验收的限制；构建、验包成功不等于真机播放通过。
 

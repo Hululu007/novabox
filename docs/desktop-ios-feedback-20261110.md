@@ -23,4 +23,4 @@
 
 ## 正式发布结果
 
-[Windows 0.5.10](releases/windows-v0.5.10.md) 和 [macOS 0.5.9](releases/macos-v0.5.9.md) 已发布。构建提交 `a4896e4a24051a682510b4566e76917675f9d4e7`；[原生构建](https://github.com/Pilipala9919/NovaBox/actions/runs/42825902587) 中 Windows 568 项、macOS 568 项 Flutter 测试通过。安装包版本、架构、ZIP 完整性、SHA-256、兼容别名和对应源码已核对。
+[Windows 0.5.10](releases/windows-v0.5.10.md) 和 [macOS 0.5.9](releases/macos-v0.5.9.md) 已发布。构建提交 `a4896e4a24051a682510b4566e76917675f9d4e7`；[原生构建](https://github.com/YangG93/novabox/actions/runs/42825902587) 中 Windows 568 项、macOS 568 项 Flutter 测试通过。安装包版本、架构、ZIP 完整性、SHA-256、兼容别名和对应源码已核对。
