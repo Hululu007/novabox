@@ -44,8 +44,7 @@ final class StartupIntro extends FrameLayout {
         if (host.layoutIntro
                 && !host.reduced
                 && host.prefs.getBoolean(Prefs.STARTUP_ANIMATION, true)) {
-            // A short lift in the silver highlights keeps the film perforations and lettering
-            // still.
+            // A short lift in the highlights keeps the nova mark and lettering still.
             highlight = ValueAnimator.ofInt(0, 30, 0);
             highlight.setDuration(410);
             highlight.addUpdateListener(

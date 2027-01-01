@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand-horizontal-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="docs/images/brand-horizontal-light.png" />
-    <img src="docs/images/brand-horizontal-light.png" width="520" alt="NovaBox — 金属胶片丝带 M 标志与品牌字标" />
+    <img src="docs/images/brand-horizontal-light.png" width="520" alt="NovaBox — 极光星芒方框标志与品牌字标" />
   </picture>
   <h1>NovaBox</h1>
   <p>支持 Android 电视、手机、平板，HarmonyOS NEXT（手机 / 平板 / 智慧屏），Apple TV（tvOS）及 Windows / macOS / iOS 多端自适应的播放器。</p>

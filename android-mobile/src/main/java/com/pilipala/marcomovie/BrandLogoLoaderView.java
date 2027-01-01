@@ -14,46 +14,39 @@ import android.graphics.Shader;
 import android.view.View;
 
 /**
- * F8 metallic film-ribbon {@code M} brand loader matching {@code logo_mark.png}, {@code
- * StartupIntro.BrandView}, and Flutter {@code BrandLogoLoader}.
+ * NovaBox aurora-box + nova-star brand loader matching {@code logo_mark.png}, {@code
+ * StartupIntro.BrandView}, and the launcher icons.
  *
  * <ul>
  *   <li>Cycle period: {@code 1600ms} ({@link MotionTokens#DURATION_LOGO_LOOP_MS}). First half
- *       traces the continuous ribbon path; second half sweeps a diagonal metallic specular sheen.
- *   <li>Reduce motion ({@code Prefs.REDUCED}): renders static full ribbon with calm breathing
+ *       traces the rounded box frame; the star ignites at its center; second half sweeps a diagonal
+ *       aurora specular sheen.
+ *   <li>Reduce motion ({@code Prefs.REDUCED}): renders the static full mark with calm breathing
  *       opacity between {@code 0.72} and {@code 1.0}.
  *   <li>Zero per-frame object allocations in {@link #onDraw(Canvas)}, and stops {@link MotionLoop}
  *       immediately when detached, invisible, window-hidden, or inactive.
  * </ul>
  */
 public final class BrandLogoLoaderView extends View {
-    public static final float[] SPROCKET_RATIOS = {0.16f, 0.27f, 0.38f, 0.72f, 0.84f};
-
     private static final float CYCLE_SECONDS = MotionTokens.DURATION_LOGO_LOOP_MS / 1000f;
 
-    private final Path fullPath = new Path();
+    private final Path framePath = new Path();
     private final Path tracePath = new Path();
+    private final Path starPath = new Path();
+    private final Path sparkPath = new Path();
     private final PathMeasure pathMeasure = new PathMeasure();
     private final Paint guidePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint metallicPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint framePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint sprocketPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint sparkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix sheenMatrix = new Matrix();
-    private final RectF sprocketRect = new RectF();
-    private final float[] sprocketX = new float[SPROCKET_RATIOS.length];
-    private final float[] sprocketY = new float[SPROCKET_RATIOS.length];
-    private final float[] sprocketDeg = new float[SPROCKET_RATIOS.length];
-    private final float[] posTmp = new float[2];
-    private final float[] tanTmp = new float[2];
 
-    private LinearGradient metallicGradient;
+    private LinearGradient frameGradient;
     private LinearGradient sheenGradient;
     private float pathLength;
-    private float ribbonWidth;
-    private float holeHalfW;
-    private float holeHalfH;
-    private float holeRadius;
-    private boolean showSprockets;
+    private float centerX;
+    private float centerY;
 
     private final MainActivity hostActivity;
     private Boolean reducedMotionOverride;
@@ -74,18 +67,19 @@ public final class BrandLogoLoaderView extends View {
         guidePaint.setStyle(Paint.Style.STROKE);
         guidePaint.setStrokeCap(Paint.Cap.ROUND);
         guidePaint.setStrokeJoin(Paint.Join.ROUND);
-        guidePaint.setColor(0xFFA8AEBC);
+        guidePaint.setColor(0xFF9FAEC9);
 
-        metallicPaint.setStyle(Paint.Style.STROKE);
-        metallicPaint.setStrokeCap(Paint.Cap.ROUND);
-        metallicPaint.setStrokeJoin(Paint.Join.ROUND);
+        framePaint.setStyle(Paint.Style.STROKE);
+        framePaint.setStrokeCap(Paint.Cap.ROUND);
+        framePaint.setStrokeJoin(Paint.Join.ROUND);
 
         sheenPaint.setStyle(Paint.Style.STROKE);
         sheenPaint.setStrokeCap(Paint.Cap.ROUND);
         sheenPaint.setStrokeJoin(Paint.Join.ROUND);
 
-        sprocketPaint.setStyle(Paint.Style.FILL);
-        sprocketPaint.setColor(0xFF14161B);
+        starPaint.setStyle(Paint.Style.FILL);
+        sparkPaint.setStyle(Paint.Style.FILL);
+        sparkPaint.setColor(0xFFFFC46B);
     }
 
     private static float clamp01(float v) {
@@ -101,7 +95,7 @@ public final class BrandLogoLoaderView extends View {
         return 1f - (inv * inv * inv) * 0.5f;
     }
 
-    /** Normalized traced fraction {@code [0, 1]} along the continuous ribbon M silhouette. */
+    /** Normalized traced fraction {@code [0, 1]} along the rounded box frame. */
     public static float computeStrokeFraction(float phase, boolean reducedMotion) {
         if (reducedMotion) return 1f;
         float p = clamp01(phase);
@@ -118,9 +112,9 @@ public final class BrandLogoLoaderView extends View {
     }
 
     /**
-     * Ribbon opacity at {@code phase}. Under {@code reducedMotion}, breathes gently within {@code
-     * [0.72, 1.0]} ({@link MotionTokens#REDUCE_MOTION_LOGO_MIN_ALPHA} .. {@link
-     * MotionTokens#REDUCE_MOTION_LOGO_MAX_ALPHA}).
+     * Brand mark opacity at {@code phase}. Under {@code reducedMotion}, breathes gently within
+     * {@code [0.72, 1.0]} ({@link MotionTokens#REDUCE_MOTION_LOGO_MIN_ALPHA} ..
+     * {@link MotionTokens#REDUCE_MOTION_LOGO_MAX_ALPHA}).
      */
     public static float computeRibbonAlpha(float phase, boolean reducedMotion) {
         float p = clamp01(phase);
@@ -202,60 +196,81 @@ public final class BrandLogoLoaderView extends View {
         return true;
     }
 
+    private static void buildStarPath(Path path, float cx, float cy, float radius) {
+        float waist = radius * 0.42f * 0.28f;
+        float arm = radius * 0.62f;
+        path.reset();
+        path.moveTo(cx, cy - radius);
+        path.quadTo(cx + waist, cy - waist, cx + arm, cy);
+        path.quadTo(cx + waist, cy + waist, cx, cy + radius);
+        path.quadTo(cx - waist, cy + waist, cx - arm, cy);
+        path.quadTo(cx - waist, cy - waist, cx, cy - radius);
+        path.close();
+    }
+
     private void rebuildGeometry(int w, int h) {
-        float fw = w;
-        float fh = h;
-        float minDim = Math.min(fw, fh);
-        ribbonWidth = Math.max(2.4f, minDim * 0.145f);
-        guidePaint.setStrokeWidth(ribbonWidth);
-        metallicPaint.setStrokeWidth(ribbonWidth);
-        sheenPaint.setStrokeWidth(ribbonWidth * 0.96f);
+        float minDim = Math.min(w, h);
+        centerX = w / 2f;
+        centerY = h / 2f;
+        float outer = minDim * 0.78f;
+        float stroke = outer * (46f / 386f);
+        float radius = outer * (119f / 386f);
 
-        fullPath.reset();
-        fullPath.moveTo(0.12f * fw, 0.72f * fh);
-        fullPath.cubicTo(0.06f * fw, 0.44f * fh, 0.24f * fw, 0.22f * fh, 0.41f * fw, 0.29f * fh);
-        fullPath.cubicTo(0.51f * fw, 0.33f * fh, 0.49f * fw, 0.64f * fh, 0.57f * fw, 0.63f * fh);
-        fullPath.cubicTo(0.65f * fw, 0.62f * fh, 0.73f * fw, 0.19f * fh, 0.92f * fw, 0.27f * fh);
+        guidePaint.setStrokeWidth(stroke);
+        framePaint.setStrokeWidth(stroke);
+        sheenPaint.setStrokeWidth(stroke * 0.96f);
 
-        pathMeasure.setPath(fullPath, false);
+        RectF frameRect =
+                new RectF(
+                        centerX - outer / 2f + stroke / 2f,
+                        centerY - outer / 2f + stroke / 2f,
+                        centerX + outer / 2f - stroke / 2f,
+                        centerY + outer / 2f - stroke / 2f);
+        framePath.reset();
+        framePath.addRoundRect(
+                frameRect,
+                Math.max(0f, radius - stroke / 2f),
+                Math.max(0f, radius - stroke / 2f),
+                Path.Direction.CW);
+        pathMeasure.setPath(framePath, false);
         pathLength = pathMeasure.getLength();
 
-        metallicGradient =
-                new LinearGradient(
-                        0.08f * fw,
-                        0.78f * fh,
-                        0.94f * fw,
-                        0.22f * fh,
-                        new int[] {0xFF6A707E, 0xFFD2D6E0, 0xFFF4F6FA, 0xFFEAD8C6, 0xFFACB2BE},
-                        new float[] {0f, 0.28f, 0.54f, 0.76f, 1f},
-                        Shader.TileMode.CLAMP);
-        metallicPaint.setShader(metallicGradient);
+        float scale = outer / 386f;
+        buildStarPath(starPath, centerX, centerY, 126f * scale);
+        buildStarPath(sparkPath, centerX + 138f * scale, centerY - 140f * scale, 42f * scale);
 
-        float band = fw * 0.28f;
+        frameGradient =
+                new LinearGradient(
+                        centerX - outer / 2f,
+                        centerY - outer / 2f,
+                        centerX + outer / 2f,
+                        centerY + outer / 2f,
+                        new int[] {0xFF34DFFF, 0xFF5C8BFF, 0xFF9A6BFF},
+                        new float[] {0f, 0.52f, 1f},
+                        Shader.TileMode.CLAMP);
+        framePaint.setShader(frameGradient);
+
+        starPaint.setShader(
+                new LinearGradient(
+                        centerX - 126f * scale,
+                        centerY - 126f * scale,
+                        centerX + 108f * scale,
+                        centerY + 126f * scale,
+                        new int[] {0xFFFFFFFF, 0xFFEAF8FF, 0xFF9FE4FF},
+                        new float[] {0f, 0.55f, 1f},
+                        Shader.TileMode.CLAMP));
+
+        float band = w * 0.28f;
         sheenGradient =
                 new LinearGradient(
                         -band,
-                        0.15f * fh,
+                        0.15f * h,
                         band,
-                        0.85f * fh,
-                        new int[] {0x00FFFFFF, 0xD9FFFFFF, 0x8CF5E8D6, 0x00FFFFFF},
+                        0.85f * h,
+                        new int[] {0x00FFFFFF, 0xD9FFFFFF, 0x8CDFF6FF, 0x00FFFFFF},
                         new float[] {0f, 0.46f, 0.62f, 1f},
                         Shader.TileMode.CLAMP);
         sheenPaint.setShader(sheenGradient);
-
-        float density = getResources().getDisplayMetrics().density;
-        showSprockets = (minDim / Math.max(density, 1f)) >= 24f;
-        holeHalfW = Math.max(0.7f, ribbonWidth * 0.17f);
-        holeHalfH = Math.max(0.6f, ribbonWidth * 0.13f);
-        holeRadius = Math.max(0.5f, holeHalfH * 0.56f);
-        sprocketRect.set(-holeHalfW, -holeHalfH, holeHalfW, holeHalfH);
-
-        for (int i = 0; i < SPROCKET_RATIOS.length; i++) {
-            pathMeasure.getPosTan(pathLength * SPROCKET_RATIOS[i], posTmp, tanTmp);
-            sprocketX[i] = posTmp[0];
-            sprocketY[i] = posTmp[1];
-            sprocketDeg[i] = (float) Math.toDegrees(Math.atan2(tanTmp[1], tanTmp[0]));
-        }
     }
 
     @Override
@@ -288,41 +303,45 @@ public final class BrandLogoLoaderView extends View {
 
         // 1) Grounded guide silhouette (zero allocations).
         guidePaint.setAlpha(Math.round(255f * 0.16f * alpha));
-        canvas.drawPath(fullPath, guidePaint);
+        canvas.drawPath(framePath, guidePaint);
 
-        // 2) Continuous ribbon M trace (reuse tracePath via rewind()).
+        // 2) Continuous rounded-box frame trace (reuse tracePath via rewind()).
         Path activePath;
         if (strokeFraction >= 0.999f) {
-            activePath = fullPath;
+            activePath = framePath;
         } else {
             tracePath.rewind();
             pathMeasure.getSegment(0f, pathLength * strokeFraction, tracePath, true);
             activePath = tracePath;
         }
 
-        metallicPaint.setAlpha(Math.round(255f * alpha));
-        canvas.drawPath(activePath, metallicPaint);
+        framePaint.setAlpha(Math.round(255f * alpha));
+        canvas.drawPath(activePath, framePaint);
 
-        // 3) Diagonal metallic sheen sweep (translate pre-allocated Matrix only).
+        // 3) Nova star ignites at the center once the frame is mostly drawn.
+        float starReveal = clamp01((strokeFraction - 0.30f) / 0.38f);
+        if (starReveal > 0f) {
+            float starScale = 0.78f + 0.22f * starReveal;
+            int save = canvas.save();
+            canvas.scale(starScale, starScale, centerX, centerY);
+            starPaint.setAlpha(Math.round(255f * alpha * starReveal));
+            canvas.drawPath(starPath, starPaint);
+            canvas.restoreToCount(save);
+
+            float sparkReveal = clamp01((strokeFraction - 0.62f) / 0.28f);
+            if (sparkReveal > 0f) {
+                sparkPaint.setAlpha(Math.round(255f * alpha * sparkReveal));
+                canvas.drawPath(sparkPath, sparkPaint);
+            }
+        }
+
+        // 4) Diagonal aurora specular sheen sweep (translate pre-allocated Matrix only).
         if (sheenProgress >= 0f && sheenProgress <= 1f && sheenGradient != null) {
             float sweepX = (-0.35f + 1.70f * sheenProgress) * w;
             sheenMatrix.setTranslate(sweepX, 0f);
             sheenGradient.setLocalMatrix(sheenMatrix);
             sheenPaint.setAlpha(Math.round(255f * alpha));
             canvas.drawPath(activePath, sheenPaint);
-        }
-
-        // 4) Film sprocket perforations along traced arc (precomputed coordinates).
-        if (showSprockets) {
-            sprocketPaint.setAlpha(Math.round(255f * 0.78f * alpha));
-            for (int i = 0; i < SPROCKET_RATIOS.length; i++) {
-                if (SPROCKET_RATIOS[i] > strokeFraction - 0.02f) continue;
-                int save = canvas.save();
-                canvas.translate(sprocketX[i], sprocketY[i]);
-                canvas.rotate(sprocketDeg[i]);
-                canvas.drawRoundRect(sprocketRect, holeRadius, holeRadius, sprocketPaint);
-                canvas.restoreToCount(save);
-            }
         }
     }
 
