@@ -167,6 +167,28 @@ jobs:
           (cd dist && sha256sum "$HAP_NAME" > "$HAP_NAME.sha256")
           ls -la dist
 
+      - name: Inspect HAP catpaw assets (Hiker runtime present)
+        working-directory: flutter
+        run: |
+          set -euo pipefail
+          HAP_SRC="ohos/entry/build/default/outputs/default/entry-default-unsigned.hap"
+          python3 - "$HAP_SRC" <<'PY'
+          import sys, zipfile
+          hap = sys.argv[1]
+          with zipfile.ZipFile(hap) as archive:
+              names = archive.namelist()
+          catpaw = sorted(n for n in names if "catpaw" in n)
+          print("catpaw assets in HAP:", len(catpaw))
+          for entry in catpaw:
+              print("  ", entry)
+          required = ("drpy-worker.cjs", "drpy-core.js", "drpy-assets.json", "drpy-hiker-runtime.js")
+          missing = [r for r in required if not any(n.endswith("/" + r) for n in names)]
+          if missing:
+              print("MISSING from HAP:", missing, file=sys.stderr)
+              sys.exit(1)
+          print("OK: Hiker runtime and CatPaw assets present in HAP")
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: NovaBox-HarmonyOS-HAP
