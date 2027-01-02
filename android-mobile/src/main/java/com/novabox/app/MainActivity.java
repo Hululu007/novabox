@@ -3946,7 +3946,7 @@ public final class MainActivity extends Activity {
                     });
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             startActivityForResult(
-                    Intent.createChooser(intent, "选择 TV 版安装包 (.apk)"), REQ_PICK_APK);
+                    Intent.createChooser(intent, "选择要推送的 APK (.apk)"), REQ_PICK_APK);
         } catch (Throwable err) {
             pendingApkPushCallback = null;
             toast("无法打开系统文件选择器，请先安装文件管理器");

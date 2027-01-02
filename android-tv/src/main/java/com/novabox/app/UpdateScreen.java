@@ -1485,36 +1485,52 @@ final class UpdateScreen {
     }
 
     static Intent installIntent() {
+        return installIntent(UpdateApkProvider.URI);
+    }
+
+    static Intent installIntent(Uri contentUri) {
+        Uri target = contentUri == null ? UpdateApkProvider.URI : contentUri;
         Intent intent =
                 new Intent(Intent.ACTION_INSTALL_PACKAGE)
-                        .setDataAndType(
-                                UpdateApkProvider.URI, "application/vnd.android.package-archive")
+                        .setDataAndType(target, "application/vnd.android.package-archive")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         .putExtra(Intent.EXTRA_RETURN_RESULT, true);
-        intent.setClipData(ClipData.newRawUri("NovaBox update", UpdateApkProvider.URI));
+        intent.setClipData(ClipData.newRawUri(installClipLabel(target), target));
         return intent;
     }
 
     static Intent viewInstallIntent() {
+        return viewInstallIntent(UpdateApkProvider.URI);
+    }
+
+    static Intent viewInstallIntent(Uri contentUri) {
+        Uri target = contentUri == null ? UpdateApkProvider.URI : contentUri;
         Intent intent =
                 new Intent(Intent.ACTION_VIEW)
-                        .setDataAndType(
-                                UpdateApkProvider.URI, "application/vnd.android.package-archive")
+                        .setDataAndType(target, "application/vnd.android.package-archive")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        intent.setClipData(ClipData.newRawUri("NovaBox update", UpdateApkProvider.URI));
+        intent.setClipData(ClipData.newRawUri(installClipLabel(target), target));
         return intent;
     }
 
-    private static Intent buildInstallIntent(String descriptor, Uri legacyFileUri) {
+    private static String installClipLabel(Uri target) {
+        return UpdateApkProvider.PUSHED_URI.equals(target) ? "APK install" : "NovaBox update";
+    }
+
+    private static Intent buildInstallIntent(
+            String descriptor, Uri legacyFileUri, Uri contentUri) {
         String[] parts = descriptor.split("\\|");
         if (parts.length != 3) return null;
         boolean useFile = "file".equals(parts[0]);
         String action = parts[1];
         boolean includeMime = "mime".equals(parts[2]);
-        Uri uri = useFile ? legacyFileUri : UpdateApkProvider.URI;
+        Uri content = contentUri == null ? UpdateApkProvider.URI : contentUri;
+        Uri uri = useFile ? legacyFileUri : content;
         if (uri == null) return null;
         if (!useFile && includeMime) {
-            return Intent.ACTION_VIEW.equals(action) ? viewInstallIntent() : installIntent();
+            return Intent.ACTION_VIEW.equals(action)
+                    ? viewInstallIntent(content)
+                    : installIntent(content);
         }
         Intent intent = new Intent(action);
         if (includeMime) {
@@ -1524,7 +1540,7 @@ final class UpdateScreen {
         }
         if (!useFile) {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intent.setClipData(ClipData.newRawUri("NovaBox update", uri));
+            intent.setClipData(ClipData.newRawUri(installClipLabel(content), uri));
         }
         if (Intent.ACTION_INSTALL_PACKAGE.equals(action)) {
             intent.putExtra(Intent.EXTRA_RETURN_RESULT, true);
@@ -1532,7 +1548,8 @@ final class UpdateScreen {
         return intent;
     }
 
-    private static List<Intent> buildInstallCandidateIntents(int sdkInt, File legacyStagedApk) {
+    private static List<Intent> buildInstallCandidateIntents(
+            int sdkInt, File legacyStagedApk, Uri contentUri) {
         Uri legacyUri =
                 legacyStagedApk != null && legacyStagedApk.isFile()
                         ? Uri.fromFile(legacyStagedApk)
@@ -1540,26 +1557,32 @@ final class UpdateScreen {
         List<String> descriptors = installCandidateDescriptors(sdkInt, legacyUri != null);
         List<Intent> out = new ArrayList<Intent>(descriptors.size());
         for (String descriptor : descriptors) {
-            Intent intent = buildInstallIntent(descriptor, legacyUri);
+            Intent intent = buildInstallIntent(descriptor, legacyUri, contentUri);
             if (intent != null) out.add(intent);
         }
         return out;
     }
 
     private static File stageReadableApkForLegacyInstall(Context ctx, File verifiedApk) {
+        return stageReadableApkForLegacyInstall(
+                ctx, verifiedApk, "release.apk", "NovaBox-update.apk");
+    }
+
+    private static File stageReadableApkForLegacyInstall(
+            Context ctx, File verifiedApk, String cacheName, String downloadName) {
         if (ctx == null || verifiedApk == null || !verifiedApk.isFile()) return null;
         List<File> targets = new ArrayList<File>(2);
         try {
             File extCache = ctx.getExternalCacheDir();
             if (extCache != null) {
-                targets.add(new File(new File(extCache, "updates"), "release.apk"));
+                targets.add(new File(new File(extCache, "updates"), cacheName));
             }
         } catch (RuntimeException ignored) {
         }
         try {
             File extDl = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
             if (extDl != null) {
-                targets.add(new File(extDl, "NovaBox-update.apk"));
+                targets.add(new File(extDl, downloadName));
             }
         } catch (RuntimeException ignored) {
         }
@@ -1590,7 +1613,8 @@ final class UpdateScreen {
     private boolean launchSystemInstaller() {
         activeInstallRequestCode = -1;
         List<Intent> candidates =
-                buildInstallCandidateIntents(Build.VERSION.SDK_INT, stagedLegacyInstallApk);
+                buildInstallCandidateIntents(
+                        Build.VERSION.SDK_INT, stagedLegacyInstallApk, UpdateApkProvider.URI);
         PackageManager pm = a.getPackageManager();
         for (int i = 0; i < candidates.size(); i++) {
             Intent intent = candidates.get(i);
@@ -1997,7 +2021,60 @@ final class UpdateScreen {
         if (pos != null) pos.requestFocus();
     }
 
+    /** Prompts on TV after a verified third-party APK has been pushed by the mobile app over LAN. */
+    static void offerForeignPushedApk(
+            final MainActivity a,
+            final String label,
+            final String packageName,
+            final String versionName,
+            final int versionCode) {
+        if (a == null || a.isFinishing() || a.isDestroyed()) return;
+        final File apk = UpdateManager.get(a).pushedForeignApk();
+        if (!apk.isFile() || apk.length() <= 0L) {
+            a.toast("推送的安装包已失效，请重新推送");
+            return;
+        }
+        String appName = label == null ? "" : label.trim();
+        if (appName.isEmpty()) appName = packageName == null ? "" : packageName.trim();
+        StringBuilder meta = new StringBuilder();
+        if (packageName != null && !packageName.trim().isEmpty()) {
+            meta.append("包名：").append(packageName.trim());
+        }
+        String ver = versionName == null ? "" : versionName.trim();
+        if (!ver.isEmpty() || versionCode > 0) {
+            if (meta.length() > 0) meta.append("\n");
+            meta.append("版本：")
+                    .append(
+                            ver.isEmpty()
+                                    ? "构建 " + versionCode
+                                    : ver + "（构建 " + versionCode + "）");
+        }
+        AppDialog dlg =
+                new AppDialog.Builder(a)
+                        .setTitle("收到手机推送的安装包")
+                        .setMessage(
+                                appName
+                                        + "\n"
+                                        + meta
+                                        + "\n\n这不是 NovaBox，仅校验了安装包格式与系统版本兼容性，请确认来源可信后再安装。\n\n是否立即安装？")
+                        .setPositiveButton("立即安装", (d, n) -> requestForeignPushedApkInstall(a))
+                        .setNegativeButton(
+                                "取消", (d, n) -> UpdateManager.get(a).pushedForeignApk().delete())
+                        .setDefaultFocusButton(DialogInterface.BUTTON_POSITIVE)
+                        .show();
+        Button pos = dlg.getButton(DialogInterface.BUTTON_POSITIVE);
+        if (pos != null) pos.requestFocus();
+    }
+
     private static void requestPushedApkInstall(final MainActivity a) {
+        requestInstallPermissionThen(a, () -> launchPushedApkInstaller(a));
+    }
+
+    private static void requestForeignPushedApkInstall(final MainActivity a) {
+        requestInstallPermissionThen(a, () -> launchForeignPushedApkInstaller(a));
+    }
+
+    private static void requestInstallPermissionThen(final MainActivity a, final Runnable launch) {
         if (!canRequestPackageInstallsCompat(a)) {
             AppDialog dlg =
                     new AppDialog.Builder(a)
@@ -2012,14 +2089,14 @@ final class UpdateScreen {
                                                     "请前往电视「设置 → 账号与安全 → 安装未知来源的应用」开启允许。");
                                         }
                                     })
-                            .setNegativeButton("直接尝试安装", (d, n) -> launchPushedApkInstaller(a))
+                            .setNegativeButton("直接尝试安装", (d, n) -> launch.run())
                             .setDefaultFocusButton(DialogInterface.BUTTON_POSITIVE)
                             .show();
             Button pos = dlg.getButton(DialogInterface.BUTTON_POSITIVE);
             if (pos != null) pos.requestFocus();
             return;
         }
-        launchPushedApkInstaller(a);
+        launch.run();
     }
 
     private static boolean openUnknownSourcesSettingsForPushed(MainActivity a) {
@@ -2051,7 +2128,7 @@ final class UpdateScreen {
             return;
         }
         if (!shouldPreferFileUriForInstall(Build.VERSION.SDK_INT)) {
-            launchPushedApkIntents(a, null, apk);
+            launchPushedApkIntents(a, null, apk, UpdateApkProvider.URI);
             return;
         }
         updates.worker.execute(
@@ -2060,16 +2137,42 @@ final class UpdateScreen {
                     a.ui.post(
                             () -> {
                                 if (!a.isFinishing() && !a.isDestroyed()) {
-                                    launchPushedApkIntents(a, legacy, apk);
+                                    launchPushedApkIntents(a, legacy, apk, UpdateApkProvider.URI);
+                                }
+                            });
+                });
+    }
+
+    private static void launchForeignPushedApkInstaller(final MainActivity a) {
+        final UpdateManager updates = UpdateManager.get(a);
+        final File apk = updates.pushedForeignApk();
+        if (!apk.isFile() || apk.length() <= 0L) {
+            a.toast("安装包已失效，请重新推送");
+            return;
+        }
+        if (!shouldPreferFileUriForInstall(Build.VERSION.SDK_INT)) {
+            launchPushedApkIntents(a, null, apk, UpdateApkProvider.PUSHED_URI);
+            return;
+        }
+        updates.worker.execute(
+                () -> {
+                    final File legacy =
+                            stageReadableApkForLegacyInstall(
+                                    a, apk, "pushed.apk", "NovaBox-pushed.apk");
+                    a.ui.post(
+                            () -> {
+                                if (!a.isFinishing() && !a.isDestroyed()) {
+                                    launchPushedApkIntents(
+                                            a, legacy, apk, UpdateApkProvider.PUSHED_URI);
                                 }
                             });
                 });
     }
 
     private static void launchPushedApkIntents(
-            final MainActivity a, File legacyStagedApk, File verifiedApk) {
+            final MainActivity a, File legacyStagedApk, File verifiedApk, Uri contentUri) {
         List<Intent> candidates =
-                buildInstallCandidateIntents(Build.VERSION.SDK_INT, legacyStagedApk);
+                buildInstallCandidateIntents(Build.VERSION.SDK_INT, legacyStagedApk, contentUri);
         PackageManager pm = a.getPackageManager();
         for (int i = 0; i < candidates.size(); i++) {
             Intent intent = candidates.get(i);

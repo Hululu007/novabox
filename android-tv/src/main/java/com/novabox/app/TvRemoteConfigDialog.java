@@ -1924,9 +1924,27 @@ final class TvRemoteConfigDialog {
                 throw new Exception("安装包为空");
             }
             final UpdateManager.PushedApk pushed = UpdateManager.verifyPushedApk(a, tempFile);
-            UpdateManager.get(a).stagePushedApk(tempFile);
             final String versionName = pushed.versionName;
             final int versionCode = pushed.versionCode;
+            if (pushed.foreign) {
+                UpdateManager.get(a).stagePushedForeignApk(tempFile);
+                final String label = pushed.label;
+                final String packageName = pushed.packageName;
+                runOnUiSync(
+                        act -> {
+                            if (act.privateMode) throw new Exception("隐私空间已隔离局域网推送");
+                            UpdateScreen.offerForeignPushedApk(
+                                    act, label, packageName, versionName, versionCode);
+                        });
+                String ver = versionName == null ? "" : versionName.trim();
+                if (ver.isEmpty() && versionCode > 0) ver = "构建 " + versionCode;
+                return okMsg(
+                        "已推送到电视："
+                                + label
+                                + (ver.isEmpty() ? "" : " " + ver)
+                                + "，请在电视上确认安装");
+            }
+            UpdateManager.get(a).stagePushedApk(tempFile);
             runOnUiSync(
                     act -> {
                         if (act.privateMode) throw new Exception("隐私空间已隔离局域网推送");

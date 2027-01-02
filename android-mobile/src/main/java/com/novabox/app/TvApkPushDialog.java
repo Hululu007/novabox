@@ -24,7 +24,10 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
-/** Cloud Sync companion: pushes a TV APK to a NovaBox TV over the same LAN. */
+/**
+ * Cloud Sync companion: pushes an APK (NovaBox TV update package or any other third-party APK)
+ * to a NovaBox TV over the same LAN.
+ */
 final class TvApkPushDialog {
     private static final long MAX_APK_BYTES = 300L * 1024L * 1024L;
 
@@ -58,7 +61,7 @@ final class TvApkPushDialog {
 
         TextView tip =
                 a.text(
-                        "在同一 Wi-Fi 下，先在电视打开「手机扫码配置」保持局域网服务在线，再选择 TV 版安装包（NovaBox-*-android-tv.apk）推送到电视。电视校验签名、类型与版本后会弹出安装确认。",
+                        "在同一 Wi-Fi 下，先在电视打开「手机扫码配置」保持局域网服务在线，再选择要推送的 APK（NovaBox TV 版更新包，或其他任意 APK 均可）推送到电视。NovaBox 更新包会校验类型、签名与版本；其他 APK 仅校验安装包格式与系统版本兼容性，电视上会显示应用名与包名，确认后才开始安装。",
                         13f,
                         p.textSecondary);
         tip.setLineSpacing(a.dp(3), 1f);
@@ -162,7 +165,7 @@ final class TvApkPushDialog {
                     final Uri uri = selectedUri[0];
                     if (uri == null) {
                         status.setTextColor(p.danger);
-                        status.setText("请先选择 TV 版安装包 (.apk)");
+                        status.setText("请先选择要推送的 APK");
                         return;
                     }
                     pushApk(a, p, base, uri, pushBtn, status);

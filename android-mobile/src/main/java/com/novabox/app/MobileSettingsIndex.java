@@ -334,7 +334,7 @@ final class MobileSettingsIndex {
         add(SUB_SYNC, "ms-lan-sync", "云同步与隐私互联", "局域网互传同步", "局域网 lan 同步 互传 设备");
         add(SUB_SYNC, "ms-lan-scan-bind", "云同步与隐私互联", "扫码绑定 WebDAV", "webdav 扫码 绑定 电视 电脑 qr 局域网");
         add(SUB_SYNC, "ms-push-tv", "云同步与隐私互联", "扫码推源至电视", "电视 tv 扫码 推送 推源 辅助输入 互联");
-        add(SUB_SYNC, "ms-push-apk-tv", "云同步与隐私互联", "推送 APK 到电视", "apk 安装包 更新 升级 推送 电视 tv 云同步");
+        add(SUB_SYNC, "ms-push-apk-tv", "云同步与隐私互联", "推送 APK 到电视", "apk 安装包 第三方 应用 更新 升级 推送 电视 tv 云同步");
         add(SUB_SYNC, "ms-cast-enable", "云同步与隐私互联", "DLNA 无线投屏", "dlna 投屏 电视 广播");
         add(SUB_SYNC, "ms-privacy", "云同步与隐私互联", "隐私空间与口令", "隐私 密码 pin 隐藏 加密 隔离");
         add(SUB_SYNC, "ms-spider-gw", "云同步与隐私互联", "局域网爬虫网关 (Spider)", "spider 网关 局域网 共享 扩展 高级 调试");

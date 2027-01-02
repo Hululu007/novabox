@@ -335,6 +335,8 @@ final class UpdateManager {
             if (extCache != null) {
                 new File(new File(extCache, "updates"), "release.apk").delete();
                 new File(new File(extCache, "updates"), "release.apk.tmp").delete();
+                new File(new File(extCache, "updates"), "pushed.apk").delete();
+                new File(new File(extCache, "updates"), "pushed.apk.tmp").delete();
             }
         } catch (Throwable ignored) {
         }
@@ -343,6 +345,8 @@ final class UpdateManager {
             if (extDl != null) {
                 new File(extDl, "NovaBox-update.apk").delete();
                 new File(extDl, "NovaBox-update.apk.tmp").delete();
+                new File(extDl, "NovaBox-pushed.apk").delete();
+                new File(extDl, "NovaBox-pushed.apk.tmp").delete();
             }
         } catch (Throwable ignored) {
         }
@@ -516,14 +520,36 @@ final class UpdateManager {
     static final class PushedApk {
         final String versionName;
         final int versionCode;
+        /** Empty for NovaBox's own TV package; the APK's own package name for third-party pushes. */
+        final String packageName;
+        final String label;
+        /** True when the pushed APK is not NovaBox's TV package (any other app). */
+        final boolean foreign;
 
         PushedApk(String versionName, int versionCode) {
+            this(versionName, versionCode, "", "", false);
+        }
+
+        PushedApk(
+                String versionName,
+                int versionCode,
+                String packageName,
+                String label,
+                boolean foreign) {
             this.versionName = versionName == null ? "" : versionName;
             this.versionCode = versionCode;
+            this.packageName = packageName == null ? "" : packageName;
+            this.label = label == null ? "" : label;
+            this.foreign = foreign;
         }
     }
 
-    /** Validates a TV APK uploaded from the mobile app before it can replace the update slot. */
+    /**
+     * Validates an APK uploaded from the mobile app before it can be installed on TV. NovaBox's own
+     * TV package keeps the strict identity / edition / signature / version checks; any other APK is
+     * accepted after basic parse, minSdk and downgrade checks so it can be installed as a
+     * third-party app.
+     */
     static PushedApk verifyPushedApk(Context c, File file) throws Exception {
         if (file == null || !file.isFile() || file.length() <= 0L)
             throw new IOException("安装包为空");
@@ -538,8 +564,11 @@ final class UpdateManager {
                         file.getAbsolutePath(), flags | PackageManager.GET_META_DATA);
         if (next == null || next.applicationInfo == null)
             throw new IOException("安装包损坏或不是有效的 APK");
+        if (Build.VERSION.SDK_INT >= 24
+                && next.applicationInfo.minSdkVersion > Build.VERSION.SDK_INT)
+            throw new IOException("安装包要求更高的 Android 系统版本");
         if (!c.getPackageName().equals(next.packageName))
-            throw new IOException("安装包包名不匹配，仅支持 NovaBox");
+            return verifyForeignPushedApk(pm, next, file);
         String edition =
                 next.applicationInfo.metaData == null
                         ? null
@@ -553,12 +582,69 @@ final class UpdateManager {
                     "安装包版本低于电视当前版本（"
                             + installedVersion(c)
                             + "），不能降级安装");
-        if (Build.VERSION.SDK_INT >= 24
-                && next.applicationInfo.minSdkVersion > Build.VERSION.SDK_INT)
-            throw new IOException("安装包要求更高的 Android 系统版本");
         Set<String> a = packageSignatures(current), b = packageSignatures(next);
         if (a.isEmpty() || !a.equals(b)) throw new IOException("安装包签名与电视端应用不一致");
         return new PushedApk(next.versionName, next.versionCode);
+    }
+
+    /**
+     * Third-party APK path: no NovaBox signature / edition requirements, but still rejects broken
+     * packages, incompatible minSdk and downgrades of an already installed app.
+     */
+    private static PushedApk verifyForeignPushedApk(PackageManager pm, PackageInfo next, File file)
+            throws IOException {
+        final String pkg = next.packageName == null ? "" : next.packageName.trim();
+        if (pkg.isEmpty()) throw new IOException("安装包缺少包名，无法安装");
+        int installedCode = -1;
+        try {
+            PackageInfo installed = pm.getPackageInfo(pkg, 0);
+            if (installed != null) installedCode = installed.versionCode;
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        if (installedCode >= 0 && next.versionCode < installedCode)
+            throw new IOException("安装包版本低于电视已安装的「" + pkg + "」版本，不能降级安装");
+        next.applicationInfo.sourceDir = file.getAbsolutePath();
+        next.applicationInfo.publicSourceDir = file.getAbsolutePath();
+        String label = "";
+        try {
+            CharSequence cs = pm.getApplicationLabel(next.applicationInfo);
+            if (cs != null) label = cs.toString().trim();
+        } catch (Throwable ignored) {
+        }
+        if (label.isEmpty()) label = pkg;
+        return new PushedApk(next.versionName, next.versionCode, pkg, label, true);
+    }
+
+    /** Cache slot for a third-party APK pushed from the phone; never the NovaBox update slot. */
+    File pushedForeignApk() {
+        return new File(folder(), "pushed-other.apk");
+    }
+
+    /**
+     * Moves a verified third-party APK into its own cache slot so in-app update state ({@code
+     * release.apk}) stays untouched.
+     */
+    synchronized File stagePushedForeignApk(File source) throws Exception {
+        if (source == null || !source.isFile()) throw new IOException("安装包已失效");
+        File folder = folder();
+        if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("无法创建更新缓存目录");
+        File tmp = new File(folder, "pushed-other.apk.tmp");
+        File dest = pushedForeignApk();
+        try {
+            try (InputStream in = new FileInputStream(source);
+                    OutputStream out = new FileOutputStream(tmp)) {
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                out.flush();
+            }
+            if (dest.exists() && !dest.delete()) throw new IOException("无法替换旧安装包");
+            if (!tmp.renameTo(dest)) throw new IOException("无法保存安装包");
+        } catch (Exception err) {
+            tmp.delete();
+            throw err;
+        }
+        return dest;
     }
 
     /** Moves a verified mobile-pushed APK into the provider-backed update cache slot. */

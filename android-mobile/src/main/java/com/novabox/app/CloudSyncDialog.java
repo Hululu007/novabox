@@ -2479,7 +2479,7 @@ final class CloudSyncDialog {
 
             TextView tvApkHint =
                     a.text(
-                            "同一 Wi-Fi 下，把 TV 版 APK 直接推送到 NovaBox 电视端；电视校验签名与版本后会弹出安装确认，无需 U 盘。",
+                            "同一 Wi-Fi 下，把 APK 直接推送到 NovaBox 电视端（NovaBox TV 版更新包或其他任意 APK 均可）；NovaBox 包会校验签名与版本，其他 APK 仅校验格式并在电视上确认后安装，无需 U 盘。",
                             12.5f,
                             p.textSecondary);
             tvApkHint.setLineSpacing(a.dp(3), 1f);

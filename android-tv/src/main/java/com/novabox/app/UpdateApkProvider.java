@@ -10,18 +10,23 @@ import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import java.io.*;
 
-/** Grants the system installer read access to exactly one verified cache file, never arbitrary paths. */
+/** Grants the system installer read access to the verified cache APKs, never arbitrary paths. */
 public final class UpdateApkProvider extends ContentProvider {
     static final String AUTHORITY = "com.novabox.app.updates";
     static final Uri URI = Uri.parse("content://" + AUTHORITY + "/release.apk");
+    /** Third-party APK pushed from the phone; lives in its own slot, never the update slot. */
+    static final Uri PUSHED_URI = Uri.parse("content://" + AUTHORITY + "/pushed.apk");
 
     public boolean onCreate() {
         return true;
     }
 
     private File file(Uri uri) {
-        if (!URI.equals(uri)) throw new IllegalArgumentException("Unknown update URI");
-        return new File(getContext().getCacheDir(), "updates/release.apk");
+        if (URI.equals(uri)) return new File(getContext().getCacheDir(), "updates/release.apk");
+        if (PUSHED_URI.equals(uri)) {
+            return new File(getContext().getCacheDir(), "updates/pushed-other.apk");
+        }
+        throw new IllegalArgumentException("Unknown update URI");
     }
 
     @Override
@@ -40,6 +45,7 @@ public final class UpdateApkProvider extends ContentProvider {
     public Cursor query(
             Uri uri, String[] projection, String selection, String[] args, String sort) {
         File file = file(uri);
+        String displayName = PUSHED_URI.equals(uri) ? "pushed-app.apk" : "NovaBox-update.apk";
         String[] columns =
                 projection == null
                         ? new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}
@@ -49,7 +55,7 @@ public final class UpdateApkProvider extends ContentProvider {
         for (int i = 0; i < columns.length; i++)
             values[i] =
                     OpenableColumns.DISPLAY_NAME.equals(columns[i])
-                            ? "NovaBox-update.apk"
+                            ? displayName
                             : OpenableColumns.SIZE.equals(columns[i]) ? file.length() : null;
         cursor.addRow(values);
         return cursor;
