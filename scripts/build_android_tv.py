@@ -17,6 +17,7 @@ from android_build_common import (
     ROOT,
     SDK,
     exe,
+    resolve_key_alias,
     resolve_signing_key,
     run,
 )
@@ -251,7 +252,7 @@ def main():
     apk = DIST / package_name(version, 'tv')
     run(
         exe(JDK / 'bin', 'java'), '-jar', SDK / 'lib/apksigner.jar', 'sign',
-        '--ks', key, '--ks-key-alias', 'marcomovie', '--ks-pass', 'env:MARCOMOVIE_KEY_PASSWORD',
+        '--ks', key, '--ks-key-alias', resolve_key_alias(key), '--ks-pass', 'env:MARCOMOVIE_KEY_PASSWORD',
         '--out', apk, BUILD / 'aligned.apk',
     )
     signature = run(exe(JDK / 'bin', 'java'), '-jar', SDK / 'lib/apksigner.jar', 'verify', '--verbose', '--print-certs', apk, capture=True)

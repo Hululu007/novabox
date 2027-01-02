@@ -107,6 +107,7 @@ jobs:
           ARTIFACT_ONLY: ${{ inputs.artifact_only }}
           RELEASE_MODE: ${{ inputs.release_mode }}
           MARCOMOVIE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD || 'android' }}
+          MARCOMOVIE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
           MARCOMOVIE_EXPECTED_SIGNER_SHA256: ${{ secrets.ANDROID_EXPECTED_SIGNER_SHA256 }}
         run: |
           set -euo pipefail

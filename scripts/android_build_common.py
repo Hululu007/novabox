@@ -1,6 +1,7 @@
 """Shared Android SDK/toolchain helpers for independent TV, Mobile, and Lite builds."""
 from pathlib import Path
 import os
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,3 +68,35 @@ def resolve_signing_key(module_dir: Path, fallback_dirs=(), auto_generate=True) 
             '-dname', 'CN=Pilipala, OU=NovaBox Preview',
         )
     return key
+
+
+def resolve_key_alias(key: Path) -> str:
+    """Resolve the signing alias for a keystore.
+
+    An explicit MARCOMOVIE_KEY_ALIAS always wins (official release keystores do
+    not necessarily use the "marcomovie" alias); otherwise the alias is probed
+    from the keystore itself so any single-entry keystore just works.
+    """
+    explicit = os.environ.get('MARCOMOVIE_KEY_ALIAS', '').strip()
+    if explicit:
+        return explicit
+    listing = run(
+        exe(JDK / 'bin', 'keytool'),
+        '-J-Duser.language=en', '-J-Duser.country=US',
+        '-list', '-keystore', str(key),
+        '-storepass:env', 'MARCOMOVIE_KEY_PASSWORD',
+        capture=True,
+    )
+    aliases = [a.strip() for a in re.findall(r'^Alias name:\s*(\S+)', listing, re.M)]
+    if not aliases:
+        aliases = [
+            m.strip()
+            for m in re.findall(
+                r'^([A-Za-z0-9_.\-]+),\s.*(?:PrivateKeyEntry|trustedCertEntry)', listing, re.M
+            )
+        ]
+    if not aliases:
+        raise RuntimeError(f'No signing alias found in keystore {key}')
+    if len(aliases) > 1:
+        print(f'NOTE: keystore {key} has {len(aliases)} aliases ({", ".join(aliases)}); using the first one.')
+    return aliases[0]

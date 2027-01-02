@@ -18,6 +18,7 @@ from android_build_common import (
     ROOT,
     SDK,
     exe,
+    resolve_key_alias,
     resolve_signing_key,
     run,
 )
@@ -471,7 +472,7 @@ def main():
     mobile_apk = DIST / package_name(mobile_version, 'mobile')
     run(
         exe(JDK / 'bin', 'java'), '-jar', SDK / 'lib/apksigner.jar', 'sign',
-        '--ks', key, '--ks-key-alias', 'marcomovie', '--ks-pass', 'env:MARCOMOVIE_KEY_PASSWORD',
+        '--ks', key, '--ks-key-alias', resolve_key_alias(key), '--ks-pass', 'env:MARCOMOVIE_KEY_PASSWORD',
         '--out', mobile_apk, BUILD / 'aligned-mobile.apk',
     )
     expected_signer = os.environ.get(
