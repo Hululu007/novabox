@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "1.2.02",
-  "versionCode": 10202,
+  "versionName": "1.2.03",
+  "versionCode": 10203,
   "minSdk": 23,
   "size": 103506698,
-  "sha256": "c0ec5ee694d04bba56a3046374945b1a54e1551b1b4ee8e6b23585a25158241e",
-  "url": "https://github.com/YangG93/novabox/releases/download/v1.2.02/NovaBox-1.2.02-android-mobile.apk",
+  "sha256": "37e3a1922f36fd0474cc42c2db0cb64343000dfa1f26d7ca487fd69eb6a69d24",
+  "url": "https://github.com/YangG93/novabox/releases/download/v1.2.03/NovaBox-1.2.03-android-mobile.apk",
   "prerelease": false,
-  "notes": "1.2.02 更新内容\n• 导入源新增海阔原生规则口令（￥home_rule_v2￥base64://@标题@base64）与海阔云剪贴板分享路径（云6oooole/xxxxxx/…）直接导入\n• 海阔原生规则的分类栅格、搜索与详情取数已适配，导入后可直接浏览与播放\n• 修复海阔接口取数失败：Java 有符号字节导致的编码错误已修正\n• 导入源类型识别新增「海阔规则」分类\n• 保留 1.2.01 的海阔口令、规则仓库 JSON 导入与「推送 APK 到电视」能力"
+  "notes": "1.2.03 更新内容\n• 海阔源现可直接推送到电视：支持分享口令、原生规则口令、云剪贴板路径、原生规则 JSON 与规则合集\n• 修复「推送一个源后再推送」失败：同一扫码会话内可连续推送多个源\n• 连续推送自动追加到电视已有片源并按源分组，不再顶掉先到的源\n• 手机端新增扫码获取电视配对地址，配置地址支持多行批量推送并自动分组\n• 推送结果提示更明确（区分 403/404/409/410），电视端导入成功与失败均有反馈"
 }
