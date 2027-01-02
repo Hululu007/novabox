@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "1.1.01",
-  "versionCode": 10101,
+  "versionName": "1.1.02",
+  "versionCode": 10102,
   "minSdk": 23,
-  "size": 103518905,
-  "sha256": "a206e51477b82d218b4b8c6b97d3d476abe1a72515a06cc75b4d3c31520d920b",
-  "url": "https://github.com/YangG93/novabox/releases/download/v1.1.01/NovaBox-1.1.01-android-mobile.apk",
+  "size": 0,
+  "sha256": "",
+  "url": "https://github.com/YangG93/novabox/releases/download/v1.1.02/NovaBox-1.1.02-android-mobile.apk",
   "prerelease": false,
-  "notes": "1.1.01 更新内容\n• 恢复镜像站优先 / GitHub 优先下载线路切换（镜像仅加速本仓库 Releases，自动回退官方源）\n• 手机端与 TV 端版本号统一为 1.1.01（构建 10101），包名统一为 com.novabox.app\n• 全新 NovaBox 品牌视觉：极光渐变圆角方框与四芒星图标、品牌字标与 TV 启动画面\n• 云同步新增「推送 APK 到电视」：同一局域网直传 TV 安装包，电视校验签名、类型与版本后弹窗确认安装"
+  "notes": "1.1.02 更新内容\n• 「推送 APK 到电视」升级：现在可向电视推送任意 APK（不再限于 NovaBox TV 版更新包），电视端确认后安装\n• NovaBox 更新包继续校验类型、签名与版本；其他 APK 校验安装包格式、minSdk 与降级\n• 推送说明、文件选择器与云同步面板文案同步更新"
 }
