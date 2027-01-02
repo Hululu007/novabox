@@ -24,28 +24,6 @@ NovaBox 是基于上游开源项目 MarcoMovie 二次开发的 Android 播放器
 
 两端应用包名均为 `com.novabox.app`，通过 `AndroidManifest.xml` 中的 `com.novabox.app.EDITION`（`tv` / `mobile`）与各自的更新通道（`updates/android-tv-ota.json` / `updates/android-mobile-ota.json`）严格隔离，不能互相覆盖，也不能安装在同一台设备的同一个应用位上。界面、配置管理、播放控制和本地搜索匹配都在设备上运行；本项目不运营影视内容服务。应用没有预装片库，第一次打开时，用户需要自行导入有权使用的配置。
 
-## 能做什么
-
-| 功能 | 当前能力 |
-| --- | --- |
-| 电视端大屏交互 | 10 英尺界面：首页悬浮 Dock / 顶部 Dock、遥控方向键连续焦点移动、分类筛选与返回恢复原浏览位置 |
-| 手机 / 平板专属 UI | 独立移动端界面：保留系统状态栏、去除遥控器焦点框，随横竖屏切换底部或侧边导航，原生键盘搜索与剪贴板一键粘贴导入 |
-| 内容详情与选集 | 电视端沉浸海报详情与分栏滚动；手机端左海报右信息紧凑卡片、可折叠简介、线路胶囊、每 50 集自动分组、正序 / 倒序与触控选集网格；两端接入纯文字媒体规格徽章（`4K` / `HDR10+` / `DV · ATMOS` 等，零第三方商标图形） |
-| 我的收藏与历史 | 详情页一键收藏，观看历史与收藏本地保存，支持单条删除与一键清空、继续观看卡片 |
-| 全局搜索 | 在已导入且可搜索的配置项之间并发检索；电视端内置遥控拼音键盘（中文、全拼、首拼），手机端调起系统输入法软键盘 |
-| 播放控制与手势 | 电视端确认键暂停 / 继续、长按快进预览、片头片尾跳过与定时关闭；手机端支持双击自定义、左右滑快进快退、左右半屏亮度 / 音量、长按 `2.0×` 倍速及横滑 `1.25×–5.0×`、上滑锁定 |
-| 播放内核 | Android 两端基于 Media3 1.10：FFmpeg 音频扩展、libvpx / libgav1 软解与可选 MPV 播放内核；详见 [DECODERS.md](docs/DECODERS.md) |
-| 字幕与弹幕 | 外挂 SRT / VTT / ASS / TTML 字幕及流内音轨 / 字幕轨切换（字幕渲染在弹幕上方）；内置 30 秒分片弹幕引擎，仅在用户自行配置兼容服务或导入本地 XML / JSON 弹幕文件后生效，不提供在线弹幕资源 |
-| 直播与列表 | 读取用户提供的 M3U / TXT 直播列表与分组，电视端遥控快速换台，手机端分组 / 频道点选即播 |
-| 配置导入与备份 | 电视端提供同一局域网手机扫码推送、遥控手动输入与备份导入；手机端提供原生输入框、剪贴板一键粘贴与本地 JSON 文件选择；两端支持配置备份与还原 |
-| 推送到电视（局域网） | **推送安装包**：同一 Wi-Fi 下，电视打开「手机扫码配置」保持局域网服务在线，手机端「推送 APK 到电视」可把任意 APK 直传电视。NovaBox TV 版更新包会校验类型、签名与版本；其他 APK 同样可推送，仅校验安装包格式、minSdk 与降级，电视端确认弹窗会显示应用名、包名与版本后再安装。**推送配置**：扫码或网页表单把订阅源推到电视 |
-| 多端网络同步 | 两端互通 `marco-movie-sync` v2 协议：支持用户自配 WebDAV（坚果云 / NAS / Alist / Nextcloud 等）自动云同步，以及同一局域网内的点对点双向互传，合并观看历史、收藏与可选的订阅源配置；隐私空间与网盘 / Emby 登录凭据隔离保存 |
-| 网盘与 Emby | 支持 Emby、Alist、网盘账号扫码授权与本地回环分片代理播放；账号与凭据仅保存在本机，不内置任何账号 |
-| 投屏与遥控 | 电视端内置 DLNA / UPnP 渲染器接收手机投屏，并提供扫码网页遥控 / 搜索输入 |
-| 软件更新 | 设置内检查更新：镜像线路与 GitHub 直连可切换（均指向本仓库 Releases），下载后核对 SHA-256 与签名，更新清单发布于本仓库 `updates/` |
-| 个性化 | 极光氛围背景、分级转场动效、自定义壁纸与界面缩放；按系统「减少动态效果」设置自动停帧 |
-
-全局搜索的范围是**用户已导入的配置**，不是互联网全网搜索。拼音匹配结合本地字词典和已浏览 / 搜索过的标题，首拼存在歧义时可改用完整中文。功能存在不代表任意配置或服务都兼容。
 
 ## 安装与开始使用
 
@@ -74,25 +52,6 @@ NovaBox 是基于上游开源项目 MarcoMovie 二次开发的 Android 播放器
 
 更多使用与构建细节见 [docs/USER_GUIDE.md](docs/USER_GUIDE.md)、[docs/BUILD.md](docs/BUILD.md) 与 [docs/STATUS.md](docs/STATUS.md)。`docs/` 与 `CHANGELOG.md` 中保留了上游项目的历史多平台文档与记录，如与本仓库实际内容不一致，以本 README 与当前仓库目录为准。遇到问题可提交 [Issue](https://github.com/YangG93/novabox/issues)，请勿附带账号、Cookie、私有配置地址、二维码或无权分享的内容。
 
-## 项目结构与开发
-
-```text
-android-tv/             独立原生 Android TV / 盒子工程（armeabi-v7a）、独立测试与依赖清单
-android-mobile/         独立原生 Android 手机 / 平板工程（armeabi-v7a + arm64-v8a）、独立测试与依赖清单
-shared/                 两端共享层（Java 公共代码、CatPaw 运行时、js-host / python-host 脚本宿主、一致性样本）
-updates/                两端独立更新清单（android-tv-ota.json / android-mobile-ota.json）
-scripts/                构建、依赖准备、公开内容检查、README 版本同步
-docs/                   使用、构建、隐私、兼容性与历史版本记录
-```
-
-两端各自独立构建，互不同步：
-
-```powershell
-python -X utf8 scripts/build_android_tv.py      # 输出 dist/NovaBox-<version>-android-tv.apk 及 .sha256
-python -X utf8 scripts/build_android_mobile.py  # 输出 dist/NovaBox-<version>-android-mobile.apk 及 .sha256
-```
-
-当前构建流程基于 Windows、Python 3、JDK 17 与 Android SDK Build Tools；依赖从各模块目录中的 JSON 清单固定版本下载并校验 SHA-256，不下载影视配置或内容。测试位于 `android-tv/tests/` 与 `android-mobile/tests/`（`run_*.py`），详见[构建说明](docs/BUILD.md)。
 
 
 ## 工具与内容声明
