@@ -68,7 +68,7 @@ public final class HikerSources {
     }
 
     /** Builds a single DRPY site for a share-token rule address. */
-    public static JSONObject tokenSite(String ruleUrl) {
+    public static JSONObject tokenSite(String ruleUrl) throws Exception {
         return site(ruleUrl, defaultName(ruleUrl));
     }
 
@@ -94,7 +94,7 @@ public final class HikerSources {
     }
 
     /** Wraps a rule JSON document into a one-site config (local rule content pipeline). */
-    public static JSONObject ruleJsonConfig(String ruleText, String origin) {
+    public static JSONObject ruleJsonConfig(String ruleText, String origin) throws Exception {
         String title = extractRuleTitle(ruleText, origin);
         JSONObject site =
                 site("var rule = " + ruleText.trim() + ";", title)
@@ -103,7 +103,7 @@ public final class HikerSources {
     }
 
     /** Wraps a raw {@code var rule = ...} script into a one-site config. */
-    public static JSONObject ruleScriptConfig(String ruleText) {
+    public static JSONObject ruleScriptConfig(String ruleText) throws Exception {
         JSONObject site = site(ruleText, extractRuleTitle(ruleText, ""));
         return new JSONObject().put("sites", new JSONArray().put(site));
     }
@@ -125,7 +125,7 @@ public final class HikerSources {
      * Converts a rule repository payload into a NovaBox config with one DRPY site per rule.
      * Items with unusable addresses are skipped; conversion never throws on malformed entries.
      */
-    public static JSONObject repoToSites(String text, String origin) throws IOException {
+    public static JSONObject repoToSites(String text, String origin) throws Exception {
         JSONArray items = repoItems(text);
         if (items == null) throw new IOException("不是海阔规则合集");
         JSONArray sites = new JSONArray();
@@ -230,7 +230,7 @@ public final class HikerSources {
         return false;
     }
 
-    private static JSONObject site(String ruleAddress, String name) {
+    private static JSONObject site(String ruleAddress, String name) throws Exception {
         String address = ruleAddress == null ? "" : ruleAddress.trim();
         return new JSONObject()
                 .put("key", "hiker_" + digest(address))
