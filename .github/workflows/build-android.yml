@@ -1,0 +1,152 @@
+# Copyright (C) 2026 Pilipala
+# SPDX-License-Identifier: GPL-3.0-only
+name: Build Android APKs (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Comma-separated editions to build: tv, mobile'
+        required: false
+        default: 'tv,mobile'
+        type: string
+      artifact_only:
+        description: 'Upload APKs as workflow artifacts only (no GitHub Release)'
+        required: false
+        default: true
+        type: boolean
+      release_mode:
+        description: 'Require official release keystore & fingerprint check (MARCOMOVIE_RELEASE=1)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android:
+    name: Build Android ${{ inputs.platforms }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools build-tools;35.0.0 ndk;28.2.13676358'
+
+      - name: Seed pinned build assets (decoder / node runtime caches)
+        run: |
+          set -euo pipefail
+          UP=https://github.com/Pilipala9919/MarcoMovie/releases/download
+          mkdir -p tools/java-dependencies tools/catpaw
+          fetch() { # fetch <tag> <file> <sha256>
+            local tag="$1" file="$2" sha="$3" dest
+            case "$file" in
+              *node*) dest="tools/catpaw/$file" ;;
+              *) dest="tools/java-dependencies/$file" ;;
+            esac
+            if [ -s "$dest" ]; then echo "cache hit: $dest"; else
+              curl --fail --location --retry 3 --output "$dest" "$UP/$tag/$file"
+            fi
+            echo "$sha  $dest" | sha256sum --check -
+          }
+          fetch decoders-1.5.1-armv7-v1 marco-decoders-armv7.zip  2fb8de81059a09a5d8117c32b5c3c2df3bea50759dd5aa18ba2fa7d8a0743afc
+          fetch decoders-1.5.1-arm64-v1 marco-decoders-arm64.zip  1cafb9321285790f295ccbf2e33ed9a4f8039056517bb12fd1c9aa387d06b6ca
+          fetch decoders-1.5.1-armv7-v1 marco-decoder-sources.tar.xz b77e7958fa98a930a324517c9a93fdff04a328ebaedb1c288972f3e468d17dca
+          fetch android-node-v18.20.4-api23-16kb-r1 marco-node-android.zip e259f5ad4f31291ee5207bd7f90f9cb7e7519e4b31fac34ea6c31d55dabf69cc
+
+      - name: Stage signing keystore from secret (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "NOTE: ANDROID_RELEASE_KEYSTORE_B64 not set; builds use an auto-generated development key."
+            exit 0
+          fi
+          KEY_FILE="$RUNNER_TEMP/novabox-signing.p12"
+          python3 - <<'PY'
+          import base64, os
+          from pathlib import Path
+          raw = base64.b64decode("".join(os.environ["KEYSTORE_B64"].split()), validate=True)
+          out = Path(os.environ["RUNNER_TEMP"]) / "novabox-signing.p12"
+          out.write_bytes(raw)
+          os.chmod(out, 0o600)
+          print(f"Staged signing keystore ({len(raw)} bytes) outside workspace.")
+          PY
+          test -s "$KEY_FILE"
+          echo "MARCOMOVIE_SIGNING_KEY=$KEY_FILE" >> "$GITHUB_ENV"
+
+      - name: Build Android editions
+        env:
+          PLATFORMS_INPUT: ${{ inputs.platforms }}
+          ARTIFACT_ONLY: ${{ inputs.artifact_only }}
+          RELEASE_MODE: ${{ inputs.release_mode }}
+          MARCOMOVIE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD || 'android' }}
+          MARCOMOVIE_EXPECTED_SIGNER_SHA256: ${{ secrets.ANDROID_EXPECTED_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          export MARCOMOVIE_BUILD_TOOLS="$BUILD_TOOLS"
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          if [ "$RELEASE_MODE" = "true" ]; then
+            test -n "${MARCOMOVIE_SIGNING_KEY:-}" || { echo "release_mode requires ANDROID_RELEASE_KEYSTORE_B64" >&2; exit 1; }
+            export MARCOMOVIE_RELEASE=1
+          fi
+          IFS=',' read -ra PLAT <<< "$PLATFORMS_INPUT"
+          for p in "${PLAT[@]}"; do
+            p=$(echo "$p" | xargs)
+            case "$p" in
+              tv)     echo ">> Building android-tv";    python3 -u scripts/build_android_tv.py ;;
+              mobile) echo ">> Building android-mobile"; python3 -u scripts/build_android_mobile.py ;;
+              *) echo "Skip unknown platform: $p" ;;
+            esac
+          done
+          ls -la dist/
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: novabox-android-${{ github.run_number }}
+          path: |
+            dist/*.apk
+            dist/*.apk.sha256
+            android-tv/build/build-validation.json
+            android-mobile/build/build-validation.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release (artifact_only=false)
+        if: ${{ inputs.artifact_only == false }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c "import json;print(json.load(open('android-tv/edition-versions.json'))['android-tv']['versionName'])")
+          TAG="v$VERSION"
+          NOTES="docs/releases/$TAG.md"
+          ARGS=()
+          if [ -f "$NOTES" ]; then ARGS+=(--notes-file "$NOTES"); else
+            printf 'NovaBox %s\n\n- 安装包请核对 SHA-256 校验值。\n' "$VERSION" > "$RUNNER_TEMP/notes.md"
+            ARGS+=(--notes-file "$RUNNER_TEMP/notes.md")
+          fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NovaBox $VERSION" "${ARGS[@]}"
+          gh release upload "$TAG" dist/*.apk dist/*.apk.sha256 --clobber
