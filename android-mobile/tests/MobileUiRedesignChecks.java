@@ -67,6 +67,18 @@ public final class MobileUiRedesignChecks {
                         && !MobileTheme.isDarkForConfig(0, MobileTheme.MODE_SYSTEM),
                 "Pillar 1: MODE_SYSTEM masks UI_MODE_NIGHT_MASK cleanly with other config bits");
         check(
+                MobileTheme.mergeSystemNight(uiNightNo, uiNightYes) == uiNightYes
+                        && MobileTheme.mergeSystemNight(uiNightYes, uiNightNo) == uiNightNo
+                        && MobileTheme.mergeSystemNight(uiNightNo | 0x01, uiNightYes | 0x04)
+                                == (uiNightYes | 0x01)
+                        && MobileTheme.isDarkForConfig(
+                                MobileTheme.mergeSystemNight(uiNightNo, uiNightYes),
+                                MobileTheme.MODE_SYSTEM)
+                        && !MobileTheme.isDarkForConfig(
+                                MobileTheme.mergeSystemNight(uiNightYes, uiNightNo),
+                                MobileTheme.MODE_SYSTEM),
+                "Pillar 1: mergeSystemNight refreshes only night bits of attached config snapshot");
+        check(
                 !MobileTheme.isDarkForConfig(uiNightYes, MobileTheme.MODE_LIGHT)
                         && !MobileTheme.isDarkForConfig(uiNightNo, MobileTheme.MODE_LIGHT),
                 "Pillar 1: MODE_LIGHT forces light regardless of system uiMode");

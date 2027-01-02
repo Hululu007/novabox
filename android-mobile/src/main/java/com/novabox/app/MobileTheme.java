@@ -132,6 +132,15 @@ final class MobileTheme {
         return (uiMode & UI_MODE_NIGHT_MASK_CONST) == UI_MODE_NIGHT_YES_CONST;
     }
 
+    /**
+     * Pure-JVM helper: replace only the night bits of an attached configuration snapshot with
+     * the bits reported by the latest system configuration, preserving other override fields.
+     */
+    static int mergeSystemNight(int attachedUiMode, int systemUiMode) {
+        return (attachedUiMode & ~UI_MODE_NIGHT_MASK_CONST)
+                | (systemUiMode & UI_MODE_NIGHT_MASK_CONST);
+    }
+
     static boolean isDark(Context ctx, int mode) {
         if (mode == MODE_LIGHT) return false;
         if (mode == MODE_DARK) return true;

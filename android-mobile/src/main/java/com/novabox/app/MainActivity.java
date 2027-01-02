@@ -644,6 +644,7 @@ public final class MainActivity extends Activity {
     private android.content.SharedPreferences cachedMobilePrefs;
     private android.content.SharedPreferences cachedSecretsPrefs;
     private int lastUiModeNight = -1;
+    private android.content.res.Configuration attachedBaseConfig;
     int pendingSettingsScrollY = -1;
 
     android.content.SharedPreferences mobilePrefs() {
@@ -1700,6 +1701,7 @@ public final class MainActivity extends Activity {
             layout.screenHeightDp = Math.round(screen.heightPixels / density);
         }
         layout.smallestScreenWidthDp = Math.min(layout.screenWidthDp, layout.screenHeightDp);
+        attachedBaseConfig = layout;
         super.attachBaseContext(base.createConfigurationContext(layout));
     }
 
@@ -2152,9 +2154,24 @@ public final class MainActivity extends Activity {
         }
     }
 
+    @SuppressWarnings("deprecation")
+    private void syncAttachedBaseNightMode(android.content.res.Configuration newConfig) {
+        if (newConfig == null || attachedBaseConfig == null) return;
+        int merged = MobileTheme.mergeSystemNight(attachedBaseConfig.uiMode, newConfig.uiMode);
+        if (merged == attachedBaseConfig.uiMode) return;
+        attachedBaseConfig.uiMode = merged;
+        android.content.res.Resources res = getResources();
+        if (res == null) return;
+        try {
+            res.updateConfiguration(attachedBaseConfig, res.getDisplayMetrics());
+        } catch (Throwable ignored) {
+        }
+    }
+
     @Override
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        syncAttachedBaseNightMode(newConfig);
         if (isInPipModeSafe()) {
             return;
         }
