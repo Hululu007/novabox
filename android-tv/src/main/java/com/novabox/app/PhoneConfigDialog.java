@@ -23,6 +23,16 @@ final class PhoneConfigDialog {
     boolean finished;
     final Runnable expiry = this::expire;
 
+    /**
+     * Number of pushes already applied in this pairing session.
+     *
+     * <p>The sender may push several sources one after another. From the second push on the new
+     * source is appended to what the session already installed, so a later push never silently
+     * replaces the sources that arrived before it.
+     */
+    final java.util.concurrent.atomic.AtomicInteger sessionPushes =
+            new java.util.concurrent.atomic.AtomicInteger();
+
     void expire() {
         if (dialog != null && dialog.isShowing()) {
             dialog.dismiss();
@@ -99,6 +109,32 @@ final class PhoneConfigDialog {
         return frame;
     }
 
+    /** Summarize the imported source names so the TV screen confirms what was received. */
+    private static String describeImportedSources(List<SubscriptionManager.ImportSpec> specs) {
+        if (specs == null || specs.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        for (SubscriptionManager.ImportSpec spec : specs) {
+            if (spec.name == null || spec.name.isEmpty()) continue;
+            if (sb.length() > 0) sb.append("、");
+            sb.append(spec.name);
+            if (sb.length() > 40) {
+                sb.append("…");
+                break;
+            }
+        }
+        return sb.length() == 0 ? "" : "：" + sb;
+    }
+
+    /** Turn an import failure into a short reason the TV screen can show. */
+    private static String describeImportError(Exception error) {
+        if (error == null) return "未知原因";
+        String message = error.getMessage();
+        if (message == null || message.trim().isEmpty()) {
+            return error.getClass().getSimpleName();
+        }
+        return message;
+    }
+
     private void importPhoneFile(String text) throws Exception {
         String json = text.trim();
         if (json.startsWith("\ufeff")) json = json.substring(1).trim();
@@ -126,6 +162,63 @@ final class PhoneConfigDialog {
         if (failure.get() != null) throw failure.get();
     }
 
+    /**
+     * Import a 海阔 payload that arrived through the LAN push channel.
+     *
+     * <p>The payload is not an address: it is a share token, a native rule token, a 云剪贴板 path,
+     * a native rule document, or a rule repository. {@link com.pilipala.hiker.HikerSources} converts
+     * it into DRPY sites, which the TV already runs through the CatPaw DRPY pipeline.
+     */
+    private void importHikerPayload(SubscriptionManager.ImportSpec spec, boolean appendMerge)
+            throws Exception {
+        String payload = spec.url;
+        a.ui.post(() -> a.toast("正在导入海阔源…"));
+        String origin = com.pilipala.hiker.HikerSources.payloadOrigin(payload);
+        String configJson = com.pilipala.hiker.HikerSources.hikerPayloadToConfig(payload);
+        Cms.Config config = Cms.parseConfig(configJson, origin);
+        if (config.sites.isEmpty()) throw new java.io.IOException("海阔源没有解析出可用线路");
+        // From the second push on, keep what the session already installed.
+        boolean appendToExisting = appendMerge || sessionPushes.get() > 0;
+        Cms.Config finalConfig = config;
+        String finalOrigin = origin;
+        CountDownLatch applied = new CountDownLatch(1);
+        AtomicReference<Exception> failure = new AtomicReference<>();
+        a.ui.post(
+                () -> {
+                    try {
+                        if (server.closed || a.isFinishing() || a.phoneConfig != this)
+                            throw new java.io.IOException("Session closed");
+                        if (appendToExisting) {
+                            // Append the 海阔 source to the sources the TV already shows.
+                            SubscriptionManager.MergedResult merged =
+                                    SourceController.mergeHikerWithExisting(
+                                            a, finalConfig, finalOrigin);
+                            a.saveConfig(merged.config, merged.origin);
+                            a.toast(
+                                    "已导入海阔源并自动分组（共 "
+                                            + merged.config.sites.size()
+                                            + " 条线路）");
+                        } else {
+                            a.saveConfig(finalConfig, finalOrigin);
+                            a.toast(
+                                    "已导入海阔源（共 "
+                                            + finalConfig.sites.size()
+                                            + " 条线路）");
+                        }
+                        sessionPushes.incrementAndGet();
+                        finished = true;
+                        if (dialog != null) dialog.dismiss();
+                    } catch (Exception e) {
+                        failure.set(e);
+                        a.toast("海阔源导入失败：" + describeImportError(e));
+                    } finally {
+                        applied.countDown();
+                    }
+                });
+        if (!applied.await(20, TimeUnit.SECONDS)) throw new java.io.IOException("Apply timeout");
+        if (failure.get() != null) throw failure.get();
+    }
+
     void show() {
         if (!a.isTvDevice()) {
             MobileShell.showMobileImportDialog(a);
@@ -139,6 +232,15 @@ final class PhoneConfigDialog {
                                     (address, appendMerge) -> {
                                         List<SubscriptionManager.ImportSpec> specs =
                                                 SubscriptionManager.parseImportSpecsStrict(address);
+                                        // A 海阔 payload is imported as-is; it is not an address.
+                                        if (specs.size() == 1 && specs.get(0).hiker) {
+                                            importHikerPayload(specs.get(0), appendMerge);
+                                            return;
+                                        }
+                                        // From the second push on, keep what the session already
+                                        // installed: a later source must not replace an earlier one.
+                                        boolean appendToExisting =
+                                                appendMerge || sessionPushes.get() > 0;
                                         boolean useTvMultiSource =
                                                 a.isTvDevice()
                                                         && !a.privateMode
@@ -146,9 +248,10 @@ final class PhoneConfigDialog {
                                                         && a.multiSourceStore.readState()
                                                                 .initialized;
                                         if (specs.size() == 1
-                                                && !appendMerge
+                                                && !appendToExisting
                                                 && !useTvMultiSource) {
                                             String onlyUrl = specs.get(0).url;
+                                            a.ui.post(() -> a.toast("正在导入片源…"));
                                             Cms.Config config =
                                                     Cms.parseConfig(
                                                             SourceController.fetchImport(
@@ -169,10 +272,16 @@ final class PhoneConfigDialog {
                                                                     config,
                                                                     SourceController.importOrigin(
                                                                             onlyUrl));
+                                                            a.toast(
+                                                                    "已切换为新片源（共 "
+                                                                            + config.sites.size()
+                                                                            + " 条线路）");
+                                                            sessionPushes.incrementAndGet();
                                                             finished = true;
                                                             if (dialog != null) dialog.dismiss();
                                                         } catch (Exception e) {
                                                             failure.set(e);
+                                                            a.toast("导入失败：" + describeImportError(e));
                                                         } finally {
                                                             applied.countDown();
                                                         }
@@ -182,9 +291,10 @@ final class PhoneConfigDialog {
                                             if (failure.get() != null) throw failure.get();
                                             return;
                                         }
+                                        a.ui.post(() -> a.toast("正在导入片源…"));
                                         SubscriptionManager.MergedResult merged =
                                                 SourceController.fetchAndMergeImportSpecs(
-                                                        a, specs, appendMerge);
+                                                        a, specs, appendToExisting);
                                         CountDownLatch applied = new CountDownLatch(1);
                                         AtomicReference<Exception> failure =
                                                 new AtomicReference<>();
@@ -197,24 +307,34 @@ final class PhoneConfigDialog {
                                                             throw new java.io.IOException(
                                                                     "Session closed");
                                                         a.saveConfig(merged.config, merged.origin);
+                                                        String imported =
+                                                                describeImportedSources(specs);
                                                         a.toast(
-                                                                appendMerge
+                                                                appendToExisting
                                                                         ? ("已导入 "
                                                                                 + merged.sourceCount
-                                                                                + " 个源并自动分组（共 "
+                                                                                + " 个源"
+                                                                                + imported
+                                                                                + "，并自动分组（共 "
                                                                                 + merged.config
                                                                                         .sites
                                                                                         .size()
                                                                                 + " 条线路）")
-                                                                        : ("已切换为新片源（共 "
+                                                                        : ("已切换为新片源"
+                                                                                + imported
+                                                                                + "（共 "
                                                                                 + merged.config
                                                                                         .sites
                                                                                         .size()
                                                                                 + " 条线路，旧源已保留在管理订阅源）"));
+                                                        sessionPushes.incrementAndGet();
                                                         finished = true;
                                                         if (dialog != null) dialog.dismiss();
                                                     } catch (Exception e) {
                                                         failure.set(e);
+                                                        a.toast(
+                                                                "导入失败："
+                                                                        + describeImportError(e));
                                                     } finally {
                                                         applied.countDown();
                                                     }

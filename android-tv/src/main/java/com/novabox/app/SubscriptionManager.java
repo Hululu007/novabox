@@ -58,9 +58,17 @@ final class SubscriptionManager {
         final String name;
         final String url;
 
+        /** True when {@link #url} carries a 海阔 payload instead of a plain configuration address. */
+        final boolean hiker;
+
         ImportSpec(String name, String url) {
+            this(name, url, false);
+        }
+
+        ImportSpec(String name, String url, boolean hiker) {
             this.name = name == null ? "" : name.trim();
             this.url = url == null ? "" : url.trim();
+            this.hiker = hiker;
         }
     }
 
@@ -156,6 +164,10 @@ final class SubscriptionManager {
      * Parses a single URL or multi-line batch of URLs (optionally prefixed with {@code 分组名,URL} /
      * {@code 分组名|URL} / {@code 分组名 URL}). Throws {@link IOException} if any non-empty line is
      * malformed or uses a non-HTTP(S) scheme.
+     *
+     * <p>A line carrying a 海阔 payload (share token, native rule token, 云剪贴板 path, native rule
+     * document, or rule repository) is kept as a {@link ImportSpec} whose {@code url} holds the
+     * payload text, so 海阔 sources can travel through the same push pipeline as plain addresses.
      */
     static List<ImportSpec> parseImportSpecsStrict(String rawInput) throws IOException {
         if (rawInput == null) throw new IOException("请输入有效的 HTTP 或 HTTPS 配置地址");
@@ -170,6 +182,16 @@ final class SubscriptionManager {
         for (String rawLine : rawLines) {
             String line = rawLine == null ? "" : rawLine.trim();
             if (line.isEmpty()) continue;
+            // A 海阔 payload is not an address: it carries its own rule and is imported as-is.
+            if (com.pilipala.hiker.HikerSources.isHikerPayload(line)) {
+                if (seenUrls.add(line)) {
+                    if (out.size() >= MAX_BATCH_SOURCES) {
+                        throw new IOException("单次最多同时导入 " + MAX_BATCH_SOURCES + " 个订阅源");
+                    }
+                    out.add(new ImportSpec("", line, true));
+                }
+                continue;
+            }
             // Support semicolon-separated URLs on a single line (without breaking ;md5; or queries)
             List<String> segments = splitInlineUrls(line);
             for (String segment : segments) {
@@ -203,6 +225,9 @@ final class SubscriptionManager {
     /**
      * Validates single- or multi-line address payloads received by {@link ConfigTransferServer}.
      * Rejects non-HTTP(S) schemes, control characters, malformed lines, or oversized inputs.
+     *
+     * <p>A 海阔 payload is passed through unchanged: prefixing it with a group name would break the
+     * share-token and 云剪贴板 syntax needed to recognise it.
      */
     static String validateTransferAddressInput(String rawInput) throws IOException {
         List<ImportSpec> specs = parseImportSpecsStrict(rawInput);
@@ -215,6 +240,10 @@ final class SubscriptionManager {
         for (int i = 0; i < specs.size(); i++) {
             ImportSpec spec = specs.get(i);
             if (i > 0) sb.append('\n');
+            if (spec.hiker) {
+                sb.append(spec.url);
+                continue;
+            }
             if (!spec.name.isEmpty()) {
                 sb.append(spec.name).append(',');
             }

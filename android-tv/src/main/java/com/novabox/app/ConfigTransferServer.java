@@ -6,6 +6,7 @@ import java.security.SecureRandom;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /** Short-lived, token-scoped LAN configuration and sync receiver; separate from playback proxy. */
 final class ConfigTransferServer implements Closeable {
@@ -61,6 +62,19 @@ final class ConfigTransferServer implements Closeable {
     volatile BindHandler bindHandler;
     volatile boolean closed;
     final AtomicBoolean importing = new AtomicBoolean(), applied = new AtomicBoolean();
+
+    /**
+     * Number of successful address imports served by this session.
+     *
+     * <p>The pairing window is a live console rather than a one-shot drop: the sender may push a
+     * second source right after the first one lands. Each successful import is counted so the
+     * session can still be capped, while {@link #applied} only tracks whether anything was
+     * imported at all.
+     */
+    final AtomicInteger importCount = new AtomicInteger();
+
+    /** Upper bound on successful imports per pairing window (anti-abuse, not a UX limit). */
+    static final int MAX_SESSION_IMPORTS = 64;
     final ThreadPoolExecutor requests =
             new ThreadPoolExecutor(
                     0,
@@ -304,6 +318,7 @@ final class ConfigTransferServer implements Closeable {
             String address = "";
             boolean appendMerge = false;
             if (!file) {
+                // Split on the first '=' of each pair only; a 海阔 payload may itself contain '&'.
                 for (String pair : new String(body, "UTF-8").split("&")) {
                     String[] p = pair.split("=", 2);
                     String field = URLDecoder.decode(p[0], "UTF-8");
@@ -324,8 +339,8 @@ final class ConfigTransferServer implements Closeable {
                     return;
                 }
             }
-            if (applied.get()) {
-                reply(out, 409, "text/html", page("电视已完成导入，请关闭此页面"));
+            if (applied.get() && importCount.get() >= MAX_SESSION_IMPORTS) {
+                reply(out, 409, "text/html", page("本次推送次数已达上限，请重新打开扫码配置"));
                 return;
             }
             if (!importing.compareAndSet(false, true)) {
@@ -333,14 +348,15 @@ final class ConfigTransferServer implements Closeable {
                 return;
             }
             try {
-                if (applied.get()) {
-                    reply(out, 409, "text/html", page("电视已完成导入，请关闭此页面"));
+                if (applied.get() && importCount.get() >= MAX_SESSION_IMPORTS) {
+                    reply(out, 409, "text/html", page("本次推送次数已达上限，请重新打开扫码配置"));
                     return;
                 }
                 if (expired()) throw new IOException();
                 if (file) fileImporter.apply(new String(body, "UTF-8"));
                 else importer.apply(address, appendMerge);
                 applied.set(true);
+                importCount.incrementAndGet();
                 reply(out, 200, "text/html", page("配置已导入电视，可以关闭此页面"));
             } catch (Exception error) {
                 reply(out, 400, "text/html", page("导入未完成，请检查配置地址与电视网络后重试"));
@@ -369,14 +385,18 @@ final class ConfigTransferServer implements Closeable {
             reply(out, 400, "text/plain", "请选择文件");
             return;
         }
-        if (applied.get() || !importing.compareAndSet(false, true)) {
+        if (applied.get() && importCount.get() >= MAX_SESSION_IMPORTS) {
+            reply(out, 409, "text/plain", "本次扫码已结束");
+            return;
+        }
+        if (!importing.compareAndSet(false, true)) {
             reply(out, 409, "text/plain", "本次扫码已导入或正在导入文件");
             return;
         }
         int good = 0, total = 0;
         StringBuilder details = new StringBuilder();
         try {
-            if (applied.get() || expired()) {
+            if ((applied.get() && importCount.get() >= MAX_SESSION_IMPORTS) || expired()) {
                 reply(out, 409, "text/plain", "本次扫码已结束");
                 return;
             }
@@ -588,7 +608,7 @@ final class ConfigTransferServer implements Closeable {
     }
 
     String page(String note) {
-        return "<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>NovaBox 配置</title><style>body{margin:0;background:#101013;color:#f5f5f7;font:17px system-ui;padding:28px}main{max-width:520px;margin:8vh auto}h1{font-size:30px}p{line-height:1.7;color:#bfbfc7}textarea,button{box-sizing:border-box;width:100%;border:0;border-radius:18px;padding:16px;font:inherit;margin:10px 0}textarea{background:#292930;color:white;min-height:124px;resize:vertical}button{background:#f5f5f7;color:#101013;font-weight:600}label.opt{display:flex;align-items:center;gap:10px;color:#d8e8ff;font-size:15px;margin:6px 2px 12px}label.opt input{width:20px;height:20px}.note{color:#d8e8ff}</style><main><h1>NovaBox</h1><p>粘贴 1 个或多个自行获取的配置地址到下方（每行一个，可选「分组名,网址」格式），多源导入将自动按源分组。</p><p class=note>"
+        return "<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>NovaBox 配置</title><style>body{margin:0;background:#101013;color:#f5f5f7;font:17px system-ui;padding:28px}main{max-width:520px;margin:8vh auto}h1{font-size:30px}p{line-height:1.7;color:#bfbfc7}textarea,button{box-sizing:border-box;width:100%;border:0;border-radius:18px;padding:16px;font:inherit;margin:10px 0}textarea{background:#292930;color:white;min-height:124px;resize:vertical}button{background:#f5f5f7;color:#101013;font-weight:600}label.opt{display:flex;align-items:center;gap:10px;color:#d8e8ff;font-size:15px;margin:6px 2px 12px}label.opt input{width:20px;height:20px}.note{color:#d8e8ff}</style><main><h1>NovaBox</h1><p>粘贴 1 个或多个自行获取的配置地址到下方（每行一个，可选「分组名,网址」格式），多源导入将自动按源分组。</p><p>可反复提交：每次推送都会追加到电视已有片源，不会覆盖之前的源。</p><p class=note>"
                 + note
                 + "</p><form method=post accept-charset=UTF-8><textarea name=address required maxlength=16384 autocomplete=off autocapitalize=off spellcheck=false placeholder='粘贴配置地址，支持多行导入多个源，如：&#10;源A,https://source-a.example/a.json&#10;源B,https://source-b.example/b.json'></textarea><label class=opt><input type=checkbox name=merge value=1>追加到电视已有片源并按源自动分组</label><button>导入到电视</button></form><label>选择本地配置、ZIP 包或 PY 脚本，可多选（每个最大 28 MB）<input type=file id=cfg multiple accept='.zip,.py,.json,.js,.mjs,.txt,.m3u,.m3u8'></label><button type=button id=send>追加所选文件</button><pre id=result role=status style='white-space:pre-wrap'></pre>"
                 + "<script src='"

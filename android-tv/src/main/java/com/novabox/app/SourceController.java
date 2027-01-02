@@ -2759,6 +2759,41 @@ final class SourceController {
     }
 
     /**
+     * Appends an already-resolved source (for example a 海阔 payload) to the sources the TV is
+     * currently showing, keeping every earlier source and grouping the result by origin.
+     *
+     * <p>The incoming config is merged with the active configuration, so pushing a second source
+     * never removes the one that arrived first.
+     */
+    static SubscriptionManager.MergedResult mergeHikerWithExisting(
+            MainActivity a, Cms.Config incoming, String origin) throws Exception {
+        if (incoming == null || incoming.sites.isEmpty()) {
+            throw new IOException("海阔源没有解析出可用线路");
+        }
+        List<SubscriptionManager.SourceBundle> bundles = new ArrayList<SubscriptionManager.SourceBundle>();
+        long now = System.currentTimeMillis();
+        // Keep whatever the TV already shows, so the new source is appended rather than replacing.
+        if (a != null && a.config != null && a.config.raw != null && !a.config.raw.trim().isEmpty()) {
+            String existingName =
+                    a.config.sites.isEmpty() ? "已有片源" : a.config.sites.get(0).name;
+            bundles.add(
+                    new SubscriptionManager.SourceBundle(
+                            existingName, a.configOrigin, a.config.raw, now));
+        }
+        bundles.add(
+                new SubscriptionManager.SourceBundle(
+                        incoming.sites.isEmpty() ? "海阔源" : incoming.sites.get(0).name,
+                        origin == null ? "" : origin,
+                        incoming.raw == null ? "" : incoming.raw,
+                        now));
+        SubscriptionManager.MergedResult merged = SubscriptionManager.mergeSources(bundles);
+        if (merged == null || merged.config == null) {
+            throw new IOException("海阔源合并失败");
+        }
+        return merged;
+    }
+
+    /**
      * Merges user-selected saved subscriptions from {@link ConfigLibrary} into auto-grouped tabs.
      */
     static void mergeSavedSubscriptions(
