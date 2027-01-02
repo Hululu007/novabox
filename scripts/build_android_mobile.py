@@ -18,9 +18,11 @@ from android_build_common import (
     ROOT,
     SDK,
     exe,
+    resolve_expected_signer,
     resolve_key_alias,
     resolve_signing_key,
     run,
+    signing_label,
 )
 from android_package_names import compatibility_alias, package_name
 from build_catpaw_android import assets_for_package, build as build_catpaw, toolchain
@@ -475,10 +477,7 @@ def main():
         '--ks', key, '--ks-key-alias', resolve_key_alias(key), '--ks-pass', 'env:MARCOMOVIE_KEY_PASSWORD',
         '--out', mobile_apk, BUILD / 'aligned-mobile.apk',
     )
-    expected_signer = os.environ.get(
-        'MARCOMOVIE_EXPECTED_SIGNER_SHA256',
-        RELEASE_SIGNER_SHA256 if os.environ.get('MARCOMOVIE_RELEASE', '') == '1' else '',
-    ).strip().lower()
+    expected_signer = resolve_expected_signer()
 
     verify_mobile_python_apk(mobile_apk)
     badging = run(exe(SDK, 'aapt'), 'dump', 'badging', mobile_apk, capture=True)
@@ -524,7 +523,7 @@ def main():
         'target_sdk': 28,
         'device_install_tested': False,
         'device_playback_tested': False,
-        'signing': 'release-verified signing key' if expected_signer else 'independent local development key; not a store release',
+        'signing': signing_label(expected_signer),
     }
     (BUILD / 'build-validation.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result, indent=2))

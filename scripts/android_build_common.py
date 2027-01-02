@@ -17,6 +17,34 @@ ENV.setdefault('MARCOMOVIE_KEY_PASSWORD', 'android')
 RELEASE_SIGNER_SHA256 = '2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de'
 
 
+def resolve_expected_signer() -> str:
+    """Resolve the signer certificate SHA-256 that a build must match.
+
+    An explicit MARCOMOVIE_EXPECTED_SIGNER_SHA256 always wins. Release builds
+    require the official upstream fingerprint, unless the build explicitly opts
+    into a project-owned long-term key (MARCOMOVIE_ALLOW_PROJECT_SIGNER=1), in
+    which case the key's own certificate is accepted and recorded instead.
+    """
+    explicit = os.environ.get('MARCOMOVIE_EXPECTED_SIGNER_SHA256', '').strip().lower()
+    if explicit:
+        return explicit
+    if os.environ.get('MARCOMOVIE_RELEASE', '') == '1':
+        if os.environ.get('MARCOMOVIE_ALLOW_PROJECT_SIGNER', '') == '1':
+            return ''
+        return RELEASE_SIGNER_SHA256
+    return ''
+
+
+def signing_label(expected_signer: str = '') -> str:
+    """Human-readable signing provenance for the build report."""
+    if expected_signer:
+        return 'release-verified official signing key'
+    if os.environ.get('MARCOMOVIE_RELEASE', '') == '1':
+        return 'project-owned release signing key (official fingerprint not enforced)'
+    return 'independent local development key; not a store release'
+
+
+
 def exe(parent, name):
     return Path(parent) / (name + ('.exe' if os.name == 'nt' else ''))
 

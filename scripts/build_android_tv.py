@@ -17,9 +17,11 @@ from android_build_common import (
     ROOT,
     SDK,
     exe,
+    resolve_expected_signer,
     resolve_key_alias,
     resolve_signing_key,
     run,
+    signing_label,
 )
 from prepare_android_tv_platform import prepare as tv_compile_sdk
 from android_package_names import compatibility_alias, package_name
@@ -258,10 +260,7 @@ def main():
     signature = run(exe(JDK / 'bin', 'java'), '-jar', SDK / 'lib/apksigner.jar', 'verify', '--verbose', '--print-certs', apk, capture=True)
     cert_match = re.search(r'certificate SHA-256 digest:\s*([0-9a-fA-F]{64})', signature)
     signer_sha256 = cert_match.group(1).lower() if cert_match else ''
-    expected_signer = os.environ.get(
-        'MARCOMOVIE_EXPECTED_SIGNER_SHA256',
-        RELEASE_SIGNER_SHA256 if os.environ.get('MARCOMOVIE_RELEASE', '') == '1' else '',
-    ).strip().lower()
+    expected_signer = resolve_expected_signer()
     if expected_signer and signer_sha256 != expected_signer:
         raise RuntimeError(f'APK signer certificate mismatch: got {signer_sha256}, expected {expected_signer}')
 
@@ -301,7 +300,7 @@ def main():
         'target_sdk': 28,
         'device_install_tested': False,
         'device_playback_tested': False,
-        'signing': 'release-verified signing key' if expected_signer else 'independent local development key; not a store release',
+        'signing': signing_label(expected_signer),
     }
     (BUILD / 'build-validation.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result, indent=2))
