@@ -118,6 +118,16 @@ jobs:
           ls flutter | head -20
           du -sh flutter
 
+      - name: Apply NovaBox HarmonyOS overlay (Hiker native rule host)
+        run: |
+          set -euo pipefail
+          git apply --whitespace=nowarn harmonyos/patches/catpaw_embedded_engine.patch
+          mkdir -p flutter/lib/core
+          cp harmonyos/overlay/lib/core/*.dart flutter/lib/core/
+          echo "--- overlay applied ---"
+          grep -n "novabox_hiker" flutter/lib/core/catpaw_embedded_engine.dart
+          ls -la flutter/lib/core/novabox_hiker_host.dart
+
       - name: Prepare HarmonyOS Stage-model runner & build Universal HAP
         working-directory: flutter
         run: |

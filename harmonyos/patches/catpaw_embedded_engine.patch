@@ -1,0 +1,43 @@
+--- a/flutter/lib/core/catpaw_embedded_engine.dart
++++ b/flutter/lib/core/catpaw_embedded_engine.dart
+@@ -10,6 +10,7 @@
+ import 'package:quickjs_engine/quickjs_engine.dart';
+ 
+ import 'catpaw_crypto.dart';
++import 'novabox_hiker_host.dart' as novabox_hiker;
+ 
+ /// In-process Dart + QuickJS-NG implementation of the CatPaw/DRPY/Guard
+ /// loopback host protocol (`shared/catpaw/host.cjs`).
+@@ -2492,6 +2493,16 @@
+       return _bridgeCall(() => _handleLocal(action, namespace, key, valueText));
+     });
+ 
++    // NovaBox: backs the Hiker `java.security.MessageDigest` stand-in.
++    _bindGlobalFunction(_runtime, '__hikerDigest', (
++      String algorithm,
++      String dataB64,
++    ) {
++      return _bridgeCall(
++        () => novabox_hiker.hikerDigestBytes(algorithm, dataB64),
++      );
++    });
++
+     _bindGlobalFunction(_runtime, '__join', (String base, String part) {
+       return _bridgeCall(() {
+         final effectiveBase = base.isNotEmpty
+@@ -2837,6 +2848,15 @@
+ 
+     final core = File('$rootPath/drpy-core.js').readAsStringSync();
+     _evalChecked(core, 'drpy-core.js');
++
++    // NovaBox: the HikerView native rule host is plain JavaScript and shares this
++    // QuickJS context with the core, so it only has to be evaluated next to it.
++    // The core's pre() hook then calls rule._install() during __drpy.init().
++    final hiker = File('$rootPath/drpy-hiker-runtime.js');
++    if (hiker.existsSync()) {
++      _evalChecked(hiker.readAsStringSync(), 'drpy-hiker-runtime.js');
++      _evalChecked(novabox_hiker.hikerHostBridgeJs, 'drpy-hiker-host.js');
++    }
+   }
+ 
+   _DrpyCallResult execute({

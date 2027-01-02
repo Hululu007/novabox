@@ -43,5 +43,7 @@ flutter/packages/python_source_runtime/ios/Frameworks/
 native-work/
 native-output/
 decoder-fixtures/
-/harmonyos/
+/harmonyos/build/
+/harmonyos/.dart_tool/
+/harmonyos/flutter/
 /ios/宣传片/
