@@ -6,7 +6,7 @@
   </picture>
   <h1>NovaBox</h1>
   <p>面向 Android 电视 / 电视盒子与 Android 手机 / 平板的双端原生播放器。</p>
-  <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 电视：1.1.01 · Android 手机 / 平板：1.1.01 · 各端独立更新</p>
+  <p>· Android 电视：1.1.01 · Android 手机 / 平板：1.1.01 · 各端独立更新</p>
   <p><a href="https://github.com/YangG93/novabox/releases"><strong>下载（GitHub Releases）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/YangG93/novabox">源码与版本记录</a></p>
   <p><strong>本软件完全免费，收费的都是二开冒充，请勿付费。</strong>安装包请从本仓库 <a href="https://github.com/YangG93/novabox/releases">Releases</a> 下载，并核对 SHA-256 校验值。</p>
 </div>
@@ -94,23 +94,6 @@ python -X utf8 scripts/build_android_mobile.py  # 输出 dist/NovaBox-<version>-
 
 当前构建流程基于 Windows、Python 3、JDK 17 与 Android SDK Build Tools；依赖从各模块目录中的 JSON 清单固定版本下载并校验 SHA-256，不下载影视配置或内容。测试位于 `android-tv/tests/` 与 `android-mobile/tests/`（`run_*.py`），详见[构建说明](docs/BUILD.md)。
 
-## 作者与第三方致谢
-
-**NovaBox · Pilipala**  
-GitHub：[@Pilipala9919](https://github.com/Pilipala9919)  
-Copyright © 2026 Pilipala
-
-感谢 AndroidX Media3、OkHttp、Okio、Gson、QuickJS 及其 Java 包装库、ZXing、jsoup、CryptoJS、JSONPath、libtorrent / jlibtorrent、Rime 与 Unicode 等项目。它们保留各自作者署名和许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目的作者署名不替代第三方版权信息。
-
-原创代码、文档和项目品牌素材按 [GNU GPL v3（GPL-3.0-only）](LICENSE) 发布，另有声明的文件除外。修改与分发时请遵守许可证并保留署名；第三方组件继续适用各自许可。详见 [NOTICE](NOTICE)。
-
-## 捐赠支持
-
-NovaBox 完全免费开源，不影响任何功能。感谢你的支持。
-
-| 微信收款码 | 支付宝收款码 |
-| --- | --- |
-| <img src="docs/images/donate-wechat.jpg" width="260" alt="微信捐赠收款码"> | <img src="docs/images/donate-alipay.jpg" width="260" alt="支付宝捐赠收款码"> |
 
 ## 工具与内容声明
 
