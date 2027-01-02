@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "1.2.01",
-  "versionCode": 10201,
+  "versionName": "1.2.02",
+  "versionCode": 10202,
   "minSdk": 23,
   "size": 103490233,
   "sha256": "309d921cdbd09c258bcf95dd54e8486497d3a2c766dc7c8de33d9998d89b627f",
-  "url": "https://github.com/YangG93/novabox/releases/download/v1.2.01/NovaBox-1.2.01-android-mobile.apk",
+  "url": "https://github.com/YangG93/novabox/releases/download/v1.2.02/NovaBox-1.2.02-android-mobile.apk",
   "prerelease": false,
-  "notes": "1.2.01 更新内容\n• 导入源支持海阔视界（hiker）源：口令、规则仓库 JSON、单条规则 JSON 与 base64+gzip 压缩规则均可直接导入\n• 修复「跟随系统」主题在系统切换深浅色后未实时生效的问题\n• 保留「推送 APK 到电视」任意 APK 推送能力"
+  "notes": "1.2.02 更新内容\n• 导入源新增海阔原生规则口令（￥home_rule_v2￥base64://@标题@base64）与海阔云剪贴板分享路径（云6oooole/xxxxxx/…）直接导入\n• 海阔原生规则的分类栅格、搜索与详情取数已适配，导入后可直接浏览与播放\n• 修复海阔接口取数失败：Java 有符号字节导致的编码错误已修正\n• 导入源类型识别新增「海阔规则」分类\n• 保留 1.2.01 的海阔口令、规则仓库 JSON 导入与「推送 APK 到电视」能力"
 }
