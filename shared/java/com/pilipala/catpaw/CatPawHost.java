@@ -113,6 +113,10 @@ public final class CatPawHost {
         if ("drpy_source_unavailable".equals(code)) return "此片源暂时无法访问";
         if ("drpy_source_response".equals(code)) return "此片源返回了无法识别的数据";
         if ("drpy_crypto_invalid".equals(code)) return "此片源的加密响应暂不兼容";
+        if ("drpy_hiker_rule_invalid".equals(code)) return "此海阔规则的格式无法识别";
+        if ("drpy_hiker_page_missing".equals(code)) return "此海阔规则缺少所需的页面模块";
+        if ("drpy_hiker_play_unresolved".equals(code)) return "此海阔规则暂未解析出可播放地址";
+        if ("drpy_hiker_http_failed".equals(code)) return "海阔规则请求的服务器未返回正常数据";
         if ("drpy_authentication_required".equals(code)) return "此片源的访问认证尚未通过";
         if ("drpy_filter_not_supported".equals(code)) return "此片源不支持当前筛选条件";
         if ("drpy_local_module_missing".equals(code)) return "本地规则包缺少依赖文件，请导入完整的规则包";

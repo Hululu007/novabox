@@ -167,7 +167,13 @@ class SourceHttp {
       if(!['GET','POST','HEAD','PUT','PATCH','DELETE','OPTIONS'].includes(method))throw Error('drpy_http_method');
       let body=options.body ?? options.data;
       if(body!=null && typeof body!=='string')body=JSON.stringify(body);
-      let bodyBuffer=body!=null && !['GET','HEAD'].includes(method)?Buffer.from(body,'utf8'):null;
+      // A binary body keeps its exact octets; a text body stays UTF-8.
+      let bodyBuffer=null;
+      if(typeof options.bodyBase64==='string'&&!['GET','HEAD'].includes(method)){
+        bodyBuffer=Buffer.from(options.bodyBase64,'base64');
+      } else if(body!=null && !['GET','HEAD'].includes(method)){
+        bodyBuffer=Buffer.from(body,'utf8');
+      }
       if(bodyBuffer && bodyBuffer.length>MAX_RESULT)throw Error('drpy_http_body_too_large');
       if(bodyBuffer)headers['content-length']=String(bodyBuffer.length);
       const request=async(target,redirects,dohRetried=false)=>{

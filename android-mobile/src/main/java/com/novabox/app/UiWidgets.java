@@ -106,6 +106,12 @@ final class UiWidgets {
         if (raw == null) return null;
         String text = raw.trim();
         if (text.length() < 6 || text.length() > 262144) return null;
+        // A Hiker share token or a 云剪贴板 path carries a rule address rather than a config.
+        if (com.pilipala.hiker.HikerSources.isHikerToken(text)
+                || com.pilipala.hiker.HikerSources.isHikerV2Token(text)
+                || com.pilipala.hiker.HikerSources.isCloudShare(text)) {
+            return "海阔规则";
+        }
         String lower = text.toLowerCase(Locale.ROOT);
         if ((lower.startsWith("https://") || lower.startsWith("http://"))
                 && (com.pilipala.emby.CheckedScript.matches(text)

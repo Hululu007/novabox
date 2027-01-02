@@ -293,7 +293,9 @@ if (!isMainThread) {
         else if(value.kind==='playback')instance.played=Date.now();
         else if(value.kind==='call-start') {
           clearTimeout(instance.callTimer);
-          instance.callTimer=setTimeout(()=>stop(instance),Math.max(1,Math.min(21000,value.deadline-Date.now()+500)));
+          // The worker publishes its own deadline, so a long source listing keeps
+          // its budget while an ordinary DRPY call still stops at ~21s.
+          instance.callTimer=setTimeout(()=>stop(instance),Math.max(1,Math.min(65000,value.deadline-Date.now()+500)));
         } else if(value.kind==='call-end'){clearTimeout(instance.callTimer);instance.callTimer=null;}
       });
       worker.on('error', () => { clearTimeout(timer); reject(Error('bundle_start_failed')); });
@@ -856,6 +858,9 @@ if (!isMainThread) {
         delete headers.authorization;
         delete headers.cookie;
       }
+      // A DRPY API call can run a long source listing, while a media proxy keeps
+      // the shorter idle timeout.
+      const sourceCall = resource === '/api/drpy';
       const upstream = http.request(backend + resource, { method: req.method, headers }, source => {
         const type = String(source.headers['content-type'] || '');
         const isPartial = source.statusCode === 206 || Boolean(req.headers.range);
@@ -907,7 +912,7 @@ if (!isMainThread) {
           source.on('error', () => res.destroy());
         }
       });
-      if (!mediaProxy) upstream.setTimeout(30000, () => upstream.destroy());
+      if (!mediaProxy) upstream.setTimeout(sourceCall ? 65000 : 30000, () => upstream.destroy());
       upstream.on('error', err => {
         if (err && ['ECONNREFUSED', 'ECONNRESET', 'ECONNABORTED'].includes(err.code) && runtimes.get(hash) === instance) {
           runtimes.delete(hash); stop(instance);

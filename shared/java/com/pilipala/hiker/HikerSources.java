@@ -37,10 +37,29 @@ public final class HikerSources {
     private static final Pattern TOKEN_URL =
             Pattern.compile("[￥＄]\\s*home_rule_url\\s*[￥＄]\\s*(https?://[^\\s￥＄,，;；]+)");
 
+    /**
+     * 海阔原生规则口令：￥home_rule_v2￥base64://@标题@base64。规则体以 base64 承载，一份口令
+     * 自带标题，无需再联网取。
+     */
+    private static final Pattern TOKEN_V2 =
+            Pattern.compile(
+                    "[￥＄]\\s*home_rule_v2\\s*[￥＄]\\s*base64://@([^@￥＄]{1,80})@([A-Za-z0-9+/=]+)");
+
     /** Rule document markers; a rule JSON needs the title plus at least one structural field. */
     private static final String[] RULE_MARKERS = {
         "host", "url", "homeUrl", "searchUrl", "class_parse", "class_name", "一级", "二级",
-        "搜索", "预处理", "推荐", "lazy", "play_parse", "double", "filterable", "filter_url"
+        "搜索", "预处理", "推荐", "lazy", "play_parse", "double", "filterable", "filter_url",
+        // 海阔原生规则用这些字段描述布局与取数，DRPY 规则没有。
+        "find_rule", "searchFind", "detail_find_rule", "sdetail_find_rule", "col_type",
+        "detail_col_type", "pages", "preRule"
+    };
+
+    /**
+     * 海阔原生规则的专属字段。出现其中任意一个即可判定为原生规则，与 DRPY 规则区分开。
+     */
+    private static final String[] HIKER_NATIVE_MARKERS = {
+        "find_rule", "searchFind", "detail_find_rule", "sdetail_find_rule", "col_type",
+        "detail_col_type", "sdetail_col_type", "preRule"
     };
 
     /** Keys that may hold a rule repository list inside a JSON object. */
@@ -49,11 +68,48 @@ public final class HikerSources {
     /** Maximum rules converted from one repository payload. */
     private static final int MAX_REPO_ITEMS = 300;
 
+    /** 海阔云剪贴板：{@code 云6oooole/xxxxxx/<id>} 分享路径。 */
+    private static final Pattern CLOUD_PATH =
+            Pattern.compile("云6?ooo+le/[A-Za-z0-9_]+/([A-Za-z0-9_-]{4,64})");
+
+    /** 云剪贴板内容接口。 */
+    private static final String CLOUD_ENDPOINT = "https://pasteme.tyrantg.com/api/getContent/";
+
+    /** 云剪贴板站点首页，作为取数来源的 Referer。 */
+    private static final String CLOUD_REFERER = "https://pasteme.tyrantg.com/";
+
     // ---------------------------------------------------------------- 口令
 
     /** True when the text contains a {@code ￥home_rule_url￥<url>} share token. */
     public static boolean isHikerToken(String text) {
         return hikerTokenUrl(text) != null;
+    }
+
+    /** True when the text contains a {@code ￥home_rule_v2￥base64://@title@<base64>} token. */
+    public static boolean isHikerV2Token(String text) {
+        return hikerV2Rule(text) != null;
+    }
+
+    /**
+     * Extracts the rule document carried by a {@code home_rule_v2} token, or null.
+     *
+     * <p>The token shape is {@code base64://@title@<base64>}; the payload decodes to the Hiker
+     * native rule JSON. A token whose payload is not a usable rule is rejected so the caller can
+     * fall back to the other import paths.
+     */
+    public static JSONObject hikerV2Rule(String text) {
+        if (text == null) return null;
+        Matcher matcher = TOKEN_V2.matcher(text);
+        while (matcher.find()) {
+            byte[] raw = base64Decode(matcher.group(2).trim());
+            if (raw == null || raw.length == 0) continue;
+            try {
+                JSONObject rule = new JSONObject(new String(raw, StandardCharsets.UTF_8));
+                if (isHikerNativeRule(rule)) return rule;
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
     }
 
     /** Extracts the first HTTP(S) rule address from a share token, or null. */
@@ -91,6 +147,149 @@ public final class HikerSources {
             }
         }
         return markers >= 2;
+    }
+
+    /**
+     * True when the JSON object is a Hiker native rule document.
+     *
+     * <p>A native rule describes its own layout ({@code col_type}) and its own data entry points
+     * ({@code find_rule} / {@code searchFind} / {@code detail_find_rule}); a DRPY rule never carries
+     * those fields. The title is required so the imported site can be named.
+     */
+    public static boolean isHikerNativeRule(JSONObject root) {
+        if (root == null || root.has("sites") || root.has("lives")) return false;
+        if (!isText(root.opt("title"))) return false;
+        for (String key : HIKER_NATIVE_MARKERS) {
+            Object value = root.opt(key);
+            if (value instanceof String && !((String) value).trim().isEmpty()) return true;
+            if (value instanceof JSONArray && ((JSONArray) value).length() > 0) return true;
+        }
+        return false;
+    }
+
+    /**
+     * True when the JSON text is a Hiker native rule document.
+     *
+     * <p>Parsing never throws: malformed payloads simply do not qualify.
+     */
+    public static boolean isHikerNativeRuleText(String text) {
+        if (text == null) return false;
+        String trimmed = text.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 16 * 1024 * 1024) return false;
+        if (!trimmed.startsWith("{")) return false;
+        try {
+            return isHikerNativeRule(new JSONObject(trimmed));
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Converts a Hiker native rule document into a DRPY rule script.
+     *
+     * <p>The script keeps the native rule as a JSON string in {@code _hikerJson} and installs the
+     * Hiker host runtime from {@code 预处理}, which the DRPY core evaluates before the first call.
+     * The runtime then maps the native {@code col_type} layout onto the DRPY home/category/detail
+     * contract.
+     */
+    public static String nativeRuleToDrpy(String nativeRuleJson) throws Exception {
+        JSONObject rule = new JSONObject(nativeRuleJson);
+        String title = optText(rule, "title");
+        if (title.isEmpty()) title = "海阔源";
+        String payload = rule.toString();
+        // The rule body is embedded as a JSON string literal; escape it so the generated script
+        // stays a single well-formed statement.
+        StringBuilder out = new StringBuilder();
+        out.append("var rule = {");
+        out.append("title:").append(quote(title)).append(",");
+        out.append("type:3,");
+        out.append("api:\"csp_Drpy\",");
+        out.append("host:\"\",");
+        out.append("searchable:2,");
+        out.append("quickSearch:1,");
+        out.append("filterable:0,");
+        out.append("timeout:20000,");
+        out.append("预处理:\"js:rule._install();\",");
+        out.append("_install:function(){__hiker.install(rule);},");
+        out.append("_hikerJson:").append(quote(payload));
+        out.append("};");
+        return out.toString();
+    }
+
+    /** Builds a one-site config for a Hiker native rule document. */
+    public static JSONObject nativeRuleConfig(String nativeRuleJson) throws Exception {
+        JSONObject site =
+                site(nativeRuleToDrpy(nativeRuleJson), nativeRuleTitle(nativeRuleJson))
+                        .put("api", "csp_Drpy");
+        return new JSONObject().put("sites", new JSONArray().put(site));
+    }
+
+    // ------------------------------------------------------------ 云剪贴板
+
+    /**
+     * Extracts the share id from a 海阔云剪贴板 path ({@code 云6oooole/xxxxxx/<id>}), or null.
+     *
+     * <p>The path is the identifier the sharing dialog shows; it carries no rule content itself.
+     */
+    public static String cloudShareId(String text) {
+        if (text == null) return null;
+        Matcher matcher = CLOUD_PATH.matcher(text);
+        if (matcher.find()) return matcher.group(1);
+        return null;
+    }
+
+    /** True when the text carries a 海阔云剪贴板 share path. */
+    public static boolean isCloudShare(String text) {
+        return cloudShareId(text) != null;
+    }
+
+    /**
+     * Fetches the shared payload behind a 云剪贴板 id.
+     *
+     * <p>The endpoint answers with a JSON envelope whose {@code data} member holds the shared text
+     * — for a Hiker source that text is the {@code home_rule_v2} token. Returns null when the
+     * endpoint is unreachable or answers with an unexpected envelope.
+     */
+    public static String cloudContent(String id, java.util.Map<String, String> headers)
+            throws Exception {
+        if (id == null || id.trim().isEmpty()) return null;
+        String url = CLOUD_ENDPOINT + id.trim();
+        java.util.Map<String, String> requestHeaders = new java.util.LinkedHashMap<>();
+        if (headers != null) requestHeaders.putAll(headers);
+        requestHeaders.put("Referer", CLOUD_REFERER);
+        requestHeaders.put("Accept", "application/json");
+        String body = fetch(url, requestHeaders);
+        if (body == null || body.trim().isEmpty()) return null;
+        JSONObject root = new JSONObject(body);
+        if (root.optInt("return_code", 0) != 0) return null;
+        Object data = root.opt("data");
+        if (data instanceof String) {
+            String text = ((String) data).trim();
+            return text.isEmpty() ? null : text;
+        }
+        return null;
+    }
+
+    /**
+     * Converts a 云剪贴板 payload into a one-site config.
+     *
+     * <p>The shared text is either a {@code home_rule_v2} token or a native rule document; both
+     * become the same DRPY site.
+     */
+    public static JSONObject cloudToConfig(String sharedText) throws Exception {
+        JSONObject nativeRule = hikerV2Rule(sharedText);
+        if (nativeRule != null) return nativeRuleConfig(nativeRule.toString());
+        if (isHikerNativeRuleText(sharedText)) {
+            JSONObject rule = new JSONObject(sharedText.trim());
+            return nativeRuleConfig(rule.toString());
+        }
+        // A plain share token still points at a rule address.
+        String url = hikerTokenUrl(sharedText);
+        if (url != null) {
+            JSONObject tokenSite = tokenSite(url);
+            return new JSONObject().put("sites", new JSONArray().put(tokenSite));
+        }
+        throw new IOException("云剪贴板内容不是可用的海阔规则");
     }
 
     /** Wraps a rule JSON document into a one-site config (local rule content pipeline). */
@@ -261,6 +460,70 @@ public final class HikerSources {
         return defaultName(origin);
     }
 
+    /** Title of a Hiker native rule document, or a generic fallback. */
+    private static String nativeRuleTitle(String nativeRuleJson) {
+        try {
+            String title = optText(new JSONObject(nativeRuleJson), "title");
+            if (!title.isEmpty()) return title;
+        } catch (Exception ignored) {
+        }
+        return "海阔源";
+    }
+
+    /** Renders a JavaScript string literal, escaping every character that would break out of it. */
+    private static String quote(String value) {
+        StringBuilder out = new StringBuilder(value.length() + 8);
+        out.append('"');
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '"':
+                    out.append("\\\"");
+                    break;
+                case '\\':
+                    out.append("\\\\");
+                    break;
+                case '\n':
+                    out.append("\\n");
+                    break;
+                case '\r':
+                    out.append("\\r");
+                    break;
+                case '\t':
+                    out.append("\\t");
+                    break;
+                case '\b':
+                    out.append("\\b");
+                    break;
+                case '\f':
+                    out.append("\\f");
+                    break;
+                case '<':
+                    out.append("\\u003c");
+                    break;
+                case '>':
+                    out.append("\\u003e");
+                    break;
+                case '&':
+                    out.append("\\u0026");
+                    break;
+                default:
+                    // Line and paragraph separators are valid in JSON but break a JS literal.
+                    if (c == 0x2028) {
+                        out.append("\\u2028");
+                    } else if (c == 0x2029) {
+                        out.append("\\u2029");
+                    } else if (c < 0x20) {
+                        out.append(String.format(Locale.US, "\\u%04x", (int) c));
+                    } else {
+                        out.append(c);
+                    }
+            }
+        }
+        out.append('"');
+        return out.toString();
+    }
+
     private static String defaultName(String url) {
         String value = url == null ? "" : url.trim();
         if (value.isEmpty()) return "海阔源";
@@ -303,6 +566,38 @@ public final class HikerSources {
 
     private static boolean isText(Object value) {
         return value instanceof String && !((String) value).trim().isEmpty();
+    }
+
+    /** Reads a URL into a UTF-8 string; returns null when the endpoint is unusable. */
+    private static String fetch(String url, java.util.Map<String, String> headers) {
+        java.net.HttpURLConnection connection = null;
+        try {
+            connection = (java.net.HttpURLConnection) new URL(url).openConnection();
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(15000);
+            connection.setRequestMethod("GET");
+            connection.setInstanceFollowRedirects(true);
+            if (headers != null) {
+                for (java.util.Map.Entry<String, String> entry : headers.entrySet()) {
+                    if (entry.getKey() == null || entry.getValue() == null) continue;
+                    connection.setRequestProperty(entry.getKey(), entry.getValue());
+                }
+            }
+            java.io.InputStream input = connection.getInputStream();
+            try {
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) out.write(buffer, 0, read);
+                return new String(out.toByteArray(), StandardCharsets.UTF_8);
+            } finally {
+                input.close();
+            }
+        } catch (Exception ignored) {
+            return null;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
     }
 
     private static String optText(JSONObject obj, String key) {

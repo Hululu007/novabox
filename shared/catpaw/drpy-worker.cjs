@@ -10,6 +10,10 @@ const rsaPkcs1=require('./drpy-rsa.cjs');
 const {parentPort,workerData}=require('node:worker_threads');
 const {MAX_RESULT,validateManifest,validateCall}=require('./drpy-schema.cjs');
 const manifest=validateManifest(workerData.manifest);
+// A Hiker native rule renders a whole portal page: its own banner and section
+// helpers issue a dozen signed protobuf requests before the first row exists.
+// Give that rule a longer call budget than a plain DRPY listing.
+const CALL_DEADLINE=/_hikerJson/.test(manifest.rule)?60000:20000;
 const stateFile=path.join(workerData.state,'local.json');
 let storage=Object.create(null);
 try { const value=JSON.parse(fs.readFileSync(stateFile,'utf8')); if(value&&typeof value==='object'&&!Array.isArray(value))storage=value; } catch(_){}
@@ -107,6 +111,12 @@ context.__cipher=bridge((op,algo,keyB64,ivB64,dataB64,tagB64)=>{
   }
   throw Error('drpy_crypto_invalid');
 });
+context.__digest=bridge((algorithm,dataB64)=>{
+  const allowed=['md5','sha1','sha256'];
+  const name=String(algorithm||'').toLowerCase();
+  if(!allowed.includes(name)||typeof dataB64!=='string'||dataB64.length>MAX_RESULT)throw Error('drpy_crypto_invalid');
+  return [...crypto.createHash(name).update(Buffer.from(dataB64,'base64')).digest()];
+});
 const bootstrap=`
 globalThis.window=globalThis; globalThis.self=globalThis; globalThis.navigator={appName:'Netscape'};
 globalThis.console={log(){},warn(){},error(){}}; globalThis.print=globalThis.log=function(){};
@@ -116,6 +126,7 @@ globalThis.rsaPkcs1=(operation,key,input)=>{try{return bridgeValue(__rsaPkcs1(op
 globalThis.rsaPublicEncrypt=(pem,dataB64)=>{try{return bridgeValue(__rsaPubEnc(String(pem||''),String(dataB64||'')));}catch(e){unsupportedFeature('drpy_crypto_invalid');}};
 globalThis.zlibInflate=(mode,inputB64)=>{try{return bridgeValue(__zlib(String(mode||''),String(inputB64||'')));}catch(e){unsupportedFeature('drpy_crypto_invalid');}};
 globalThis.nodeCipher=(op,algo,keyB64,ivB64,dataB64,tagB64)=>{try{return bridgeValue(__cipher(String(op||''),String(algo||''),String(keyB64||''),String(ivB64||''),String(dataB64||''),String(tagB64||'')));}catch(e){unsupportedFeature('drpy_crypto_invalid');}};
+globalThis.nodeDigest=(algorithm,dataB64)=>{try{return bridgeValue(__digest(String(algorithm||''),String(dataB64||'')));}catch(e){unsupportedFeature('drpy_crypto_invalid');}};
 globalThis.req=(url,options={})=>{
   // The pinned core's getHtml() drops rule_fetch_params.encoding. Carry the
   // normalized rule value separately: it is a fallback, not a call override.
@@ -160,8 +171,9 @@ function respond(res,status,value){
   run(fs.readFileSync(path.join(__dirname,'drpy-dependencies.js'),'utf8'),'drpy-dependencies');
   run(selectors,'drpy-host-selectors');
   run(fs.readFileSync(path.join(__dirname,'drpy-core.js'),'utf8'),'drpy-core');
+  run(fs.readFileSync(path.join(__dirname,'drpy-hiker-runtime.js'),'utf8'),'drpy-hiker-runtime');
   function execute(req,res,call,proxy=false){
-    deadline=Date.now()+20000;
+    deadline=Date.now()+CALL_DEADLINE;
     parentPort.postMessage({kind:'call-start',deadline});
     try{
       context.__drpyUnsupported=null;

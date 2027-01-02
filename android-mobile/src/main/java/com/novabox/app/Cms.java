@@ -1316,6 +1316,18 @@ public final class Cms {
                         HikerSources.tokenSite(HikerSources.hikerTokenUrl(trimmed));
                 JSONObject synth = new JSONObject().put("sites", new JSONArray().put(tokenSite));
                 return parseConfig(synth.toString(), origin);
+            } else if (HikerSources.isCloudShare(trimmed)) {
+                String shared = HikerSources.cloudContent(HikerSources.cloudShareId(trimmed), null);
+                if (shared == null) throw new IOException("云剪贴板内容读取失败");
+                return parseConfig(HikerSources.cloudToConfig(shared).toString(), origin);
+            } else if (HikerSources.isHikerV2Token(trimmed)) {
+                JSONObject nativeRule = HikerSources.hikerV2Rule(trimmed);
+                if (nativeRule == null) throw new IOException("海阔口令内容无法解析");
+                return parseConfig(
+                        HikerSources.nativeRuleConfig(nativeRule.toString()).toString(), origin);
+            } else if (HikerSources.isHikerNativeRuleText(trimmed)) {
+                return parseConfig(
+                        HikerSources.nativeRuleConfig(trimmed).toString(), origin);
             } else if (looksLikeDrpyRule(trimmed) && (origin == null || origin.isEmpty())) {
                 JSONObject rule =
                         new JSONObject()
@@ -1420,6 +1432,10 @@ public final class Cms {
         String taggedOrigin = optSafeString(root, Warehouse.ORIGIN, "").trim();
         if (!taggedOrigin.isEmpty()) origin = taggedOrigin;
         if (sites == null || sites.length() == 0) {
+            if (HikerSources.isHikerNativeRule(root)) {
+                return parseConfig(
+                        HikerSources.nativeRuleConfig(root.toString()).toString(), origin);
+            }
             if (HikerSources.isHikerRuleJson(root)) {
                 return parseConfig(
                         HikerSources.ruleJsonConfig(root.toString(), origin).toString(), origin);
