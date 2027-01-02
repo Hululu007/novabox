@@ -73,6 +73,12 @@ jobs:
           fetch decoders-1.5.1-armv7-v1 marco-decoder-sources.tar.xz b77e7958fa98a930a324517c9a93fdff04a328ebaedb1c288972f3e468d17dca
           fetch android-node-v18.20.4-api23-16kb-r1 marco-node-android.zip e259f5ad4f31291ee5207bd7f90f9cb7e7519e4b31fac34ea6c31d55dabf69cc
 
+      - name: Run hiker import checks (shared detection/conversion)
+        run: |
+          set -euo pipefail
+          python3 android-mobile/tests/run_hiker_import_checks.py
+          python3 android-tv/tests/run_hiker_import_checks.py
+
       - name: Stage signing keystore from secret (optional)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_B64 }}

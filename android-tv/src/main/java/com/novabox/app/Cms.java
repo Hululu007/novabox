@@ -1,6 +1,7 @@
 package com.novabox.app;
 
 import org.json.*;
+import com.pilipala.hiker.HikerSources;
 import com.pilipala.source.Json;
 import com.pilipala.source.Warehouse;
 import java.io.*;
@@ -1278,6 +1279,11 @@ public final class Cms {
                 synthetic.put("sites", sites);
                 trimmed = synthetic.toString();
                 text = trimmed;
+            } else if (HikerSources.isHikerToken(trimmed)) {
+                JSONObject tokenSite =
+                        HikerSources.tokenSite(HikerSources.hikerTokenUrl(trimmed));
+                JSONObject synth = new JSONObject().put("sites", new JSONArray().put(tokenSite));
+                return parseConfig(synth.toString(), origin);
             } else if (looksLikeDrpyRule(trimmed) && (origin == null || origin.isEmpty())) {
                 JSONObject rule =
                         new JSONObject()
@@ -1332,7 +1338,13 @@ public final class Cms {
         boolean arrayInput = json.trim().startsWith("[");
         if (arrayInput) {
             JSONArray array = new JSONArray(json);
-            if (!isSiteArray(array)) throw new IOException("配置数组需要包含带 api 的来源对象");
+            if (!isSiteArray(array)) {
+                if (HikerSources.isHikerRepoJson(json)) {
+                    return parseConfig(
+                            HikerSources.repoToSites(json, origin).toString(), origin);
+                }
+                throw new IOException("配置数组需要包含带 api 的来源对象");
+            }
             root = new JSONObject().put("sites", array);
         } else {
             root = new JSONObject(json);
@@ -1371,6 +1383,16 @@ public final class Cms {
                             .put("name", "仅直播配置 (请前往直播页)")
                             .put("type", 3)
                             .put("api", "csp_LivePlaceholder"));
+        }
+        if ((sites == null || sites.length() == 0) && !arrayInput) {
+            if (HikerSources.isHikerRuleJson(root)) {
+                return parseConfig(
+                        HikerSources.ruleJsonConfig(root.toString(), origin).toString(), origin);
+            }
+            if (HikerSources.isHikerRepoJson(root.toString())) {
+                return parseConfig(
+                        HikerSources.repoToSites(root.toString(), origin).toString(), origin);
+            }
         }
         if (sourceObject != null) sourceObject[0] = arrayInput ? null : root;
         return parseResolvedConfig(root, sites, text, origin, null);

@@ -1,6 +1,7 @@
 package com.novabox.app;
 
 import org.json.*;
+import com.pilipala.hiker.HikerSources;
 import com.pilipala.source.Json;
 import com.pilipala.source.Warehouse;
 import java.io.*;
@@ -1310,6 +1311,11 @@ public final class Cms {
                 synthetic.put("sites", sites);
                 trimmed = synthetic.toString();
                 text = trimmed;
+            } else if (HikerSources.isHikerToken(trimmed)) {
+                JSONObject tokenSite =
+                        HikerSources.tokenSite(HikerSources.hikerTokenUrl(trimmed));
+                JSONObject synth = new JSONObject().put("sites", new JSONArray().put(tokenSite));
+                return parseConfig(synth.toString(), origin);
             } else if (looksLikeDrpyRule(trimmed) && (origin == null || origin.isEmpty())) {
                 JSONObject rule =
                         new JSONObject()
@@ -1362,7 +1368,13 @@ public final class Cms {
         JSONObject root;
         if (json.trim().startsWith("[")) {
             JSONArray array = new JSONArray(json);
-            if (!isSiteArray(array)) throw new IOException("配置数组需要包含带 api 的来源对象");
+            if (!isSiteArray(array)) {
+                if (HikerSources.isHikerRepoJson(json)) {
+                    return parseConfig(
+                            HikerSources.repoToSites(json, origin).toString(), origin);
+                }
+                throw new IOException("配置数组需要包含带 api 的来源对象");
+            }
             root = new JSONObject().put("sites", array);
         } else {
             root = new JSONObject(json);
@@ -1407,6 +1419,16 @@ public final class Cms {
         }
         String taggedOrigin = optSafeString(root, Warehouse.ORIGIN, "").trim();
         if (!taggedOrigin.isEmpty()) origin = taggedOrigin;
+        if (sites == null || sites.length() == 0) {
+            if (HikerSources.isHikerRuleJson(root)) {
+                return parseConfig(
+                        HikerSources.ruleJsonConfig(root.toString(), origin).toString(), origin);
+            }
+            if (HikerSources.isHikerRepoJson(root.toString())) {
+                return parseConfig(
+                        HikerSources.repoToSites(root.toString(), origin).toString(), origin);
+            }
+        }
         if (sites == null || sites.length() == 0) throw new IOException("配置中没有 sites 来源列表");
         if (sites.length() > 500) throw new IOException("来源超过 500 个限制");
         Config out = new Config();

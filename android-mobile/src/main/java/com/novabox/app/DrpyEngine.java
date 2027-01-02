@@ -2,6 +2,7 @@ package com.novabox.app;
 
 import android.content.Context;
 import com.pilipala.catpaw.CatPawHost;
+import com.pilipala.hiker.HikerSources;
 import java.io.*;
 import java.net.URI;
 import java.security.MessageDigest;
@@ -102,7 +103,7 @@ final class DrpyEngine implements SourceEngine {
         if (rule instanceof JSONObject) rule = "var rule = " + rule.toString() + ";";
         if (!(rule instanceof String) || ((String) rule).trim().isEmpty())
             throw new IOException("DRPY 来源缺少规则内容或规则地址");
-        String code = ((String) rule).trim();
+        String code = HikerSources.decodePackedRule(((String) rule).trim());
         if (!Cms.looksLikeDrpyRule(code)) {
             if (code.startsWith("{")) code = "var rule = " + new JSONObject(code).toString() + ";";
             else {
@@ -110,7 +111,7 @@ final class DrpyEngine implements SourceEngine {
                 if (!Cms.isHttp(resolved) && !resolved.startsWith("file://"))
                     throw new IOException("DRPY 扩展没有可读取的规则地址");
                 origin = resolved;
-                code = reader.read(resolved, site.headers);
+                code = HikerSources.decodePackedRule(reader.read(resolved, site.headers));
             }
         }
         if (!Cms.looksLikeDrpyRule(code))
