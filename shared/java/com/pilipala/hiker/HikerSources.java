@@ -324,27 +324,27 @@ public final class HikerSources {
     }
 
     private static byte[] base64Decode(String compact) {
-        int padding = 0;
-        for (int i = compact.length() - 1; i >= 0 && compact.charAt(i) == '='; i--) padding++;
-        int length = compact.length() - padding;
-        if (length % 4 != 0) return null;
-        int outLength = length / 4 * 3 - padding;
-        byte[] out = new byte[outLength];
+        if (compact.length() % 4 != 0 || compact.isEmpty()) return null;
+        byte[] out = new byte[compact.length() / 4 * 3];
         int buffer = 0;
         int bits = 0;
         int index = 0;
-        for (int i = 0; i < length; i++) {
-            int value = base64Value(compact.charAt(i));
+        for (int i = 0; i < compact.length(); i++) {
+            char c = compact.charAt(i);
+            if (c == '=') break;
+            int value = base64Value(c);
             if (value < 0) return null;
             buffer = (buffer << 6) | value;
             bits += 6;
             if (bits >= 8) {
                 bits -= 8;
-                if (index >= outLength) return null;
+                if (index >= out.length) return null;
                 out[index++] = (byte) ((buffer >> bits) & 0xff);
             }
         }
-        return index == outLength ? out : null;
+        byte[] exact = new byte[index];
+        System.arraycopy(out, 0, exact, 0, index);
+        return exact;
     }
 
     private static int base64Value(char c) {
