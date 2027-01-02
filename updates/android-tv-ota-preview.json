@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "1.1.02",
-  "versionCode": 10102,
+  "versionName": "1.2.01",
+  "versionCode": 10201,
   "minSdk": 23,
   "size": 0,
   "sha256": "",
-  "url": "https://github.com/YangG93/novabox/releases/download/v1.1.02/NovaBox-1.1.02-android-tv.apk",
+  "url": "https://github.com/YangG93/novabox/releases/download/v1.2.01/NovaBox-1.2.01-android-tv.apk",
   "prerelease": false,
-  "notes": "1.1.02 更新内容\n• 电视端「推送 APK 到电视」升级：除 NovaBox TV 版更新包外，手机端现在可推送其他任意 APK 到电视安装\n• 第三方 APK 仅校验安装包格式、minSdk 与降级，电视端弹出确认窗显示应用名、包名与版本后才安装\n• NovaBox 自身更新包继续校验类型、签名与版本，行为不变"
+  "notes": "1.2.01 更新内容\n• 导入源支持海阔视界（hiker）源：口令、规则仓库 JSON、单条规则 JSON 与 base64+gzip 压缩规则均可直接导入\n• 手机端修复「跟随系统」主题在系统切换深浅色后未实时生效的问题\n• 电视端保留「推送 APK 到电视」任意 APK 确认安装能力"
 }

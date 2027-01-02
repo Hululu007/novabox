@@ -6,7 +6,7 @@
   </picture>
   <h1>NovaBox</h1>
   <p>面向 Android 电视 / 电视盒子与 Android 手机 / 平板的双端原生播放器。</p>
-  <p>· Android 电视：1.1.02 · Android 手机 / 平板：1.1.02 · 各端独立更新</p>
+  <p>· Android 电视：1.2.01 · Android 手机 / 平板：1.2.01 · 各端独立更新</p>
   <p><a href="https://github.com/YangG93/novabox/releases"><strong>下载（GitHub Releases）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/YangG93/novabox">源码与版本记录</a></p>
   <p><strong>本软件完全免费，收费的都是二开冒充，请勿付费。</strong>安装包请从本仓库 <a href="https://github.com/YangG93/novabox/releases">Releases</a> 下载，并核对 SHA-256 校验值。</p>
 </div>
@@ -30,7 +30,7 @@ NovaBox 是基于上游开源项目 MarcoMovie 二次开发的 Android 播放器
 1. 在本仓库 [Releases](https://github.com/YangG93/novabox/releases) 下载对应的安装包，并核对同页公布的 `.sha256` 校验值：
    - **Android 电视 / 盒子**：`NovaBox-<版本>-android-tv.apk`（仅 ARM 32 位 `armeabi-v7a`）
    - **Android 手机 / 平板**：`NovaBox-<版本>-android-mobile.apk`（`armeabi-v7a` + `arm64-v8a`）
-2. 当前版本为 `1.1.02`（构建 `10102`），两端最低要求 Android 6.0（API 23）。手机 / 平板安装包直接安装即可；电视端如提示未知来源受限，请在系统设置中允许对应安装器或文件管理器安装未知来源应用。
+2. 当前版本为 `1.2.01`（构建 `10201`），两端最低要求 Android 6.0（API 23）。手机 / 平板安装包直接安装即可；电视端如提示未知来源受限，请在系统设置中允许对应安装器或文件管理器安装未知来源应用。
 3. 打开应用导入配置：
    - **手机 / 平板端**：直接在首页欢迎卡片输入网址，或复制配置链接 / JSON 后一键读取剪贴板导入，也可选择本地 JSON 文件，无需扫码。
    - **电视端**：打开「手机扫码配置」二维码，用同一 Wi-Fi 下的手机扫码粘贴自行合法获取的配置地址即可推送；也可遥控器手动输入或通过 WebDAV 同步导入。本项目不提供获取影视资源的方法或地址。
