@@ -6,7 +6,7 @@ JDK=Path(os.environ.get('MARCOMOVIE_JDK',os.environ.get('JAVA_HOME', 'missing-jd
 out=ROOT/'android-mobile/tests/global-search-classes';out.mkdir(exist_ok=True)
 jar=ROOT/'android-mobile/tests/lib/json-20240303.jar'
 sources=[ROOT/'android-mobile/src/main/java/com/novabox/app'/name for name in ('Cms.java','ProxyAddress.java','RequestScope.java','SourceEngine.java','HttpT4Engine.java','PinyinKeyboardModel.java','SearchCoordinator.java','SearchVariants.java')]
-subprocess.run([str(JDK/'bin'/('javac.exe' if os.name=='nt' else 'javac')),'-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-cp',str(jar),'-d',str(out),str(ROOT/'shared/java/com/pilipala/source/Json.java'),str(ROOT/'shared/java/com/pilipala/source/Warehouse.java'),*map(str,sources),str(ROOT/'android-mobile/tests/GlobalSearchChecks.java'),str(ROOT/'android-mobile/tests/SearchVariantsChecks.java')],check=True)
+subprocess.run([str(JDK/'bin'/('javac.exe' if os.name=='nt' else 'javac')),'-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-cp',str(jar),'-d',str(out),str(ROOT/'shared/java/com/pilipala/source/Json.java'),str(ROOT/'shared/java/com/pilipala/source/Warehouse.java'),str(ROOT/'shared/java/com/pilipala/hiker/HikerSources.java'),*map(str,sources),str(ROOT/'android-mobile/tests/GlobalSearchChecks.java'),str(ROOT/'android-mobile/tests/SearchVariantsChecks.java')],check=True)
 result=subprocess.run([str(JDK/'bin'/('java.exe' if os.name=='nt' else 'java')),'-cp',str(out)+os.pathsep+str(jar),'com.novabox.app.GlobalSearchChecks',str(ROOT)],check=True,text=True,encoding='utf8',capture_output=True)
 print(result.stdout);(ROOT/'android-mobile/tests/global-search-results.txt').write_text(result.stdout,encoding='utf8')
 

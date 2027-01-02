@@ -15,7 +15,7 @@ for name,content in stubs.items():
 jdk=Path(os.environ.get('MARCOMOVIE_JDK', os.environ.get('JAVA_HOME', 'missing-jdk')))
 json_sources=sorted((root/'android-mobile/tests/lib/aosp-json').rglob('*.java'))
 sources=[root/'android-mobile/src/main/java/com/novabox/app'/name for name in ['DownloadManager.java','Cms.java','RequestScope.java','SourceEngine.java','MediaOptions.java','ProxyAddress.java','AppLog.java']]
-sources += [root/'shared/java/com/pilipala/source/Json.java', root/'shared/java/com/pilipala/source/MediaRequestHeaders.java', root/'shared/java/com/pilipala/source/Warehouse.java',root/'android-mobile/tests/NativeDownloadProbe.java',root/'android-mobile/tests/DownloadTransferChecks.java',*(build/'stubs').rglob('*.java')]
+sources += [root/'shared/java/com/pilipala/source/Json.java', root/'shared/java/com/pilipala/source/MediaRequestHeaders.java', root/'shared/java/com/pilipala/source/Warehouse.java', root/'shared/java/com/pilipala/hiker/HikerSources.java',root/'android-mobile/tests/NativeDownloadProbe.java',root/'android-mobile/tests/DownloadTransferChecks.java',*(build/'stubs').rglob('*.java')]
 classes=build/'classes';classes.mkdir(parents=True,exist_ok=True)
 suffix = '.exe' if os.name == 'nt' else ''
 subprocess.run([str(jdk/'bin'/('javac'+suffix)),'-encoding','UTF-8','-d',str(classes),*map(str,json_sources),*map(str,sources)],check=True)

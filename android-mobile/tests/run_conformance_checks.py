@@ -58,7 +58,7 @@ def main() -> None:
 
     shared_sources = [
         ROOT / 'shared/java/com/pilipala/source/Json.java',
-        ROOT / 'shared/java/com/pilipala/source/Warehouse.java',
+        ROOT / 'shared/java/com/pilipala/source/Warehouse.java', ROOT / 'shared/java/com/pilipala/hiker/HikerSources.java',
     ]
 
     android_src_dir = ROOT / 'android-mobile/src/main/java/com/novabox/app'

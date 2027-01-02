@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as output, tempfile.TemporaryDirectory() as i
     subprocess.run([jdk / "javac", "-encoding", "UTF-8", "-cp", parser, "-d", output,
                     root / "shared/java/com/pilipala/source/Json.java",
                     root / "shared/java/com/pilipala/source/MediaRequestHeaders.java",
-                    root / "shared/java/com/pilipala/source/Warehouse.java", src / "Cms.java", src / "LocalSourcePackage.java", src / "RequestScope.java", src / "LiveQualityPolicy.java", src / "LiveCatalog.java", src / "ProxyAddress.java",
+                    root / "shared/java/com/pilipala/source/Warehouse.java", root / "shared/java/com/pilipala/hiker/HikerSources.java", src / "Cms.java", src / "LocalSourcePackage.java", src / "RequestScope.java", src / "LiveQualityPolicy.java", src / "LiveCatalog.java", src / "ProxyAddress.java",
                     root / "android-tv/tests/LocalPackageChecks.java", shim, xml_shim, log_shim, xpp_shim,
                     lite_t4, lite_decl, lite_csp, lite_src_eng,
                     root / 'lite/src/main/java/com/novabox/app/lite/LiteCatalog.java',

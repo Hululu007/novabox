@@ -162,6 +162,10 @@ def compile_real_android_sources(
     subprocess.run(
         [
             str(jdk / ("javac" + SUFFIX)),
+            # javac reads @argfile with the platform default charset, so a source tree
+            # under a non-ASCII path (e.g. E:\工作空间) would be decoded as GBK and the
+            # files would appear missing. Force the launcher charset to UTF-8.
+            "-J-Dfile.encoding=UTF-8",
             "-encoding",
             "UTF-8",
             "-source",

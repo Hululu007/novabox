@@ -577,6 +577,30 @@ public final class DirectCmsImportChecks {
                                 .equals(fileImported.sites.get(0).ext),
                 "content:// import keeps origin empty instead of fabricating file:///document/...");
 
+        // 海阔原生规则导入：口令文本与规则 JSON 两条路径都要落成 DRPY 站点
+        String nativeRule =
+                "{\"title\":\"小苹果APP\",\"host\":\"https://demo.example.com\","
+                        + "\"find_rule\":\"js:$.require('./home.js')\","
+                        + "\"col_type\":\"text_1_1#标题#url\"}";
+        String nativeB64 =
+                java.util.Base64.getEncoder().encodeToString(nativeRule.getBytes("UTF-8"));
+        Cms.Config fromToken =
+                Cms.parseConfig("￥home_rule_v2￥base64://@小苹果APP@" + nativeB64, "");
+        check(fromToken.sites.size() == 1, "海阔 v2 口令导入一个站点");
+        check(
+                "csp_Drpy".equals(fromToken.sites.get(0).api)
+                        && "小苹果APP".equals(fromToken.sites.get(0).name),
+                "海阔 v2 口令导入为 DRPY 站点");
+        Cms.Config fromNative = Cms.parseConfig(nativeRule, "");
+        check(fromNative.sites.size() == 1, "海阔原生规则导入一个站点");
+        check(
+                "csp_Drpy".equals(fromNative.sites.get(0).api)
+                        && "小苹果APP".equals(fromNative.sites.get(0).name),
+                "海阔原生规则导入为 DRPY 站点");
+        check(
+                String.valueOf(fromToken.sites.get(0).ext).contains("_hikerJson"),
+                "海阔站点保留原生规则正文供 DRPY 运行时使用");
+
         System.out.println("OK " + count + " direct CMS import checks");
     }
 }

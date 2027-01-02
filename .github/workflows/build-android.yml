@@ -84,6 +84,35 @@ jobs:
           python3 android-mobile/tests/run_hiker_import_checks.py
           python3 android-tv/tests/run_hiker_import_checks.py
 
+      - name: Prepare pinned JSON test dependency
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, urllib.request
+          from pathlib import Path
+          URL = "https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar"
+          SHA = "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+          for base in ("android-mobile/tests/lib", "android-tv/tests/lib"):
+              target = Path(base) / "json-20240303.jar"
+              if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == SHA:
+                  print("cache hit:", target)
+                  continue
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(urllib.request.urlopen(URL, timeout=60).read())
+              digest = hashlib.sha256(target.read_bytes()).hexdigest()
+              if digest != SHA:
+                  raise SystemExit("JSON test dependency digest mismatch: " + digest)
+              print("prepared", target)
+          PY
+
+      - name: Run Hiker source wiring checks (Cms importer + DRPY native caller)
+        run: |
+          set -euo pipefail
+          python3 android-mobile/tests/run_direct_cms_import_checks.py
+          python3 android-tv/tests/run_direct_cms_import_checks.py
+          python3 android-mobile/tests/run_drpy_checks.py
+          python3 android-tv/tests/run_drpy_checks.py
+
       - name: Stage signing keystore from secret (optional)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_B64 }}

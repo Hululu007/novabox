@@ -131,6 +131,79 @@ public final class HikerImportChecks {
                 !HikerSources.isHikerToken("首页频道￥home_rule￥{'title':'VIP'}"),
                 "non home_rule_url tokens are ignored");
 
+        // 8. 海阔原生规则口令：￥home_rule_v2￥base64://@标题@base64
+        String nativeRuleJson =
+                "{\"title\":\"小苹果APP\",\"host\":\"https://demo.example.com\","
+                        + "\"find_rule\":\"js:$.require('./home.js')\","
+                        + "\"col_type\":\"text_1_1#标题#url\","
+                        + "\"pages\":\"{\\\"home\\\":{\\\"title\\\":\\\"首页\\\"}}\"}";
+        String nativeB64 =
+                java.util.Base64.getEncoder().encodeToString(nativeRuleJson.getBytes("UTF-8"));
+        String v2Token = "小程序：小苹果APP\n￥home_rule_v2￥base64://@小苹果APP@" + nativeB64;
+        check(HikerSources.isHikerV2Token(v2Token), "isHikerV2Token detects a home_rule_v2 token");
+        JSONObject v2Rule = HikerSources.hikerV2Rule(v2Token);
+        check(
+                v2Rule != null && "小苹果APP".equals(v2Rule.optString("title")),
+                "hikerV2Rule decodes the native rule carried by the token");
+        check(
+                !HikerSources.isHikerV2Token("https://example.com/rule.js"),
+                "plain URLs are not v2 tokens");
+        check(
+                !HikerSources.isHikerV2Token("￥home_rule_url￥https://example.com/rule.js"),
+                "url tokens are not v2 tokens");
+
+        // 9. 海阔原生规则判定（与 DRPY 规则区分）
+        check(
+                HikerSources.isHikerNativeRule(new JSONObject(nativeRuleJson)),
+                "isHikerNativeRule detects native rule documents");
+        check(
+                HikerSources.isHikerNativeRuleText(nativeRuleJson),
+                "isHikerNativeRuleText detects native rule text");
+        check(
+                !HikerSources.isHikerNativeRuleText(config),
+                "TVBox configs are not native rules");
+        check(
+                !HikerSources.isHikerNativeRuleText(
+                        "{\"title\":\"DRPY站\",\"host\":\"https://x\",\"class_parse\":\".a&&b\"}"),
+                "DRPY rules are not native rules");
+
+        // 10. 原生规则 → DRPY 脚本
+        String drpyScript = HikerSources.nativeRuleToDrpy(nativeRuleJson);
+        check(
+                drpyScript.startsWith("var rule = {"),
+                "nativeRuleToDrpy emits a DRPY rule script");
+        check(
+                drpyScript.contains("_hikerJson") && drpyScript.contains("预处理"),
+                "nativeRuleToDrpy carries the native rule and installs the host runtime");
+        check(
+                drpyScript.contains("js:rule._install();"),
+                "nativeRuleToDrpy wires the pre-processor hook");
+        JSONObject nativeConfig = HikerSources.nativeRuleConfig(nativeRuleJson);
+        JSONObject nativeSite = nativeConfig.optJSONArray("sites").optJSONObject(0);
+        check(
+                "csp_Drpy".equals(nativeSite.optString("api")),
+                "nativeRuleConfig builds a csp_Drpy site");
+        check(
+                "小苹果APP".equals(nativeSite.optString("name")),
+                "nativeRuleConfig keeps the native rule title");
+
+        // 11. 海阔云剪贴板分享路径
+        String cloudPath = "云6oooole/xxxxxx/qujsawcxzuufirdl\n小程序：小苹果APP";
+        check(HikerSources.isCloudShare(cloudPath), "isCloudShare detects a 云剪贴板 path");
+        check(
+                "qujsawcxzuufirdl".equals(HikerSources.cloudShareId(cloudPath)),
+                "cloudShareId extracts the share id");
+        check(
+                !HikerSources.isCloudShare("https://example.com/rule.js"),
+                "plain URLs are not cloud shares");
+
+        // 12. 云剪贴板内容 → 配置（直接喂口令，不联网）
+        JSONObject cloudConfig = HikerSources.cloudToConfig(v2Token);
+        check(
+                "csp_Drpy".equals(
+                        cloudConfig.optJSONArray("sites").optJSONObject(0).optString("api")),
+                "cloudToConfig turns a shared v2 token into a DRPY site");
+
         System.out.println(
                 failed == 0
                         ? "ALL PASS (" + passed + " hiker import checks)"

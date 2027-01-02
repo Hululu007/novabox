@@ -5,7 +5,7 @@ jdk = Path(os.environ.get('MARCOMOVIE_JDK') or os.environ['JAVA_HOME']) / 'bin'
 jar = root / 'android-mobile/tests/lib/json-20240303.jar'
 with tempfile.TemporaryDirectory() as output:
     files = [root / 'shared/java/com/pilipala/source/Json.java',
-             root / 'shared/java/com/pilipala/source/Warehouse.java',
+             root / 'shared/java/com/pilipala/source/Warehouse.java', root / 'shared/java/com/pilipala/hiker/HikerSources.java',
              *[root / 'android-mobile/src/main/java/com/novabox/app' / n for n in ('Cms.java', 'ProxyAddress.java', 'RequestScope.java')],
              root / 'android-mobile/tests/WarehouseChecks.java']
     subprocess.run([jdk / 'javac', '-encoding', 'UTF-8', '-cp', jar, '-d', output, *files], check=True)

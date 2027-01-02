@@ -47,7 +47,7 @@ subprocess.run(
         '-d',
         str(folder),
         str(ROOT / 'shared/java/com/pilipala/source/Json.java'),
-        str(ROOT / 'shared/java/com/pilipala/source/Warehouse.java'),
+        str(ROOT / 'shared/java/com/pilipala/source/Warehouse.java'),str(ROOT / 'shared/java/com/pilipala/hiker/HikerSources.java'),
         *map(str, sources),
         str(ROOT / 'android-mobile/tests/CompatChecks.java'),
     ],

@@ -23,14 +23,18 @@ def main():
     files += [
         ROOT / 'shared/java/com/pilipala/source/Json.java',
         ROOT / 'shared/java/com/pilipala/source/Warehouse.java',
+        ROOT / 'shared/java/com/pilipala/hiker/HikerSources.java',
         tests / 'DirectCmsImportChecks.java']
     suffix = '.exe' if os.name == 'nt' else ''
     subprocess.run([str(JDK / 'bin' / ('javac' + suffix)), '-encoding', 'UTF-8',
                     '-source', '8', '-target', '8', '-Xlint:-options', '-cp', str(jar),
                     '-d', str(classes), *map(str, files)], check=True)
-    result = subprocess.run([str(JDK / 'bin' / ('java' + suffix)), '-cp',
+    result = subprocess.run([str(JDK / 'bin' / ('java' + suffix)),
+                             '-Dfile.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8',
+                             '-cp',
                              str(classes) + os.pathsep + str(jar), 'DirectCmsImportChecks'],
-                            check=True, text=True, encoding='utf-8', capture_output=True)
+                            check=True, text=True, encoding='utf-8', errors='replace',
+                            capture_output=True)
     print(result.stdout, end='')
     (classes / 'results.txt').write_text(result.stdout, encoding='utf-8')
 

@@ -80,7 +80,7 @@ final class MoviePlayer {
                                       'LocalSourcePackage.java','LiveQualityPolicy.java','LiveCatalog.java','ProxyAddress.java',
                                       'HlsStreamProxy.java','MediaDiskCache.java','QuarkRangeReadAhead.java','LocalProxy.java')]
     subprocess.run([jdk / 'javac','-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-cp',classpath,'-d',classes,
-                    *shim_files,root / 'shared/java/com/pilipala/source/Json.java',root / 'shared/java/com/pilipala/source/Warehouse.java',*sources,
+                    *shim_files,root / 'shared/java/com/pilipala/source/Json.java',root / 'shared/java/com/pilipala/source/Warehouse.java', root / 'shared/java/com/pilipala/hiker/HikerSources.java',*sources,
                     root / 'android-tv/tests/ScriptProxyChecks.java'],check=True)
     subprocess.run([jdk / 'java','-Dfile.encoding=UTF-8','-cp',str(classes)+os.pathsep+classpath,
                     'com.novabox.app.ScriptProxyChecks',node,root / 'android-tv/tests/script_proxy_fixture.cjs'],check=True,timeout=90)
