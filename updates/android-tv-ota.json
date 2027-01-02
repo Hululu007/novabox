@@ -4,8 +4,8 @@
   "versionName": "1.2.01",
   "versionCode": 10201,
   "minSdk": 23,
-  "size": 0,
-  "sha256": "",
+  "size": 59842392,
+  "sha256": "9d4b3de3f6df188baa2f97e83b3a936730803de7c58ef275b0ef8267f3525ea0",
   "url": "https://github.com/YangG93/novabox/releases/download/v1.2.01/NovaBox-1.2.01-android-tv.apk",
   "prerelease": false,
   "notes": "1.2.01 更新内容\n• 导入源支持海阔视界（hiker）源：口令、规则仓库 JSON、单条规则 JSON 与 base64+gzip 压缩规则均可直接导入\n• 手机端修复「跟随系统」主题在系统切换深浅色后未实时生效的问题\n• 电视端保留「推送 APK 到电视」任意 APK 确认安装能力"

@@ -4,8 +4,8 @@
   "versionName": "1.2.01",
   "versionCode": 10201,
   "minSdk": 23,
-  "size": 0,
-  "sha256": "",
+  "size": 103490233,
+  "sha256": "73c7965f469f6c853f7d1bb57a05b0056c2e9638e3df9b43999a0a9190e94f27",
   "url": "https://github.com/YangG93/novabox/releases/download/v1.2.01/NovaBox-1.2.01-android-mobile.apk",
   "prerelease": false,
   "notes": "1.2.01 更新内容\n• 导入源支持海阔视界（hiker）源：口令、规则仓库 JSON、单条规则 JSON 与 base64+gzip 压缩规则均可直接导入\n• 修复「跟随系统」主题在系统切换深浅色后未实时生效的问题\n• 保留「推送 APK 到电视」任意 APK 推送能力"
